@@ -66,18 +66,24 @@
     <!-- Konten Utama -->
     <main class="flex-grow max-w-3xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
 
-        <!-- Hero & Search Box -->
-        <section class="text-center mb-8">
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 text-brand-700 border border-brand-100 text-xs font-semibold mb-4">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                <span>Cek Jadwal & Paket Pemeriksaan Kesehatan</span>
+        <!-- Hero & Search Box dengan Background Foto MCU -->
+        <section class="relative text-center mb-8 rounded-3xl overflow-hidden shadow-md border border-slate-200/80 p-8 sm:p-12 text-white">
+            <!-- Background Image dengan Overlay Gelap -->
+            <div class="absolute inset-0 bg-cover bg-center z-0" style="background-image: url('https://www.sariasih.id/media/library/lg/ketahui-jenis-pemeriksaan-yang-dilakukan-saat-mcu.png');"></div>
+            <div class="absolute inset-0 bg-gradient-to-br from-slate-950/85 via-brand-950/80 to-slate-900/85 z-10 backdrop-blur-[2px]"></div>
+            
+            <div class="relative z-20">
+                <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 text-sky-200 border border-white/20 text-xs font-semibold mb-4 backdrop-blur-md">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    <span>Cek Jadwal & Paket Pemeriksaan Kesehatan</span>
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3 text-white">
+                    Portal Cek Jadwal & Paket MCU Karyawan
+                </h1>
+                <p class="text-sm sm:text-base text-slate-200 max-w-xl mx-auto leading-relaxed">
+                    Ketik nama Anda pada kolom pencarian di bawah ini untuk melihat divisi, paket pemeriksaan, tanggal, dan jam MCU.
+                </p>
             </div>
-            <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
-                Portal Cek Jadwal & Paket MCU Karyawan
-            </h1>
-            <p class="text-sm sm:text-base text-slate-500 max-w-xl mx-auto leading-relaxed">
-                Ketik nama Anda pada kolom pencarian di bawah ini untuk melihat divisi, paket pemeriksaan, tanggal, dan jam MCU.
-            </p>
         </section>
 
         <!-- Kotak Pencarian Live Search -->
@@ -887,12 +893,12 @@
             ["Romli","Laboratorium","Male","Masa Kerja (<1 Tahun)","Belum Dijadwalkan","Belum Ditentukan"]
         ];
 
-        // Konfigurasi Detail Paket MCU
+        // Konfigurasi Detail Paket MCU (Sesuai Daftar Excel)
         const paketConfig = {
             "Paket 1": {
                 badgeClass: "bg-sky-50 border-sky-200 text-sky-900",
                 iconClass: "bg-sky-600 text-white",
-                desc: "Pemeriksaan kesehatan dasar berkala: Pemeriksaan fisik dokter, tanda vital, visus & buta warna, darah lengkap, urin lengkap, gula darah puasa, profil lipid, fungsi hati & ginjal, serta Rontgen Thorax.",
+                desc: "Rincian pemeriksaan Paket 1: 1. Pemeriksaan Fisik Dokter | 2. Darah Lengkap + LED | 3. Golongan Darah | 4. Refraksi Mata | 5. SGOT, SGPT | 6. Urine Lengkap | 7. Ureum & Kreatinin | 8. Rontgen | 9. Gula Darah Puasa | 10. HBA1C | 11. Kolesterol, HDL, LDL, Trigliserida | 12. Asam Urat.",
                 tips: [
                     "Wajib berpuasa selama 10–12 jam sebelum pengambilan sampel darah (hanya diperbolehkan minum air putih).",
                     "Istirahat/tidur yang cukup minimal 6–8 jam pada malam sebelumnya.",
@@ -902,7 +908,7 @@
             "Paket 1 + EKG": {
                 badgeClass: "bg-indigo-50 border-indigo-200 text-indigo-900",
                 iconClass: "bg-indigo-600 text-white",
-                desc: "Cakupan lengkap Paket 1 ditambah pemeriksaan rekam aktivitas listrik jantung (Elektrokardiogram / EKG) untuk deteksi dini kesehatan kardiovaskular.",
+                desc: "Rincian pemeriksaan Paket 1 + EKG: 1. Pemeriksaan Fisik Dokter | 2. Darah Lengkap + LED | 3. Golongan Darah | 4. Refraksi Mata | 5. SGOT, SGPT | 6. Urine Lengkap | 7. Ureum & Kreatinin | 8. Rontgen | 9. Gula Darah Puasa | 10. HBA1C | 11. Kolesterol, HDL, LDL, Trigliserida | 12. Asam Urat | 13. EKG > 40 tahun.",
                 tips: [
                     "Wajib berpuasa selama 10–12 jam sebelum cek darah (hanya diperbolehkan minum air putih).",
                     "Hindari konsumsi kopi/kafein, merokok, dan olahraga berat minimal 24 jam sebelum tes EKG.",
@@ -912,17 +918,17 @@
             "Paket 2": {
                 badgeClass: "bg-teal-50 border-teal-200 text-teal-900",
                 iconClass: "bg-teal-600 text-white",
-                desc: "Pemeriksaan kesehatan khusus area operasional/laboratorium: Mencakup seluruh pemeriksaan Paket 1 ditambah Spirometri (fungsi paru) dan Audiometri (fungsi pendengaran).",
+                desc: "Rincian pemeriksaan Paket 2: 1. Pemeriksaan Fisik Dokter - (Tes Buta warna, ..... ) | 2. Darah Lengkap + LED | 3. Golongan Darah | 4. Refraksi Mata | 5. SGOT, SGPT | 6. Urine Lengkap | 7. Ureum & Kreatinin | 8. Rontgen | 9. Gula Darah Puasa | 10. HBA1C | 11. Kolesterol, HDL, LDL, Trigliserida | 12. Asam Urat | 13. Spirometri.",
                 tips: [
                     "Wajib berpuasa selama 10–12 jam sebelum pengambilan sampel darah (hanya minum air putih).",
-                    "Hindari paparan suara bising keras minimal 12–14 jam sebelum pemeriksaan Audiometri.",
+                    "Hindari paparan suara bising keras minimal 12–14 jam sebelum pemeriksaan.",
                     "Tidak merokok sebelum tes Spirometri agar kapasitas pernapasan terbaca optimal."
                 ]
             },
             "Paket 2 + EKG": {
                 badgeClass: "bg-emerald-50 border-emerald-200 text-emerald-900",
                 iconClass: "bg-emerald-600 text-white",
-                desc: "Pemeriksaan komprehensif menyeluruh: Mencakup Paket 1, Spirometri (fungsi paru), Audiometri (pendengaran), serta Elektrokardiogram (EKG jantung).",
+                desc: "Rincian pemeriksaan Paket 2 + EKG: 1. Pemeriksaan Fisik Dokter - (Tes Buta warna, ..... ) | 2. Darah Lengkap + LED | 3. Golongan Darah | 4. Refraksi Mata | 5. SGOT, SGPT | 6. Urine Lengkap | 7. Ureum & Kreatinin | 8. Rontgen | 9. Gula Darah Puasa | 10. HBA1C | 11. Kolesterol, HDL, LDL, Trigliserida | 12. Asam Urat | 13. Spirometri | 14. EKG > 40 tahun.",
                 tips: [
                     "Wajib berpuasa selama 10–12 jam sebelum cek darah (hanya diperbolehkan minum air putih).",
                     "Hindari kafein, rokok, olahraga berat, serta paparan bising keras sebelum pemeriksaan.",
