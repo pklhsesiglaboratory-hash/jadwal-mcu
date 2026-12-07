@@ -59,13 +59,7 @@
                 </div>
             </div>
 
-            <!-- Badge Total Database -->
-            <div class="flex items-center gap-2">
-                <span id="db-count-badge" class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 bg-slate-100 px-3 py-1.5 rounded-full">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                    <span>493 Data Karyawan</span>
-                </span>
-            </div>
+
         </div>
     </header>
 
@@ -227,7 +221,136 @@
 
     </main>
 
-    <!-- Banner Informasi & Footer dengan Opsi Upload CSV Update -->
+    <!-- Sub-Page / Modal Khusus Admin (/admin) -->
+    <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-lg w-full overflow-hidden animate-fade-in-up my-auto">
+            <!-- Header Admin -->
+            <div class="bg-gradient-to-r from-slate-900 via-brand-900 to-slate-900 px-6 py-5 text-white flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center">
+                        <i data-lucide="shield-check" class="w-5 h-5 text-sky-300"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-base leading-tight">Panel Admin MCU</h2>
+                        <p class="text-xs text-slate-300">Pembaruan Jadwal & Jam Pemeriksaan</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeAdminPage()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors" title="Kembali ke Beranda">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Form Login Admin -->
+            <form id="admin-login-form" onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
+                <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200/80 text-xs text-slate-600 flex items-start gap-2.5">
+                    <i data-lucide="lock" class="w-4 h-4 text-brand-600 shrink-0 mt-0.5"></i>
+                    <span>Silakan masukkan kredensial administrator <strong>HSE & HRD</strong> untuk mengakses fitur pembaruan data CSV jadwal MCU.</span>
+                </div>
+
+                <div id="admin-login-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-medium text-rose-700 flex items-center gap-2">
+                    <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+                    <span>Username atau Password salah!</span>
+                </div>
+
+                <div>
+                    <label for="admin-user" class="block text-xs font-semibold text-slate-700 mb-1.5">Username</label>
+                    <input
+                        type="text"
+                        id="admin-user"
+                        required
+                        autocomplete="username"
+                        placeholder="Masukkan username admin"
+                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-brand-600 focus:ring-3 focus:ring-brand-500/10 transition-all"
+                    >
+                </div>
+
+                <div>
+                    <label for="admin-pass" class="block text-xs font-semibold text-slate-700 mb-1.5">Password</label>
+                    <input
+                        type="password"
+                        id="admin-pass"
+                        required
+                        autocomplete="current-password"
+                        placeholder="Masukkan password"
+                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-brand-600 focus:ring-3 focus:ring-brand-500/10 transition-all"
+                    >
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-2.5">
+                    <button
+                        type="button"
+                        onclick="closeAdminPage()"
+                        class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors"
+                    >
+                        Batal
+                    </button>
+                    <button
+                        type="submit"
+                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm transition-colors"
+                    >
+                        <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+                        <span>Masuk Panel Admin</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Dashboard Admin (Tampil Setelah Login Berhasil) -->
+            <div id="admin-dashboard" class="hidden p-6 space-y-5">
+                <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200/80 rounded-xl px-4 py-3">
+                    <div class="flex items-center gap-2.5 text-xs text-emerald-900">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span>Login sebagai <strong>admin</strong> • Akses Terverifikasi</span>
+                    </div>
+                    <button type="button" onclick="logoutAdmin()" class="text-xs font-semibold text-rose-600 hover:text-rose-700">
+                        Keluar
+                    </button>
+                </div>
+
+                <div class="space-y-2">
+                    <h3 class="text-sm font-bold text-slate-900">Unggah File CSV Jadwal & Jam Terbaru</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Pastikan format kolom CSV sesuai urutan: <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">Nama Karyawan, Divisi, Jenis Kelamin, Paket MCU, Jadwal, Jam</code>.
+                    </p>
+                </div>
+
+                <div class="border-2 border-dashed border-slate-200 hover:border-brand-500 rounded-2xl p-6 text-center transition-colors bg-slate-50/50">
+                    <input type="file" id="csv-upload-input" accept=".csv" class="hidden" onchange="handleCSVUpload(event)">
+                    <div class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto mb-3">
+                        <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-800 mb-1">Pilih file CSV data MCU yang sudah diperbarui</p>
+                    <p class="text-[11px] text-slate-400 mb-4">Mendukung pemisah koma (,) maupun titik koma (;)</p>
+                    <button
+                        type="button"
+                        onclick="document.getElementById('csv-upload-input').click()"
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm transition-colors"
+                    >
+                        <i data-lucide="upload" class="w-4 h-4"></i>
+                        <span>Upload CSV Update</span>
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                    <button
+                        type="button"
+                        onclick="resetLocalData()"
+                        class="text-xs font-medium text-slate-400 hover:text-rose-600 transition-colors"
+                    >
+                        Reset ke data bawaan
+                    </button>
+                    <button
+                        type="button"
+                        onclick="closeAdminPage()"
+                        class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors"
+                    >
+                        Selesai & Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Banner Informasi & Footer -->
     <footer class="max-w-3xl w-full mx-auto px-4 sm:px-6 pb-8 pt-4 space-y-4">
         <!-- Banner Sopan Informasi Jadwal -->
         <div class="bg-sky-50/90 border border-sky-200/80 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -239,18 +362,17 @@
                 </div>
             </div>
 
-            <!-- Fitur Opsional Panitia/Admin: Upload CSV Update -->
+            <!-- Akses Sub-Page Admin -->
             <div class="shrink-0">
-                <input type="file" id="csv-upload-input" accept=".csv" class="hidden" onchange="handleCSVUpload(event)">
-                <button
-                    type="button"
-                    onclick="document.getElementById('csv-upload-input').click()"
+                <a
+                    href="/admin"
+                    onclick="openAdminPage(event)"
                     class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 shadow-2xs text-xs font-semibold transition-colors"
-                    title="Khusus Admin/HSE: Unggah file CSV terbaru jika kolom Jadwal & Jam sudah diisi"
+                    title="Login Khusus Admin HSE & HRD"
                 >
-                    <i data-lucide="upload" class="w-3.5 h-3.5 text-brand-600"></i>
-                    <span>Upload CSV Update</span>
-                </button>
+                    <i data-lucide="key-round" class="w-3.5 h-3.5 text-brand-600"></i>
+                    <span>Admin</span>
+                </a>
             </div>
         </div>
 
@@ -825,17 +947,115 @@
         const resultSection = document.getElementById('result-section');
         const initialHelper = document.getElementById('initial-helper');
 
-        // Inisialisasi Ikon
+        const defaultMcuData = JSON.parse(JSON.stringify(mcuData));
+        const STORAGE_KEY = 'mcu_portal_data_v1';
+        const ADMIN_AUTH_KEY = 'mcu_admin_logged_in';
+
+        // Muat data tersimpan jika admin pernah upload CSV update
+        try {
+            const savedData = localStorage.getItem(STORAGE_KEY);
+            if (savedData) {
+                const parsedSaved = JSON.parse(savedData);
+                if (Array.isArray(parsedSaved) && parsedSaved.length > 0) {
+                    mcuData = parsedSaved;
+                }
+            }
+        } catch (err) {
+            console.warn('Gagal membaca penyimpanan lokal:', err);
+        }
+
+        // Inisialisasi Ikon & Cek Rute /admin
         document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
-            updateDbBadge();
+            checkAdminRoute();
         });
 
-        function updateDbBadge() {
-            document.getElementById('db-count-badge').innerHTML = `
-                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                <span>${mcuData.length} Data Karyawan</span>
-            `;
+        window.addEventListener('popstate', () => {
+            checkAdminRoute();
+        });
+
+        function checkAdminRoute() {
+            const path = window.location.pathname.replace(/\/+$/, '');
+            const hash = window.location.hash;
+            if (path === '/admin' || hash === '#admin') {
+                showAdminModal();
+            } else {
+                document.getElementById('admin-modal').classList.add('hidden');
+            }
+        }
+
+        function openAdminPage(e) {
+            if (e) e.preventDefault();
+            try {
+                window.history.pushState({ page: 'admin' }, '', '/admin');
+            } catch (err) {
+                window.location.hash = 'admin';
+            }
+            showAdminModal();
+        }
+
+        function closeAdminPage() {
+            document.getElementById('admin-modal').classList.add('hidden');
+            try {
+                if (window.location.pathname.replace(/\/+$/, '') === '/admin') {
+                    window.history.pushState({ page: 'home' }, '', '/');
+                }
+            } catch (err) {
+                if (window.location.hash === '#admin') {
+                    window.history.replaceState(null, '', window.location.pathname);
+                }
+            }
+        }
+
+        function showAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            const loginForm = document.getElementById('admin-login-form');
+            const dashboard = document.getElementById('admin-dashboard');
+            const loginError = document.getElementById('admin-login-error');
+
+            loginError.classList.add('hidden');
+            modal.classList.remove('hidden');
+
+            if (sessionStorage.getItem(ADMIN_AUTH_KEY) === 'true') {
+                loginForm.classList.add('hidden');
+                dashboard.classList.remove('hidden');
+            } else {
+                loginForm.classList.remove('hidden');
+                dashboard.classList.add('hidden');
+                setTimeout(() => document.getElementById('admin-user').focus(), 100);
+            }
+            lucide.createIcons();
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('admin-user').value.trim();
+            const pass = document.getElementById('admin-pass').value;
+            const loginError = document.getElementById('admin-login-error');
+
+            if (user === 'admin' && pass === 'adminsehat') {
+                sessionStorage.setItem(ADMIN_AUTH_KEY, 'true');
+                loginError.classList.add('hidden');
+                document.getElementById('admin-login-form').reset();
+                showAdminModal();
+                showToast('Login admin berhasil!');
+            } else {
+                loginError.classList.remove('hidden');
+                lucide.createIcons();
+            }
+        }
+
+        function logoutAdmin() {
+            sessionStorage.removeItem(ADMIN_AUTH_KEY);
+            showAdminModal();
+            showToast('Anda telah keluar dari panel admin.');
+        }
+
+        function resetLocalData() {
+            localStorage.removeItem(STORAGE_KEY);
+            mcuData = JSON.parse(JSON.stringify(defaultMcuData));
+            resetSearch();
+            showToast('Data dikembalikan ke pengaturan awal.');
         }
 
         // Event Listener Input Pencarian (Live Search)
@@ -1018,9 +1238,13 @@
                 const parsed = parseCSV(text);
                 if (parsed.length > 0) {
                     mcuData = parsed;
-                    updateDbBadge();
+                    try {
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+                    } catch (err) {
+                        console.warn('Gagal menyimpan ke localStorage:', err);
+                    }
                     resetSearch();
-                    showToast(`Berhasil memuat ${parsed.length} data karyawan dari CSV terbaru!`);
+                    showToast('Data jadwal & jam MCU berhasil diperbarui!');
                 } else {
                     showToast('Format CSV tidak sesuai atau kosong.');
                 }
