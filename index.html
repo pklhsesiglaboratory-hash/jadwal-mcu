@@ -151,16 +151,61 @@
             <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/60 to-transparent z-20"></div>
             
             <div class="relative z-20">
-                <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 text-sky-100 border border-white/25 text-xs font-semibold mb-4 backdrop-blur-xl shadow-sm">
-                    
-                    <span>Cek Jadwal & Paket Pemeriksaan Kesehatan</span>
-                </div>
                 <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3 text-white drop-shadow-xs">
                     Portal Cek Jadwal & Paket MCU Karyawan
                 </h1>
                 <p class="text-sm sm:text-base text-slate-200/90 max-w-xl mx-auto leading-relaxed font-normal">
                     Ketik nama Anda pada kolom pencarian di bawah ini untuk melihat divisi, paket pemeriksaan, tanggal, dan jam MCU.
                 </p>
+            </div>
+        </section>
+
+        <!-- Bagian Countdown & Cek Jadwal Pemeriksaan (Sebelum Kolom Pencarian Nama) -->
+        <section class="max-w-2xl mx-auto mb-5 space-y-4">
+            <!-- Countdown Pelaksanaan MCU -->
+            <div class="ios-glass rounded-[26px] p-4 sm:p-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3.5">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-[11px] bg-ios-blue/15 text-ios-blue border border-ios-blue/20 flex items-center justify-center shrink-0">
+                            <i data-lucide="timer" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs sm:text-sm font-bold text-slate-900 block leading-tight">Hitung Mundur Pelaksanaan MCU</span>
+                            <span id="countdown-target-label" class="text-[11px] text-slate-500 font-medium">Menuju Jadwal MCU Karyawan</span>
+                        </div>
+                    </div>
+                    <span id="countdown-status-badge" class="self-start sm:self-center inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-ios-blue/10 text-ios-blue border border-ios-blue/20 text-[11px] font-semibold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-ios-blue animate-pulse"></span>
+                        <span>Persiapan MCU</span>
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-4 gap-2.5 sm:gap-3 text-center">
+                    <div class="ios-glass-subtle rounded-[18px] py-2.5 px-2">
+                        <span id="cd-days" class="text-xl sm:text-2xl font-extrabold text-slate-900 tabular-nums block leading-none">00</span>
+                        <span class="text-[10px] sm:text-[11px] font-semibold text-slate-500 uppercase tracking-wider mt-1.5 block">Hari</span>
+                    </div>
+                    <div class="ios-glass-subtle rounded-[18px] py-2.5 px-2">
+                        <span id="cd-hours" class="text-xl sm:text-2xl font-extrabold text-slate-900 tabular-nums block leading-none">00</span>
+                        <span class="text-[10px] sm:text-[11px] font-semibold text-slate-500 uppercase tracking-wider mt-1.5 block">Jam</span>
+                    </div>
+                    <div class="ios-glass-subtle rounded-[18px] py-2.5 px-2">
+                        <span id="cd-minutes" class="text-xl sm:text-2xl font-extrabold text-slate-900 tabular-nums block leading-none">00</span>
+                        <span class="text-[10px] sm:text-[11px] font-semibold text-slate-500 uppercase tracking-wider mt-1.5 block">Menit</span>
+                    </div>
+                    <div class="ios-glass-subtle rounded-[18px] py-2.5 px-2">
+                        <span id="cd-seconds" class="text-xl sm:text-2xl font-extrabold text-ios-blue tabular-nums block leading-none">00</span>
+                        <span class="text-[10px] sm:text-[11px] font-semibold text-slate-500 uppercase tracking-wider mt-1.5 block">Detik</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Label / Header Cek Jadwal & Paket Pemeriksaan Kesehatan -->
+            <div class="flex items-center justify-center">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full ios-glass text-slate-800 text-xs sm:text-sm font-bold shadow-xs">
+                    <i data-lucide="calendar-check-2" class="w-4 h-4 text-ios-blue"></i>
+                    <span>Cek Jadwal & Paket Pemeriksaan Kesehatan</span>
+                </div>
             </div>
         </section>
 
@@ -390,6 +435,30 @@
                     </button>
                 </div>
 
+                <!-- Pengaturan Tanggal Countdown MCU -->
+                <div class="p-4 rounded-[20px] bg-white/60 border border-white space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                            <i data-lucide="timer" class="w-3.5 h-3.5 text-ios-blue"></i>
+                            <span>Atur Target Tanggal Countdown MCU</span>
+                        </h3>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input
+                            type="datetime-local"
+                            id="admin-countdown-input"
+                            class="flex-grow px-3.5 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-ios-blue"
+                        >
+                        <button
+                            type="button"
+                            onclick="saveCountdownDate()"
+                            class="px-4 py-2 rounded-xl bg-ios-blue hover:bg-sky-600 text-white text-xs font-semibold transition-all shrink-0"
+                        >
+                            Simpan Waktu
+                        </button>
+                    </div>
+                </div>
+
                 <div class="space-y-1.5">
                     <h3 class="text-sm font-bold text-slate-900">Unggah File CSV Jadwal & Jam Terbaru</h3>
                     <p class="text-xs text-slate-600 leading-relaxed">
@@ -434,8 +503,15 @@
         </div>
     </div>
 
-               <!-- Akses Sub-Page Admin -->
-            <div class="shrink-0 self-end sm:self-center">
+    <!-- Footer & Akses Admin -->
+    <footer class="max-w-3xl w-full mx-auto px-4 sm:px-6 pb-8 pt-4 space-y-4">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="text-center sm:text-left text-xs font-medium text-slate-500">
+                © 2026 Portal Informasi Medical Check-Up Karyawan • Tim HSE & HRD
+            </div>
+
+            <!-- Akses Sub-Page Admin -->
+            <div class="shrink-0">
                 <a
                     href="/admin"
                     onclick="openAdminPage(event)"
@@ -446,10 +522,6 @@
                     <span>Admin</span>
                 </a>
             </div>
-        </div>
-
-        <div class="text-center text-xs font-medium text-slate-500">
-            © 2026 Portal Informasi Medical Check-Up Karyawan • Tim HSE & HRD
         </div>
     </footer>
 
@@ -1036,9 +1108,91 @@
             console.warn('Gagal membaca penyimpanan lokal:', err);
         }
 
-        // Inisialisasi Ikon & Cek Rute /admin
+        // Konfigurasi Countdown MCU
+        const COUNTDOWN_STORAGE_KEY = 'mcu_countdown_target_v1';
+        // Default target: 15 Desember 2026 pukul 07:30 WIB (dapat diubah melalui Panel Admin)
+        const DEFAULT_COUNTDOWN_ISO = '2026-12-15T07:30:00+07:00';
+
+        function getTargetCountdownDate() {
+            const saved = localStorage.getItem(COUNTDOWN_STORAGE_KEY);
+            if (saved) {
+                const parsed = new Date(saved);
+                if (!isNaN(parsed.getTime())) return parsed;
+            }
+            return new Date(DEFAULT_COUNTDOWN_ISO);
+        }
+
+        function formatTargetLabel(dateObj) {
+            try {
+                const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' };
+                return 'Target: ' + dateObj.toLocaleDateString('id-ID', options) + ' WIB';
+            } catch (e) {
+                return 'Menuju Jadwal MCU Karyawan';
+            }
+        }
+
+        function startMcuCountdown() {
+            const daysEl = document.getElementById('cd-days');
+            const hoursEl = document.getElementById('cd-hours');
+            const minutesEl = document.getElementById('cd-minutes');
+            const secondsEl = document.getElementById('cd-seconds');
+            const labelEl = document.getElementById('countdown-target-label');
+            const badgeEl = document.getElementById('countdown-status-badge');
+
+            function updateTimer() {
+                const targetDate = getTargetCountdownDate();
+                if (labelEl) labelEl.textContent = formatTargetLabel(targetDate);
+
+                const now = new Date().getTime();
+                const distance = targetDate.getTime() - now;
+
+                if (distance <= 0) {
+                    daysEl.textContent = '00';
+                    hoursEl.textContent = '00';
+                    minutesEl.textContent = '00';
+                    secondsEl.textContent = '00';
+                    if (badgeEl) {
+                        badgeEl.className = 'self-start sm:self-center inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 border border-emerald-500/25 text-[11px] font-semibold';
+                        badgeEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-ios-green"></span><span>Pelaksanaan Dimulai</span>';
+                    }
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                daysEl.textContent = String(days).padStart(2, '0');
+                hoursEl.textContent = String(hours).padStart(2, '0');
+                minutesEl.textContent = String(minutes).padStart(2, '0');
+                secondsEl.textContent = String(seconds).padStart(2, '0');
+            }
+
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        }
+
+        function saveCountdownDate() {
+            const input = document.getElementById('admin-countdown-input');
+            if (!input || !input.value) {
+                showToast('Pilih tanggal dan jam terlebih dahulu.');
+                return;
+            }
+            const newDate = new Date(input.value);
+            if (isNaN(newDate.getTime())) {
+                showToast('Format tanggal tidak valid.');
+                return;
+            }
+            localStorage.setItem(COUNTDOWN_STORAGE_KEY, newDate.toISOString());
+            startMcuCountdown();
+            showToast('Waktu countdown MCU berhasil diperbarui!');
+        }
+
+        // Inisialisasi Ikon, Countdown & Cek Rute /admin
         document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
+            startMcuCountdown();
             checkAdminRoute();
         });
 
@@ -1091,6 +1245,12 @@
             if (sessionStorage.getItem(ADMIN_AUTH_KEY) === 'true') {
                 loginForm.classList.add('hidden');
                 dashboard.classList.remove('hidden');
+                const cdInput = document.getElementById('admin-countdown-input');
+                if (cdInput) {
+                    const target = getTargetCountdownDate();
+                    const tzOffset = target.getTimezoneOffset() * 60000;
+                    cdInput.value = new Date(target.getTime() - tzOffset).toISOString().slice(0, 16);
+                }
             } else {
                 loginForm.classList.remove('hidden');
                 dashboard.classList.add('hidden');
@@ -1125,9 +1285,11 @@
 
         function resetLocalData() {
             localStorage.removeItem(STORAGE_KEY);
+            localStorage.removeItem(COUNTDOWN_STORAGE_KEY);
             mcuData = JSON.parse(JSON.stringify(defaultMcuData));
+            startMcuCountdown();
             resetSearch();
-            showToast('Data dikembalikan ke pengaturan awal.');
+            showToast('Data & waktu countdown dikembalikan ke pengaturan awal.');
         }
 
         // Event Listener Input Pencarian (Live Search)
