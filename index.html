@@ -120,20 +120,23 @@
 
     <!-- Header ala iOS Navigation Bar -->
     <header class="ios-nav-blur sticky top-0 z-30 transition-all">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-[13px] bg-white/85 flex items-center justify-center overflow-hidden shadow-md shadow-sky-500/15 border border-white/60 shrink-0">
-    <img src="https://api.kristaonline.com/storage/uploads/show-preview/images/70e1a353874e0832d4c75c4dc9f6bcc6.png" alt="Logo MCU" class="w-full h-full object-contain p-1">
-                <div>
-                    <span class="font-bold text-slate-900 text-sm sm:text-base tracking-tight block leading-tight">Portal MCU Karyawan</span>
-                    <span class="text-[11px] text-slate-500 font-medium">HSE & Human Resource Dept.</span>
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="h-10 px-2.5 rounded-[13px] bg-white/95 flex items-center justify-center shadow-xs border border-slate-200/70 shrink-0">
+                    <img src="https://api.kristaonline.com/storage/uploads/show-preview/images/70e1a353874e0832d4c75c4dc9f6bcc6.png" alt="Logo SIG" class="h-6 sm:h-7 w-auto object-contain">
+                </div>
+                <div class="h-6 w-px bg-slate-300/70 hidden sm:block shrink-0"></div>
+                <div class="min-w-0">
+                    <span class="font-bold text-slate-900 text-sm sm:text-base tracking-tight block leading-tight truncate">Portal MCU Karyawan</span>
+                    <span class="text-[11px] text-slate-500 font-medium block truncate">HSE & Human Resource Dept.</span>
                 </div>
             </div>
 
             <!-- Pill Status Indikator -->
-            <div class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full ios-glass-subtle text-[11px] font-semibold text-slate-600">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full ios-glass-subtle text-[11px] font-semibold text-slate-600 shrink-0">
                 <span class="w-2 h-2 rounded-full bg-ios-green animate-pulse"></span>
-                <span>Layanan Aktif</span>
+                <span class="hidden sm:inline">Layanan Aktif</span>
+                <span class="sm:hidden">Aktif</span>
             </div>
         </div>
     </header>
