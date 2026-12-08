@@ -51,23 +51,43 @@
         // ==========================================
         // SLIDER & LIGHTBOX HAMPIR FULL SCREEN POSTER
         // ==========================================
-        const posterSlidesData = [
-            {
-                src: document.querySelector('#poster-slider-track img[alt*="Hadir Kembali"]').src,
-                title: "Informasi Jadwal & Lokasi MCU 2026",
-                caption: "Slide 1 dari 2 • Informasi Jadwal & Lokasi MCU 2026"
-            },
-            {
-                src: document.querySelector('#poster-slider-track img[alt*="Persiapan Sebelum"]').src,
-                title: "Persiapan Sebelum Medical Check Up",
-                caption: "Slide 2 dari 2 • Persiapan Sebelum Medical Check Up"
-            }
-        ];
-
+        let posterSlidesData = [];
         let currentPosterSlide = 0;
         let isLightboxZoomed = false;
 
+        function initPosterSlider() {
+            const img1 = document.querySelector('#poster-slider-track img[alt*="Hadir Kembali"]');
+            const img2 = document.querySelector('#poster-slider-track img[alt*="Persiapan Sebelum"]');
+
+            posterSlidesData = [
+                {
+                    src: img1 ? img1.src : '',
+                    title: "Informasi Jadwal & Lokasi MCU 2026",
+                    caption: "Slide 1 dari 2 • Informasi Jadwal & Lokasi MCU 2026"
+                },
+                {
+                    src: img2 ? img2.src : '',
+                    title: "Persiapan Sebelum Medical Check Up",
+                    caption: "Slide 2 dari 2 • Persiapan Sebelum Medical Check Up"
+                }
+            ];
+
+            const posterTrack = document.getElementById('poster-slider-track');
+            if (posterTrack) {
+                posterTrack.addEventListener('scroll', () => {
+                    const slideWidth = posterTrack.clientWidth;
+                    if (slideWidth > 0) {
+                        const idx = Math.round(posterTrack.scrollLeft / slideWidth);
+                        if (idx !== currentPosterSlide && idx >= 0 && idx < posterSlidesData.length) {
+                            updatePosterSlideUI(idx);
+                        }
+                    }
+                }, { passive: true });
+            }
+        }
+
         function updatePosterSlideUI(index) {
+            if (!posterSlidesData[index]) return;
             currentPosterSlide = index;
             const captionEl = document.getElementById('poster-slide-caption');
             if (captionEl) captionEl.textContent = posterSlidesData[index].caption;
@@ -92,30 +112,19 @@
         }
 
         function nextPosterSlide() {
+            if (posterSlidesData.length === 0) return;
             const nextIdx = (currentPosterSlide + 1) % posterSlidesData.length;
             goToPosterSlide(nextIdx);
         }
 
         function prevPosterSlide() {
+            if (posterSlidesData.length === 0) return;
             const prevIdx = (currentPosterSlide - 1 + posterSlidesData.length) % posterSlidesData.length;
             goToPosterSlide(prevIdx);
         }
 
-        // Sinkronisasi saat pengguna swipe manual di HP/touchpad
-        const posterTrack = document.getElementById('poster-slider-track');
-        if (posterTrack) {
-            posterTrack.addEventListener('scroll', () => {
-                const slideWidth = posterTrack.clientWidth;
-                if (slideWidth > 0) {
-                    const idx = Math.round(posterTrack.scrollLeft / slideWidth);
-                    if (idx !== currentPosterSlide && idx >= 0 && idx < posterSlidesData.length) {
-                        updatePosterSlideUI(idx);
-                    }
-                }
-            }, { passive: true });
-        }
-
         function openPosterLightbox(index = 0) {
+            if (posterSlidesData.length === 0) initPosterSlider();
             const modal = document.getElementById('poster-lightbox');
             if (!modal) return;
             setLightboxSlide(index);
@@ -133,6 +142,7 @@
         }
 
         function setLightboxSlide(index) {
+            if (!posterSlidesData[index]) return;
             resetLightboxZoom();
             currentPosterSlide = index;
             goToPosterSlide(index);
@@ -158,11 +168,13 @@
 
         function nextLightboxSlide(e) {
             if (e) e.stopPropagation();
+            if (posterSlidesData.length === 0) return;
             setLightboxSlide((currentPosterSlide + 1) % posterSlidesData.length);
         }
 
         function prevLightboxSlide(e) {
             if (e) e.stopPropagation();
+            if (posterSlidesData.length === 0) return;
             setLightboxSlide((currentPosterSlide - 1 + posterSlidesData.length) % posterSlidesData.length);
         }
 
@@ -197,7 +209,6 @@
             lucide.createIcons();
         }
 
-        // Navigasi Keyboard (Panah Kiri/Kanan & ESC) saat Lightbox terbuka
         document.addEventListener('keydown', (e) => {
             const modal = document.getElementById('poster-lightbox');
             if (!modal || modal.classList.contains('hidden')) return;
@@ -206,6 +217,7 @@
             if (e.key === 'ArrowLeft') prevLightboxSlide();
         });
 
+        document.addEventListener('DOMContentLoaded', initPosterSlider);
     </script>
     <style>
         /* Latar belakang Mesh khas iOS */
@@ -1884,10 +1896,10 @@
         // Helper Escape HTML & Highlight
         function escapeHtml(str) {
             return String(str)
-                .replace(/&/g, '&')
-                .replace(/</g, '<')
-                .replace(/>/g, '>')
-                .replace(/"/g, '"');
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
         }
 
         function highlightMatch(text, query) {
