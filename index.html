@@ -725,17 +725,17 @@
     </div>
 
     <!-- Sub-Page / Modal Khusus Admin (/admin) dengan iOS Sheet Glass -->
-    <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-slate-900/35 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-        <div class="ios-glass-thick rounded-[30px] max-w-lg w-full overflow-hidden animate-ios-pop my-auto">
+    <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="ios-glass-thick rounded-[30px] max-w-4xl w-full overflow-hidden animate-ios-pop my-auto max-h-[92vh] flex flex-col">
             <!-- Header Admin -->
-            <div class="bg-gradient-to-r from-slate-900/95 via-sky-950/95 to-slate-900/95 px-6 py-5 text-white flex items-center justify-between border-b border-white/15">
+            <div class="bg-gradient-to-r from-slate-900/95 via-sky-950/95 to-slate-900/95 px-6 py-4 text-white flex items-center justify-between border-b border-white/15 shrink-0">
                 <div class="flex items-center gap-3">
                     <div class="w-9 h-9 rounded-[12px] bg-white/15 border border-white/20 flex items-center justify-center">
                         <i data-lucide="shield-check" class="w-5 h-5 text-sky-300"></i>
                     </div>
                     <div>
                         <h2 class="font-bold text-base leading-tight">Panel Admin MCU</h2>
-                        <p class="text-xs text-slate-300">Pembaruan Jadwal & Jam Pemeriksaan</p>
+                        <p class="text-xs text-slate-300">Rekapitulasi Paket, Detail Karyawan & Jadwal</p>
                     </div>
                 </div>
                 <button type="button" onclick="closeAdminPage()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 active:scale-90 flex items-center justify-center text-white transition-all" title="Kembali ke Beranda">
@@ -744,10 +744,10 @@
             </div>
 
             <!-- Form Login Admin -->
-            <form id="admin-login-form" onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
+            <form id="admin-login-form" onsubmit="handleAdminLogin(event)" class="p-6 space-y-4 max-w-lg mx-auto w-full">
                 <div class="p-3.5 rounded-[18px] bg-sky-500/10 border border-sky-500/20 text-xs text-slate-700 flex items-start gap-2.5">
                     <i data-lucide="lock" class="w-4 h-4 text-ios-blue shrink-0 mt-0.5"></i>
-                    <span>Silakan masukkan kredensial administrator <strong>HSE & HRD</strong> untuk mengakses fitur pembaruan data CSV jadwal MCU.</span>
+                    <span>Silakan masukkan kredensial administrator <strong>HSE & HRD</strong> untuk mengakses rekap paket, detail karyawan, dan pembaruan jadwal MCU.</span>
                 </div>
 
                 <div id="admin-login-error" class="hidden p-3 rounded-[16px] bg-red-500/10 border border-red-500/25 text-xs font-semibold text-red-700 flex items-center gap-2">
@@ -798,65 +798,140 @@
             </form>
 
             <!-- Dashboard Admin (Tampil Setelah Login Berhasil) -->
-            <div id="admin-dashboard" class="hidden p-6 space-y-5">
-                <div class="flex items-center justify-between bg-emerald-500/12 border border-emerald-500/25 rounded-[18px] px-4 py-3">
+            <div id="admin-dashboard" class="hidden p-5 sm:p-6 space-y-5 overflow-y-auto">
+                <!-- Status Bar Login -->
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-emerald-500/12 border border-emerald-500/25 rounded-[18px] px-4 py-3">
                     <div class="flex items-center gap-2.5 text-xs text-emerald-950">
                         <span class="w-2 h-2 rounded-full bg-ios-green"></span>
-                        <span>Login sebagai <strong>admin</strong> • Akses Terverifikasi</span>
+                        <span>Login sebagai <strong>admin</strong> • Total Terdaftar: <strong id="admin-total-karyawan">0</strong> Karyawan</span>
                     </div>
                     <button type="button" onclick="logoutAdmin()" class="text-xs font-bold text-ios-red hover:opacity-80">
                         Keluar
                     </button>
                 </div>
 
-                <!-- Pengaturan Tanggal Countdown MCU -->
-                <div class="p-4 rounded-[20px] bg-white/60 border border-white space-y-2.5">
+                <!-- 1. Ringkasan Jumlah Karyawan per Paket MCU -->
+                <div class="space-y-2.5">
                     <div class="flex items-center justify-between">
-                        <h3 class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                            <i data-lucide="timer" class="w-3.5 h-3.5 text-ios-blue"></i>
-                            <span>Atur Target Tanggal Countdown MCU</span>
+                        <h3 class="text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                            <i data-lucide="pie-chart" class="w-4 h-4 text-ios-blue"></i>
+                            <span>Rekap Jumlah Karyawan per Paket MCU</span>
                         </h3>
+                        <span class="text-[11px] text-slate-500 font-medium">Klik kartu paket untuk memfilter tabel</span>
                     </div>
-                    <div class="flex flex-col sm:flex-row gap-2">
-                        <input
-                            type="datetime-local"
-                            id="admin-countdown-input"
-                            class="flex-grow px-3.5 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-ios-blue"
-                        >
+                    <div id="admin-package-summary" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                        <!-- Diisi otomatis via JS -->
+                    </div>
+                </div>
+
+                <!-- 2. Tabel Detail Karyawan -->
+                <div class="p-4 rounded-[22px] bg-white/70 border border-white space-y-3 shadow-xs">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <h3 class="text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                            <i data-lucide="users" class="w-4 h-4 text-ios-blue"></i>
+                            <span>Detail Data Karyawan (<span id="admin-filtered-count">0</span>)</span>
+                        </h3>
                         <button
                             type="button"
-                            onclick="saveCountdownDate()"
-                            class="px-4 py-2 rounded-xl bg-ios-blue hover:bg-sky-600 text-white text-xs font-semibold transition-all shrink-0"
+                            onclick="exportAdminCSV()"
+                            class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-semibold transition-all shadow-xs"
                         >
-                            Simpan Waktu
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                            <span>Unduh CSV</span>
                         </button>
                     </div>
-                </div>
 
-                <div class="space-y-1.5">
-                    <h3 class="text-sm font-bold text-slate-900">Unggah File CSV Jadwal & Jam Terbaru</h3>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                        Pastikan format kolom CSV sesuai urutan: <code class="bg-white/80 border border-slate-200/80 px-1.5 py-0.5 rounded-md text-slate-800">Nama Karyawan, Divisi, Jenis Kelamin, Paket MCU, Jadwal, Jam</code>.
-                    </p>
-                </div>
-
-                <div class="border-2 border-dashed border-slate-300/80 hover:border-ios-blue rounded-[22px] p-6 text-center transition-all bg-white/45">
-                    <input type="file" id="csv-upload-input" accept=".csv" class="hidden" onchange="handleCSVUpload(event)">
-                    <div class="w-12 h-12 rounded-[16px] bg-ios-blue/15 text-ios-blue flex items-center justify-center mx-auto mb-3">
-                        <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
+                    <!-- Filter & Pencarian Admin -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <div class="relative sm:col-span-2">
+                            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                            <input
+                                type="text"
+                                id="admin-search-input"
+                                oninput="renderAdminEmployeeTable()"
+                                placeholder="Cari nama, divisi, atau jadwal..."
+                                class="w-full pl-8 pr-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-ios-blue"
+                            >
+                        </div>
+                        <select
+                            id="admin-paket-filter"
+                            onchange="renderAdminEmployeeTable()"
+                            class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-ios-blue font-medium text-slate-700"
+                        >
+                            <option value="ALL">Semua Paket MCU</option>
+                        </select>
                     </div>
-                    <p class="text-xs font-bold text-slate-800 mb-1">Pilih file CSV data MCU yang sudah diperbarui</p>
-                    <p class="text-[11px] text-slate-500 mb-4">Mendukung pemisah koma (,) maupun titik koma (;)</p>
-                    <button
-                        type="button"
-                        onclick="document.getElementById('csv-upload-input').click()"
-                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ios-blue hover:bg-sky-600 active:scale-95 text-white text-xs font-semibold shadow-md shadow-ios-blue/25 transition-all"
-                    >
-                        <i data-lucide="upload" class="w-4 h-4"></i>
-                        <span>Upload CSV Update</span>
-                    </button>
+
+                    <!-- Tabel Scrollable -->
+                    <div class="overflow-x-auto max-h-72 overflow-y-auto rounded-xl border border-slate-200/80 bg-white">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead class="bg-slate-100/95 sticky top-0 z-10 text-[11px] font-bold text-slate-600 uppercase tracking-wider border-b border-slate-200">
+                                <tr>
+                                    <th class="py-2.5 px-3 w-10 text-center">No</th>
+                                    <th class="py-2.5 px-3">Nama Karyawan</th>
+                                    <th class="py-2.5 px-3">Divisi</th>
+                                    <th class="py-2.5 px-3">Gender</th>
+                                    <th class="py-2.5 px-3">Paket MCU</th>
+                                    <th class="py-2.5 px-3">Jadwal & Jam</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-employee-tbody" class="divide-y divide-slate-100 text-slate-700">
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
 
+                <!-- 3. Pengaturan Tanggal Countdown & Upload CSV -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Pengaturan Tanggal Countdown MCU -->
+                    <div class="p-4 rounded-[20px] bg-white/60 border border-white space-y-2.5 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xs font-bold text-slate-900 flex items-center gap-1.5 mb-1">
+                                <i data-lucide="timer" class="w-3.5 h-3.5 text-ios-blue"></i>
+                                <span>Target Tanggal Countdown MCU</span>
+                            </h3>
+                            <p class="text-[11px] text-slate-500">Atur waktu hitung mundur di halaman utama.</p>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-2 pt-1">
+                            <input
+                                type="datetime-local"
+                                id="admin-countdown-input"
+                                class="flex-grow px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-ios-blue"
+                            >
+                            <button
+                                type="button"
+                                onclick="saveCountdownDate()"
+                                class="px-4 py-2 rounded-xl bg-ios-blue hover:bg-sky-600 text-white text-xs font-semibold transition-all shrink-0"
+                            >
+                                Simpan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Unggah CSV -->
+                    <div class="p-4 rounded-[20px] bg-white/60 border border-white space-y-2.5 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xs font-bold text-slate-900 flex items-center gap-1.5 mb-1">
+                                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-ios-blue"></i>
+                                <span>Unggah CSV Jadwal & Jam Terbaru</span>
+                            </h3>
+                            <p class="text-[11px] text-slate-500">Urutan: <code class="bg-white px-1 rounded">Nama, Divisi, Gender, Paket, Jadwal, Jam</code></p>
+                        </div>
+                        <div class="pt-1">
+                            <input type="file" id="csv-upload-input" accept=".csv" class="hidden" onchange="handleCSVUpload(event)">
+                            <button
+                                type="button"
+                                onclick="document.getElementById('csv-upload-input').click()"
+                                class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-ios-blue hover:bg-sky-600 active:scale-95 text-white text-xs font-semibold shadow-xs transition-all"
+                            >
+                                <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                                <span>Upload CSV Update</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Tombol Dashboard -->
                 <div class="flex items-center justify-between pt-2 border-t border-slate-200/60">
                     <button
                         type="button"
@@ -1625,12 +1700,158 @@
                     const tzOffset = target.getTimezoneOffset() * 60000;
                     cdInput.value = new Date(target.getTime() - tzOffset).toISOString().slice(0, 16);
                 }
+                renderAdminDashboardData();
             } else {
                 loginForm.classList.remove('hidden');
                 dashboard.classList.add('hidden');
                 setTimeout(() => document.getElementById('admin-user').focus(), 100);
             }
             lucide.createIcons();
+        }
+
+        // ==========================================
+        // REKAP JUMLAH PER PAKET & DETAIL KARYAWAN ADMIN
+        // ==========================================
+        function renderAdminDashboardData() {
+            const totalEl = document.getElementById('admin-total-karyawan');
+            if (totalEl) totalEl.textContent = mcuData.length;
+
+            // Hitung jumlah karyawan per paket
+            const counts = {};
+            const orderedPackages = ["Paket 1", "Paket 1 + EKG", "Paket 2", "Paket 2 + EKG", "Masa Kerja (<1 Tahun)"];
+            orderedPackages.forEach(pkg => counts[pkg] = 0);
+
+            mcuData.forEach(row => {
+                const pkg = (row[3] || 'Lainnya').trim();
+                counts[pkg] = (counts[pkg] || 0) + 1;
+            });
+
+            // Isi opsi filter dropdown paket
+            const filterSelect = document.getElementById('admin-paket-filter');
+            if (filterSelect) {
+                const currentVal = filterSelect.value || 'ALL';
+                filterSelect.innerHTML = `<option value="ALL">Semua Paket MCU (${mcuData.length})</option>`;
+                Object.keys(counts).forEach(pkg => {
+                    if (counts[pkg] > 0 || orderedPackages.includes(pkg)) {
+                        const opt = document.createElement('option');
+                        opt.value = pkg;
+                        opt.textContent = `${pkg} (${counts[pkg]} org)`;
+                        filterSelect.appendChild(opt);
+                    }
+                });
+                filterSelect.value = currentVal;
+            }
+
+            // Render kartu ringkasan per paket
+            const summaryContainer = document.getElementById('admin-package-summary');
+            if (summaryContainer) {
+                const badgeColors = {
+                    "Paket 1": "bg-sky-50 border-sky-200 text-sky-900",
+                    "Paket 1 + EKG": "bg-indigo-50 border-indigo-200 text-indigo-900",
+                    "Paket 2": "bg-teal-50 border-teal-200 text-teal-900",
+                    "Paket 2 + EKG": "bg-emerald-50 border-emerald-200 text-emerald-900",
+                    "Masa Kerja (<1 Tahun)": "bg-amber-50 border-amber-200 text-amber-900"
+                };
+
+                let cardsHtml = `
+                    <button type="button" onclick="filterAdminByPackage('ALL')" class="text-left p-3 rounded-2xl bg-slate-900 text-white border border-slate-800 shadow-xs hover:opacity-95 transition-all">
+                        <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-300 block">Total Peserta</span>
+                        <span class="text-xl font-extrabold tabular-nums mt-0.5 block">${mcuData.length} <span class="text-xs font-medium text-slate-300">org</span></span>
+                    </button>
+                `;
+
+                Object.keys(counts).forEach(pkg => {
+                    if (counts[pkg] === 0 && !orderedPackages.includes(pkg)) return;
+                    const styleClass = badgeColors[pkg] || "bg-white border-slate-200 text-slate-800";
+                    cardsHtml += `
+                        <button type="button" onclick="filterAdminByPackage('${escapeHtml(pkg)}')" class="text-left p-3 rounded-2xl border ${styleClass} hover:ring-2 hover:ring-ios-blue/40 transition-all">
+                            <span class="text-[10px] font-bold uppercase tracking-wider opacity-80 block truncate" title="${escapeHtml(pkg)}">${escapeHtml(pkg)}</span>
+                            <span class="text-xl font-extrabold tabular-nums mt-0.5 block">${counts[pkg]} <span class="text-xs font-medium opacity-75">org</span></span>
+                        </button>
+                    `;
+                });
+
+                summaryContainer.innerHTML = cardsHtml;
+            }
+
+            renderAdminEmployeeTable();
+        }
+
+        function filterAdminByPackage(pkgName) {
+            const filterSelect = document.getElementById('admin-paket-filter');
+            if (filterSelect) {
+                filterSelect.value = pkgName;
+                renderAdminEmployeeTable();
+            }
+        }
+
+        function renderAdminEmployeeTable() {
+            const tbody = document.getElementById('admin-employee-tbody');
+            const countEl = document.getElementById('admin-filtered-count');
+            const searchQuery = (document.getElementById('admin-search-input')?.value || '').trim().toLowerCase();
+            const paketFilter = document.getElementById('admin-paket-filter')?.value || 'ALL';
+
+            if (!tbody) return;
+
+            const filtered = mcuData.filter(row => {
+                const [nama, divisi, gender, paket, jadwal, jam] = row;
+                const matchPaket = paketFilter === 'ALL' || (paket || '').trim() === paketFilter;
+                const matchQuery = !searchQuery ||
+                    (nama || '').toLowerCase().includes(searchQuery) ||
+                    (divisi || '').toLowerCase().includes(searchQuery) ||
+                    (jadwal || '').toLowerCase().includes(searchQuery);
+                return matchPaket && matchQuery;
+            });
+
+            if (countEl) countEl.textContent = `${filtered.length} dari ${mcuData.length} karyawan`;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-8 text-center text-slate-400 font-medium">
+                            Tidak ada data karyawan yang sesuai dengan filter pencarian.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map((row, idx) => {
+                const [nama, divisi, gender, paket, jadwal, jam] = row;
+                const isScheduled = jadwal && !jadwal.toLowerCase().includes('belum');
+                const scheduleBadge = isScheduled
+                    ? `<span class="text-emerald-700 font-semibold">${escapeHtml(jadwal)} • ${escapeHtml(jam || '-')}</span>`
+                    : `<span class="text-amber-600 font-medium">${escapeHtml(jadwal || 'Belum Dijadwalkan')}</span>`;
+
+                return `
+                    <tr class="hover:bg-sky-50/60 transition-colors">
+                        <td class="py-2 px-3 text-center text-slate-400 font-medium">${idx + 1}</td>
+                        <td class="py-2 px-3 font-semibold text-slate-900 whitespace-nowrap">${escapeHtml(nama)}</td>
+                        <td class="py-2 px-3 text-slate-600">${escapeHtml(divisi)}</td>
+                        <td class="py-2 px-3 text-slate-500">${escapeHtml(gender)}</td>
+                        <td class="py-2 px-3 whitespace-nowrap">
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-800 border border-slate-200/80">
+                                ${escapeHtml(paket)}
+                            </span>
+                        </td>
+                        <td class="py-2 px-3 whitespace-nowrap text-[11px]">${scheduleBadge}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function exportAdminCSV() {
+            const header = ['Nama Karyawan', 'Divisi', 'Jenis Kelamin', 'Paket MCU', 'Jadwal', 'Jam'];
+            const rows = [header, ...mcuData];
+            const csvContent = rows.map(r => r.map(cell => `"${String(cell || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `Rekap_Data_MCU_Karyawan_${new Date().toISOString().slice(0,10)}.csv`;
+            link.click();
+            URL.revokeObjectURL(url);
+            showToast('File CSV data karyawan berhasil diunduh!');
         }
 
         function handleAdminLogin(e) {
@@ -1662,6 +1883,7 @@
             localStorage.removeItem(COUNTDOWN_STORAGE_KEY);
             mcuData = JSON.parse(JSON.stringify(defaultMcuData));
             startMcuCountdown();
+            renderAdminDashboardData();
             resetSearch();
             showToast('Data & waktu countdown dikembalikan ke pengaturan awal.');
         }
@@ -1852,6 +2074,7 @@
                     } catch (err) {
                         console.warn('Gagal menyimpan ke localStorage:', err);
                     }
+                    renderAdminDashboardData();
                     resetSearch();
                     showToast('Data jadwal & jam MCU berhasil diperbarui!');
                 } else {
