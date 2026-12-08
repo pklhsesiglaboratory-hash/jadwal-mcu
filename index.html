@@ -6,7 +6,7 @@
     <title>Portal Cek Jadwal & Paket MCU Karyawan</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
+    <!-- Google Fonts: Inter sebagai fallback SF Pro -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -17,40 +17,112 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
+                        sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', 'Inter', 'sans-serif'],
                     },
                     colors: {
-                        brand: {
-                            50: '#f0f9ff',
-                            100: '#e0f2fe',
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                            700: '#0369a1',
-                            800: '#075985',
-                            900: '#0c4a6e',
+                        ios: {
+                            blue: '#007AFF',
+                            teal: '#30B0C7',
+                            indigo: '#5856D6',
+                            green: '#34C759',
+                            orange: '#FF9500',
+                            red: '#FF3B30',
                         }
                     },
                     animation: {
-                        'fade-in-up': 'fadeInUp 0.25s ease-out forwards',
+                        'ios-pop': 'iosPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+                        'float-slow': 'floatSlow 14s ease-in-out infinite',
+                        'float-slower': 'floatSlow 18s ease-in-out infinite reverse',
                     },
                     keyframes: {
-                        fadeInUp: {
-                            '0%': { opacity: '0', transform: 'translateY(8px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        iosPop: {
+                            '0%': { opacity: '0', transform: 'translateY(14px) scale(0.97)' },
+                            '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+                        },
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '50%': { transform: 'translate(25px, -20px) scale(1.06)' },
                         }
                     }
                 }
             }
         }
     </script>
-</head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-brand-600 selection:text-white">
+    <style>
+        /* Latar belakang Mesh khas iOS */
+        body {
+            background-color: #eef3f9;
+            background-image: 
+                radial-gradient(at 10% 10%, rgba(186, 230, 253, 0.85) 0px, transparent 50%),
+                radial-gradient(at 90% 15%, rgba(199, 210, 254, 0.75) 0px, transparent 50%),
+                radial-gradient(at 80% 85%, rgba(153, 246, 228, 0.75) 0px, transparent 50%),
+                radial-gradient(at 15% 85%, rgba(224, 242, 254, 0.9) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
 
-    <!-- Header Minimalis -->
-    <header class="bg-white border-b border-slate-200/80 sticky top-0 z-30">
+        /* Material Kaca iOS (Frosted / Liquid Glass) */
+        .ios-glass {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 
+                0 12px 36px -8px rgba(15, 23, 42, 0.08),
+                inset 0 1px 1px rgba(255, 255, 255, 0.95);
+        }
+
+        .ios-glass-thick {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(32px) saturate(200%);
+            -webkit-backdrop-filter: blur(32px) saturate(200%);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 
+                0 20px 48px -12px rgba(15, 23, 42, 0.14),
+                inset 0 1px 1px rgba(255, 255, 255, 1);
+        }
+
+        .ios-glass-subtle {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(16px) saturate(160%);
+            -webkit-backdrop-filter: blur(16px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        .ios-nav-blur {
+            background: rgba(248, 250, 252, 0.72);
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+        }
+
+        /* Custom Scrollbar Halus */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.4);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-ios-blue selection:text-white relative overflow-x-hidden">
+
+    <!-- Dekorasi Cahaya Ambient Mengambang (Memperkuat efek kaca) -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-sky-300/35 rounded-full blur-3xl animate-float-slow"></div>
+        <div class="absolute top-1/3 -right-28 w-[28rem] h-[28rem] bg-indigo-300/25 rounded-full blur-3xl animate-float-slower"></div>
+        <div class="absolute -bottom-24 left-1/4 w-96 h-96 bg-teal-300/30 rounded-full blur-3xl animate-float-slow"></div>
+    </div>
+
+    <!-- Header ala iOS Navigation Bar -->
+    <header class="ios-nav-blur sticky top-0 z-30 transition-all">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-teal-500 flex items-center justify-center text-white shadow-sm">
+                <div class="w-10 h-10 rounded-[13px] bg-gradient-to-b from-sky-400 to-ios-blue flex items-center justify-center text-white shadow-md shadow-sky-500/25 border border-white/40">
                     <i data-lucide="heart-pulse" class="w-5 h-5"></i>
                 </div>
                 <div>
@@ -59,79 +131,85 @@
                 </div>
             </div>
 
-
+            <!-- Pill Status Indikator -->
+            <div class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full ios-glass-subtle text-[11px] font-semibold text-slate-600">
+                <span class="w-2 h-2 rounded-full bg-ios-green animate-pulse"></span>
+                <span>Layanan Aktif</span>
+            </div>
         </div>
     </header>
 
     <!-- Konten Utama -->
-    <main class="flex-grow max-w-3xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <main class="flex-grow max-w-3xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10">
 
-        <!-- Hero & Search Box dengan Background Foto MCU -->
-        <section class="relative text-center mb-8 rounded-3xl overflow-hidden shadow-md border border-slate-200/80 p-8 sm:p-12 text-white">
-            <!-- Background Image dengan Overlay Gelap -->
-            <div class="absolute inset-0 bg-cover bg-center z-0" style="background-image: url('https://www.sariasih.id/media/library/lg/ketahui-jenis-pemeriksaan-yang-dilakukan-saat-mcu.png');"></div>
-            <div class="absolute inset-0 bg-gradient-to-br from-slate-950/85 via-brand-950/80 to-slate-900/85 z-10 backdrop-blur-[2px]"></div>
+        <!-- Hero Card dengan Glass Overlay -->
+        <section class="relative text-center mb-7 rounded-[30px] overflow-hidden shadow-xl shadow-slate-900/10 border border-white/60 p-7 sm:p-11 text-white">
+            <!-- Background Image dengan Blur & Gradasi Gelap -->
+            <div class="absolute inset-0 bg-cover bg-center z-0 scale-105" style="background-image: url('https://www.sariasih.id/media/library/lg/ketahui-jenis-pemeriksaan-yang-dilakukan-saat-mcu.png');"></div>
+            <div class="absolute inset-0 bg-gradient-to-br from-slate-950/80 via-sky-950/75 to-indigo-950/80 z-10 backdrop-blur-md"></div>
+            <!-- Specular Highlight Atas -->
+            <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/60 to-transparent z-20"></div>
             
             <div class="relative z-20">
-                <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 text-sky-200 border border-white/20 text-xs font-semibold mb-4 backdrop-blur-md">
-                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 text-sky-100 border border-white/25 text-xs font-semibold mb-4 backdrop-blur-xl shadow-sm">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-sky-300"></i>
                     <span>Cek Jadwal & Paket Pemeriksaan Kesehatan</span>
                 </div>
-                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3 text-white">
+                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3 text-white drop-shadow-xs">
                     Portal Cek Jadwal & Paket MCU Karyawan
                 </h1>
-                <p class="text-sm sm:text-base text-slate-200 max-w-xl mx-auto leading-relaxed">
+                <p class="text-sm sm:text-base text-slate-200/90 max-w-xl mx-auto leading-relaxed font-normal">
                     Ketik nama Anda pada kolom pencarian di bawah ini untuk melihat divisi, paket pemeriksaan, tanggal, dan jam MCU.
                 </p>
             </div>
         </section>
 
-        <!-- Kotak Pencarian Live Search -->
-        <section class="relative max-w-2xl mx-auto mb-8" id="search-wrapper">
+        <!-- Kotak Pencarian Spotlight iOS Style -->
+        <section class="relative max-w-2xl mx-auto mb-7" id="search-wrapper">
             <div class="relative flex items-center">
-                <div class="absolute left-4 text-slate-400 pointer-events-none">
+                <div class="absolute left-4 text-slate-500 pointer-events-none z-10">
                     <i data-lucide="search" class="w-5 h-5"></i>
                 </div>
                 <input
                     type="text"
                     id="search-input"
                     autocomplete="off"
-                    placeholder="Ketik nama lengkap Anda (minimal 2 huruf)..."
-                    class="w-full pl-12 pr-12 py-4 text-base sm:text-lg bg-white border-2 border-slate-200 rounded-2xl shadow-sm focus:outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-500/10 transition-all placeholder:text-slate-400 font-medium text-slate-900"
+                    placeholder="Cari nama lengkap Anda (min. 2 huruf)..."
+                    class="w-full pl-12 pr-12 py-4 text-base sm:text-lg ios-glass rounded-[22px] focus:outline-none focus:bg-white/85 focus:ring-4 focus:ring-ios-blue/20 focus:border-ios-blue/50 transition-all placeholder:text-slate-400 font-medium text-slate-900"
                 >
                 <button
                     type="button"
                     id="clear-btn"
                     onclick="resetSearch()"
                     title="Hapus pencarian"
-                    class="hidden absolute right-3.5 w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors text-lg font-bold"
+                    class="hidden absolute right-3.5 z-10 w-7 h-7 rounded-full bg-slate-400/25 hover:bg-slate-400/40 text-slate-700 flex items-center justify-center transition-all active:scale-90 text-base font-bold backdrop-blur-md"
                 >
-                    &times;
+                    ×
                 </button>
             </div>
 
-            <!-- Dropdown Saran Real-Time -->
+            <!-- Dropdown Saran Real-Time (Glass Sheet) -->
             <div
                 id="suggestions-dropdown"
-                class="hidden absolute left-0 right-0 mt-2 bg-white rounded-2xl shadow-xl border border-slate-200/90 overflow-hidden z-20 max-h-80 overflow-y-auto divide-y divide-slate-100"
+                class="hidden absolute left-0 right-0 mt-2.5 ios-glass-thick rounded-[24px] overflow-hidden z-20 max-h-80 overflow-y-auto divide-y divide-slate-200/50 animate-ios-pop"
             >
                 <!-- Diisi dinamis lewat JS -->
             </div>
         </section>
 
-        <!-- Area Hasil Pencarian (Kartu Detail Karyawan) -->
-        <section id="result-section" class="max-w-2xl mx-auto hidden animate-fade-in-up">
-            <div class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
+        <!-- Area Hasil Pencarian (Kartu Detail Karyawan iOS Glass) -->
+        <section id="result-section" class="max-w-2xl mx-auto hidden animate-ios-pop">
+            <div class="ios-glass rounded-[30px] overflow-hidden">
                 <!-- Header Kartu -->
-                <div class="bg-gradient-to-r from-slate-900 via-brand-900 to-slate-900 px-6 py-6 sm:px-8 text-white relative overflow-hidden">
-                    <div class="absolute right-0 top-0 w-40 h-40 bg-white/5 rounded-full -mr-16 -mt-16 pointer-events-none"></div>
+                <div class="bg-gradient-to-br from-slate-900/90 via-sky-950/90 to-indigo-950/90 backdrop-blur-xl px-6 py-6 sm:px-8 text-white relative overflow-hidden border-b border-white/20">
+                    <div class="absolute right-0 top-0 w-44 h-44 bg-sky-400/15 rounded-full blur-2xl -mr-12 -mt-12 pointer-events-none"></div>
                     <div class="relative z-10">
-                        <div class="flex flex-wrap items-center gap-2 mb-2.5">
-                            <span id="res-divisi" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-sky-200 backdrop-blur-sm">
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span id="res-divisi" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-sky-100 border border-white/20 backdrop-blur-md">
                                 <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
                                 <span>Divisi</span>
                             </span>
-                            <span id="res-gender" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-white/10 text-slate-200">
+                            <span id="res-gender" class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-slate-200 border border-white/15 backdrop-blur-md">
                                 <!-- Gender -->
                             </span>
                         </div>
@@ -142,15 +220,15 @@
                 </div>
 
                 <!-- Isi Detail Jadwal & Paket -->
-                <div class="p-6 sm:p-8 space-y-6">
+                <div class="p-6 sm:p-8 space-y-5">
                     <!-- Paket MCU Highlight -->
-                    <div id="res-paket-box" class="p-4 sm:p-5 rounded-2xl border-2 transition-all">
+                    <div id="res-paket-box" class="p-4 sm:p-5 rounded-[22px] border backdrop-blur-md transition-all shadow-xs">
                         <div class="flex items-start justify-between gap-3">
                             <div>
-                                <span class="text-xs font-bold uppercase tracking-wider opacity-75 block mb-1">Paket Pemeriksaan MCU</span>
-                                <h3 id="res-paket" class="text-xl sm:text-2xl font-extrabold">Paket 1</h3>
+                                <span class="text-[11px] font-bold uppercase tracking-wider opacity-75 block mb-1">Paket Pemeriksaan MCU</span>
+                                <h3 id="res-paket" class="text-xl sm:text-2xl font-extrabold tracking-tight">Paket 1</h3>
                             </div>
-                            <div id="res-paket-icon" class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0">
+                            <div id="res-paket-icon" class="w-11 h-11 rounded-[15px] flex items-center justify-center shrink-0 shadow-sm">
                                 <i data-lucide="clipboard-check" class="w-6 h-6"></i>
                             </div>
                         </div>
@@ -159,48 +237,48 @@
                         </p>
                     </div>
 
-                    <!-- Grid Tanggal & Jam MCU -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Grid Tanggal & Jam MCU (iOS Grouped Inset Tiles) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <!-- Tanggal / Jadwal -->
-                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3.5">
-                            <div class="w-10 h-10 rounded-xl bg-white border border-slate-200 text-brand-600 flex items-center justify-center shrink-0 shadow-xs">
+                        <div class="p-4 rounded-[20px] ios-glass-subtle flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-[13px] bg-white/90 border border-white text-ios-blue flex items-center justify-center shrink-0 shadow-xs">
                                 <i data-lucide="calendar" class="w-5 h-5"></i>
                             </div>
                             <div>
-                                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Tanggal / Jadwal</span>
+                                <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Tanggal / Jadwal</span>
                                 <p id="res-jadwal" class="text-sm sm:text-base font-bold mt-0.5 text-slate-800">Belum Dijadwalkan</p>
                             </div>
                         </div>
 
                         <!-- Jam / Sesi -->
-                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3.5">
-                            <div class="w-10 h-10 rounded-xl bg-white border border-slate-200 text-teal-600 flex items-center justify-center shrink-0 shadow-xs">
+                        <div class="p-4 rounded-[20px] ios-glass-subtle flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-[13px] bg-white/90 border border-white text-ios-teal flex items-center justify-center shrink-0 shadow-xs">
                                 <i data-lucide="clock" class="w-5 h-5"></i>
                             </div>
                             <div>
-                                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Jam / Sesi MCU</span>
+                                <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Jam / Sesi MCU</span>
                                 <p id="res-jam" class="text-sm sm:text-base font-bold mt-0.5 text-slate-800">Belum Ditentukan</p>
                             </div>
                         </div>
                     </div>
 
                     <!-- Panduan Singkat Persiapan Otomatis Sesuai Paket -->
-                    <div class="rounded-2xl bg-amber-50/70 border border-amber-200/80 p-4 sm:p-5">
-                        <div class="flex items-center gap-2 text-amber-800 font-bold text-sm mb-2">
+                    <div class="rounded-[22px] bg-amber-50/75 backdrop-blur-md border border-amber-200/80 p-4 sm:p-5 shadow-xs">
+                        <div class="flex items-center gap-2 text-amber-900 font-bold text-sm mb-2">
                             <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0"></i>
                             <span>Panduan Persiapan MCU Anda</span>
                         </div>
-                        <ul id="res-persiapan-list" class="text-xs sm:text-sm text-amber-900/90 space-y-1.5 list-disc list-inside leading-relaxed">
+                        <ul id="res-persiapan-list" class="text-xs sm:text-sm text-amber-950/85 space-y-1.5 list-disc list-inside leading-relaxed">
                             <!-- Diisi dinamis berdasarkan paket -->
                         </ul>
                     </div>
 
-                    <!-- Tombol Cari Nama Lain -->
+                    <!-- Tombol Cari Nama Lain (iOS Pill Button) -->
                     <div class="pt-2 flex justify-center">
                         <button
                             type="button"
                             onclick="resetSearch()"
-                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition-all"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-ios-blue hover:bg-sky-600 active:scale-95 text-white text-sm font-semibold shadow-lg shadow-ios-blue/25 transition-all"
                         >
                             <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
                             <span>Cari Nama Lain</span>
@@ -210,16 +288,16 @@
             </div>
         </section>
 
-        <!-- Empty / Initial Helper State (Muncul saat belum ada kartu dipilih) -->
+        <!-- Empty / Initial Helper State (iOS Widget Style) -->
         <section id="initial-helper" class="max-w-2xl mx-auto">
-            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-xs">
+            <div class="ios-glass rounded-[24px] p-5 sm:p-6">
                 <div class="flex items-start gap-3.5">
-                    <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <div class="w-10 h-10 rounded-[13px] bg-ios-blue/15 text-ios-blue border border-ios-blue/20 flex items-center justify-center shrink-0 mt-0.5">
                         <i data-lucide="lightbulb" class="w-5 h-5"></i>
                     </div>
-                    <div class="text-xs sm:text-sm text-slate-600 space-y-1.5">
-                        <p class="font-semibold text-slate-900">Petunjuk Pencarian Cepat:</p>
-                        <p>Mulai ketik nama depan atau nama belakang Anda pada kolom di atas. Jika terdapat lebih dari satu karyawan dengan nama serupa, pilih nama yang sesuai dengan <strong>Divisi</strong> Anda.</p>
+                    <div class="text-xs sm:text-sm text-slate-600 space-y-1">
+                        <p class="font-bold text-slate-900">Petunjuk Pencarian Cepat</p>
+                        <p class="leading-relaxed">Mulai ketik nama depan atau nama belakang Anda pada kolom di atas. Jika terdapat lebih dari satu karyawan dengan nama serupa, pilih nama yang sesuai dengan <strong>Divisi</strong> Anda.</p>
                     </div>
                 </div>
             </div>
@@ -227,13 +305,13 @@
 
     </main>
 
-    <!-- Sub-Page / Modal Khusus Admin (/admin) -->
-    <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-lg w-full overflow-hidden animate-fade-in-up my-auto">
+    <!-- Sub-Page / Modal Khusus Admin (/admin) dengan iOS Sheet Glass -->
+    <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-slate-900/35 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div class="ios-glass-thick rounded-[30px] max-w-lg w-full overflow-hidden animate-ios-pop my-auto">
             <!-- Header Admin -->
-            <div class="bg-gradient-to-r from-slate-900 via-brand-900 to-slate-900 px-6 py-5 text-white flex items-center justify-between">
+            <div class="bg-gradient-to-r from-slate-900/95 via-sky-950/95 to-slate-900/95 px-6 py-5 text-white flex items-center justify-between border-b border-white/15">
                 <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center">
+                    <div class="w-9 h-9 rounded-[12px] bg-white/15 border border-white/20 flex items-center justify-center">
                         <i data-lucide="shield-check" class="w-5 h-5 text-sky-300"></i>
                     </div>
                     <div>
@@ -241,19 +319,19 @@
                         <p class="text-xs text-slate-300">Pembaruan Jadwal & Jam Pemeriksaan</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeAdminPage()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors" title="Kembali ke Beranda">
+                <button type="button" onclick="closeAdminPage()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 active:scale-90 flex items-center justify-center text-white transition-all" title="Kembali ke Beranda">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
 
             <!-- Form Login Admin -->
             <form id="admin-login-form" onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
-                <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200/80 text-xs text-slate-600 flex items-start gap-2.5">
-                    <i data-lucide="lock" class="w-4 h-4 text-brand-600 shrink-0 mt-0.5"></i>
+                <div class="p-3.5 rounded-[18px] bg-sky-500/10 border border-sky-500/20 text-xs text-slate-700 flex items-start gap-2.5">
+                    <i data-lucide="lock" class="w-4 h-4 text-ios-blue shrink-0 mt-0.5"></i>
                     <span>Silakan masukkan kredensial administrator <strong>HSE & HRD</strong> untuk mengakses fitur pembaruan data CSV jadwal MCU.</span>
                 </div>
 
-                <div id="admin-login-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-medium text-rose-700 flex items-center gap-2">
+                <div id="admin-login-error" class="hidden p-3 rounded-[16px] bg-red-500/10 border border-red-500/25 text-xs font-semibold text-red-700 flex items-center gap-2">
                     <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
                     <span>Username atau Password salah!</span>
                 </div>
@@ -266,7 +344,7 @@
                         required
                         autocomplete="username"
                         placeholder="Masukkan username admin"
-                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-brand-600 focus:ring-3 focus:ring-brand-500/10 transition-all"
+                        class="w-full px-4 py-3 text-sm bg-white/70 border border-white/90 rounded-[16px] focus:outline-none focus:bg-white focus:border-ios-blue focus:ring-4 focus:ring-ios-blue/15 transition-all"
                     >
                 </div>
 
@@ -278,7 +356,7 @@
                         required
                         autocomplete="current-password"
                         placeholder="Masukkan password"
-                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-brand-600 focus:ring-3 focus:ring-brand-500/10 transition-all"
+                        class="w-full px-4 py-3 text-sm bg-white/70 border border-white/90 rounded-[16px] focus:outline-none focus:bg-white focus:border-ios-blue focus:ring-4 focus:ring-ios-blue/15 transition-all"
                     >
                 </div>
 
@@ -286,13 +364,13 @@
                     <button
                         type="button"
                         onclick="closeAdminPage()"
-                        class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors"
+                        class="px-4 py-2.5 rounded-full text-xs font-semibold text-slate-600 hover:bg-slate-200/60 transition-colors"
                     >
                         Batal
                     </button>
                     <button
                         type="submit"
-                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm transition-colors"
+                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ios-blue hover:bg-sky-600 active:scale-95 text-white text-xs font-semibold shadow-md shadow-ios-blue/25 transition-all"
                     >
                         <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
                         <span>Masuk Panel Admin</span>
@@ -302,52 +380,52 @@
 
             <!-- Dashboard Admin (Tampil Setelah Login Berhasil) -->
             <div id="admin-dashboard" class="hidden p-6 space-y-5">
-                <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200/80 rounded-xl px-4 py-3">
-                    <div class="flex items-center gap-2.5 text-xs text-emerald-900">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <div class="flex items-center justify-between bg-emerald-500/12 border border-emerald-500/25 rounded-[18px] px-4 py-3">
+                    <div class="flex items-center gap-2.5 text-xs text-emerald-950">
+                        <span class="w-2 h-2 rounded-full bg-ios-green"></span>
                         <span>Login sebagai <strong>admin</strong> • Akses Terverifikasi</span>
                     </div>
-                    <button type="button" onclick="logoutAdmin()" class="text-xs font-semibold text-rose-600 hover:text-rose-700">
+                    <button type="button" onclick="logoutAdmin()" class="text-xs font-bold text-ios-red hover:opacity-80">
                         Keluar
                     </button>
                 </div>
 
-                <div class="space-y-2">
+                <div class="space-y-1.5">
                     <h3 class="text-sm font-bold text-slate-900">Unggah File CSV Jadwal & Jam Terbaru</h3>
-                    <p class="text-xs text-slate-500 leading-relaxed">
-                        Pastikan format kolom CSV sesuai urutan: <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">Nama Karyawan, Divisi, Jenis Kelamin, Paket MCU, Jadwal, Jam</code>.
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Pastikan format kolom CSV sesuai urutan: <code class="bg-white/80 border border-slate-200/80 px-1.5 py-0.5 rounded-md text-slate-800">Nama Karyawan, Divisi, Jenis Kelamin, Paket MCU, Jadwal, Jam</code>.
                     </p>
                 </div>
 
-                <div class="border-2 border-dashed border-slate-200 hover:border-brand-500 rounded-2xl p-6 text-center transition-colors bg-slate-50/50">
+                <div class="border-2 border-dashed border-slate-300/80 hover:border-ios-blue rounded-[22px] p-6 text-center transition-all bg-white/45">
                     <input type="file" id="csv-upload-input" accept=".csv" class="hidden" onchange="handleCSVUpload(event)">
-                    <div class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto mb-3">
+                    <div class="w-12 h-12 rounded-[16px] bg-ios-blue/15 text-ios-blue flex items-center justify-center mx-auto mb-3">
                         <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
                     </div>
-                    <p class="text-xs font-semibold text-slate-800 mb-1">Pilih file CSV data MCU yang sudah diperbarui</p>
-                    <p class="text-[11px] text-slate-400 mb-4">Mendukung pemisah koma (,) maupun titik koma (;)</p>
+                    <p class="text-xs font-bold text-slate-800 mb-1">Pilih file CSV data MCU yang sudah diperbarui</p>
+                    <p class="text-[11px] text-slate-500 mb-4">Mendukung pemisah koma (,) maupun titik koma (;)</p>
                     <button
                         type="button"
                         onclick="document.getElementById('csv-upload-input').click()"
-                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm transition-colors"
+                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ios-blue hover:bg-sky-600 active:scale-95 text-white text-xs font-semibold shadow-md shadow-ios-blue/25 transition-all"
                     >
                         <i data-lucide="upload" class="w-4 h-4"></i>
                         <span>Upload CSV Update</span>
                     </button>
                 </div>
 
-                <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                <div class="flex items-center justify-between pt-2 border-t border-slate-200/60">
                     <button
                         type="button"
                         onclick="resetLocalData()"
-                        class="text-xs font-medium text-slate-400 hover:text-rose-600 transition-colors"
+                        class="text-xs font-semibold text-slate-500 hover:text-ios-red transition-colors"
                     >
                         Reset ke data bawaan
                     </button>
                     <button
                         type="button"
                         onclick="closeAdminPage()"
-                        class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors"
+                        class="px-5 py-2.5 rounded-full bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs font-semibold transition-all"
                     >
                         Selesai & Tutup
                     </button>
@@ -358,40 +436,42 @@
 
     <!-- Banner Informasi & Footer -->
     <footer class="max-w-3xl w-full mx-auto px-4 sm:px-6 pb-8 pt-4 space-y-4">
-        <!-- Banner Sopan Informasi Jadwal -->
-        <div class="bg-sky-50/90 border border-sky-200/80 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <!-- Banner Sopan Informasi Jadwal (Glass Card) -->
+        <div class="ios-glass rounded-[24px] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="flex items-start gap-3">
-                <i data-lucide="calendar-clock" class="w-5 h-5 text-brand-600 shrink-0 mt-0.5"></i>
+                <div class="w-9 h-9 rounded-[12px] bg-ios-blue/15 text-ios-blue flex items-center justify-center shrink-0 mt-0.5">
+                    <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+                </div>
                 <div class="text-xs text-slate-600 leading-relaxed">
-                    <span class="font-semibold text-slate-900 block mb-0.5">Informasi Pembaruan Jadwal & Jam MCU</span>
+                    <span class="font-bold text-slate-900 block mb-0.5">Informasi Pembaruan Jadwal & Jam MCU</span>
                     Apabila status jadwal masih tertera <em>"Belum Dijadwalkan"</em> atau <em>"Belum Ditentukan"</em>, tanggal dan sesi jam pelaksanaan sedang difinalisasi oleh tim <strong>HSE & HRD</strong> dan akan segera diperbarui.
                 </div>
             </div>
 
             <!-- Akses Sub-Page Admin -->
-            <div class="shrink-0">
+            <div class="shrink-0 self-end sm:self-center">
                 <a
                     href="/admin"
                     onclick="openAdminPage(event)"
-                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 shadow-2xs text-xs font-semibold transition-colors"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/80 hover:bg-white active:scale-95 text-slate-800 border border-white shadow-xs text-xs font-semibold transition-all"
                     title="Login Khusus Admin HSE & HRD"
                 >
-                    <i data-lucide="key-round" class="w-3.5 h-3.5 text-brand-600"></i>
+                    <i data-lucide="key-round" class="w-3.5 h-3.5 text-ios-blue"></i>
                     <span>Admin</span>
                 </a>
             </div>
         </div>
 
-        <div class="text-center text-xs text-slate-400">
-            &copy; 2026 Portal Informasi Medical Check-Up Karyawan • Tim HSE & HRD
+        <div class="text-center text-xs font-medium text-slate-500">
+            © 2026 Portal Informasi Medical Check-Up Karyawan • Tim HSE & HRD
         </div>
     </footer>
 
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-xs sm:text-sm border border-slate-700">
-            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-            <span id="toast-msg">Data berhasil diperbarui</span>
+    <!-- Dynamic Island Style Toast Notification -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 transform -translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-950/90 backdrop-blur-xl text-white px-5 py-3 rounded-full shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm border border-white/15">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-ios-green shrink-0"></i>
+            <span id="toast-msg" class="font-medium">Data berhasil diperbarui</span>
         </div>
     </div>
 
@@ -893,11 +973,11 @@
             ["Romli","Laboratorium","Male","Masa Kerja (<1 Tahun)","Belum Dijadwalkan","Belum Ditentukan"]
         ];
 
-        // Konfigurasi Detail Paket MCU (Sesuai Daftar Excel)
+        // Konfigurasi Detail Paket MCU dengan nuansa Glass Tint iOS
         const paketConfig = {
             "Paket 1": {
-                badgeClass: "bg-sky-50 border-sky-200 text-sky-900",
-                iconClass: "bg-sky-600 text-white",
+                badgeClass: "bg-sky-500/10 border-sky-400/30 text-sky-950",
+                iconClass: "bg-gradient-to-b from-sky-400 to-ios-blue text-white shadow-sky-500/30",
                 desc: "Rincian pemeriksaan Paket 1: 1. Pemeriksaan Fisik Dokter | 2. Darah Lengkap + LED | 3. Golongan Darah | 4. Refraksi Mata | 5. SGOT, SGPT | 6. Urine Lengkap | 7. Ureum & Kreatinin | 8. Rontgen | 9. Gula Darah Puasa | 10. HBA1C | 11. Kolesterol, HDL, LDL, Trigliserida | 12. Asam Urat.",
                 tips: [
                     "Wajib berpuasa selama 10–12 jam sebelum pengambilan sampel darah (hanya diperbolehkan minum air putih).",
@@ -906,8 +986,8 @@
                 ]
             },
             "Paket 1 + EKG": {
-                badgeClass: "bg-indigo-50 border-indigo-200 text-indigo-900",
-                iconClass: "bg-indigo-600 text-white",
+                badgeClass: "bg-indigo-500/10 border-indigo-400/30 text-indigo-950",
+                iconClass: "bg-gradient-to-b from-indigo-400 to-ios-indigo text-white shadow-indigo-500/30",
                 desc: "Rincian pemeriksaan Paket 1 + EKG: 1. Pemeriksaan Fisik Dokter | 2. Darah Lengkap + LED | 3. Golongan Darah | 4. Refraksi Mata | 5. SGOT, SGPT | 6. Urine Lengkap | 7. Ureum & Kreatinin | 8. Rontgen | 9. Gula Darah Puasa | 10. HBA1C | 11. Kolesterol, HDL, LDL, Trigliserida | 12. Asam Urat | 13. EKG > 40 tahun.",
                 tips: [
                     "Wajib berpuasa selama 10–12 jam sebelum cek darah (hanya diperbolehkan minum air putih).",
@@ -916,8 +996,8 @@
                 ]
             },
             "Paket 2": {
-                badgeClass: "bg-teal-50 border-teal-200 text-teal-900",
-                iconClass: "bg-teal-600 text-white",
+                badgeClass: "bg-teal-500/10 border-teal-400/30 text-teal-950",
+                iconClass: "bg-gradient-to-b from-teal-400 to-teal-600 text-white shadow-teal-500/30",
                 desc: "Rincian pemeriksaan Paket 2: 1. Pemeriksaan Fisik Dokter - (Tes Buta warna, ..... ) | 2. Darah Lengkap + LED | 3. Golongan Darah | 4. Refraksi Mata | 5. SGOT, SGPT | 6. Urine Lengkap | 7. Ureum & Kreatinin | 8. Rontgen | 9. Gula Darah Puasa | 10. HBA1C | 11. Kolesterol, HDL, LDL, Trigliserida | 12. Asam Urat | 13. Spirometri.",
                 tips: [
                     "Wajib berpuasa selama 10–12 jam sebelum pengambilan sampel darah (hanya minum air putih).",
@@ -926,8 +1006,8 @@
                 ]
             },
             "Paket 2 + EKG": {
-                badgeClass: "bg-emerald-50 border-emerald-200 text-emerald-900",
-                iconClass: "bg-emerald-600 text-white",
+                badgeClass: "bg-emerald-500/10 border-emerald-400/30 text-emerald-950",
+                iconClass: "bg-gradient-to-b from-emerald-400 to-emerald-600 text-white shadow-emerald-500/30",
                 desc: "Rincian pemeriksaan Paket 2 + EKG: 1. Pemeriksaan Fisik Dokter - (Tes Buta warna, ..... ) | 2. Darah Lengkap + LED | 3. Golongan Darah | 4. Refraksi Mata | 5. SGOT, SGPT | 6. Urine Lengkap | 7. Ureum & Kreatinin | 8. Rontgen | 9. Gula Darah Puasa | 10. HBA1C | 11. Kolesterol, HDL, LDL, Trigliserida | 12. Asam Urat | 13. Spirometri | 14. EKG > 40 tahun.",
                 tips: [
                     "Wajib berpuasa selama 10–12 jam sebelum cek darah (hanya diperbolehkan minum air putih).",
@@ -936,8 +1016,8 @@
                 ]
             },
             "Masa Kerja (<1 Tahun)": {
-                badgeClass: "bg-amber-50 border-amber-200 text-amber-900",
-                iconClass: "bg-amber-500 text-white",
+                badgeClass: "bg-amber-500/12 border-amber-400/35 text-amber-950",
+                iconClass: "bg-gradient-to-b from-amber-400 to-ios-orange text-white shadow-amber-500/30",
                 desc: "Kategori karyawan dengan masa kerja kurang dari 1 tahun (telah mengikuti MCU Pra-Kerja / Pre-Employment saat proses rekrutmen).",
                 tips: [
                     "Karyawan dengan masa kerja < 1 tahun umumnya tidak dijadwalkan ulang untuk MCU berkala periode ini kecuali ada instruksi khusus dari HSE/HRD.",
@@ -1095,7 +1175,6 @@
                 if (matches.length === 1) {
                     selectEmployee(matches[0]);
                 } else if (matches.length > 1) {
-                    // Cek apakah ada exact match
                     const exact = matches.find(row => row[0].toLowerCase() === query);
                     if (exact) {
                         selectEmployee(exact);
@@ -1123,7 +1202,7 @@
             if (matches.length === 0) {
                 dropdown.innerHTML = `
                     <div class="p-5 text-center text-sm text-slate-500">
-                        <p class="font-semibold text-slate-700">Nama "${escapeHtml(query)}" tidak ditemukan</p>
+                        <p class="font-semibold text-slate-800">Nama "${escapeHtml(query)}" tidak ditemukan</p>
                         <p class="text-xs mt-1">Periksa kembali ejaan nama Anda atau coba ketik sebagian nama depan/belakang.</p>
                     </div>
                 `;
@@ -1131,28 +1210,27 @@
                 return;
             }
 
-            // Header info jumlah kecocokan jika lebih dari 1
+            // Header info jumlah kecocokan
             const infoHeader = document.createElement('div');
-            infoHeader.className = "px-4 py-2 bg-slate-50 text-[11px] font-semibold text-slate-500 uppercase tracking-wider flex justify-between items-center";
-            infoHeader.innerHTML = `<span>Ditemukan ${matches.length} karyawan cocok</span><span>Klik untuk pilih</span>`;
+            infoHeader.className = "px-4 py-2.5 bg-slate-100/60 backdrop-blur-md text-[11px] font-semibold text-slate-500 uppercase tracking-wider flex justify-between items-center";
+            infoHeader.innerHTML = `<span>Ditemukan ${matches.length} karyawan cocok</span><span>Pilih</span>`;
             dropdown.appendChild(infoHeader);
 
             matches.forEach(emp => {
                 const [nama, divisi, gender, paket] = emp;
                 const item = document.createElement('button');
                 item.type = 'button';
-                item.className = "w-full text-left px-4 py-3 hover:bg-brand-50/80 transition-colors flex items-center justify-between gap-3 group";
+                item.className = "w-full text-left px-4 py-3.5 hover:bg-ios-blue/10 active:bg-ios-blue/15 transition-colors flex items-center justify-between gap-3 group";
                 item.onclick = () => selectEmployee(emp);
 
-                // Highlight bagian teks yang cocok
                 const highlightedName = highlightMatch(nama, query);
 
                 item.innerHTML = `
                     <div class="min-w-0">
-                        <div class="text-sm font-semibold text-slate-900 group-hover:text-brand-700 truncate">${highlightedName}</div>
+                        <div class="text-sm font-semibold text-slate-900 group-hover:text-ios-blue truncate">${highlightedName}</div>
                         <div class="text-xs text-slate-500 truncate mt-0.5">${escapeHtml(divisi)}</div>
                     </div>
-                    <span class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 group-hover:bg-white text-slate-600 border border-slate-200/70">
+                    <span class="shrink-0 text-[11px] font-semibold px-3 py-1 rounded-full bg-white/80 group-hover:bg-white text-slate-700 border border-slate-200/80 shadow-2xs">
                         ${escapeHtml(paket)}
                     </span>
                 `;
@@ -1184,17 +1262,17 @@
 
             // Isi Paket MCU & Styling Dinamis
             const pkgInfo = paketConfig[paket] || {
-                badgeClass: "bg-slate-100 border-slate-300 text-slate-900",
-                iconClass: "bg-slate-700 text-white",
+                badgeClass: "bg-white/60 border-white text-slate-900",
+                iconClass: "bg-slate-800 text-white",
                 desc: "Paket pemeriksaan kesehatan berkala sesuai ketentuan perusahaan.",
                 tips: ["Pastikan istirahat cukup dan membawa kartu identitas karyawan saat hari pelaksanaan."]
             };
 
             const paketBox = document.getElementById('res-paket-box');
-            paketBox.className = `p-4 sm:p-5 rounded-2xl border-2 transition-all ${pkgInfo.badgeClass}`;
+            paketBox.className = `p-4 sm:p-5 rounded-[22px] border backdrop-blur-md transition-all shadow-xs ${pkgInfo.badgeClass}`;
             document.getElementById('res-paket').textContent = paket;
             document.getElementById('res-paket-desc').textContent = pkgInfo.desc;
-            document.getElementById('res-paket-icon').className = `w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${pkgInfo.iconClass}`;
+            document.getElementById('res-paket-icon').className = `w-11 h-11 rounded-[15px] flex items-center justify-center shrink-0 shadow-sm ${pkgInfo.iconClass}`;
 
             // Isi Jadwal (Tanggal)
             const jadwalEl = document.getElementById('res-jadwal');
@@ -1218,8 +1296,11 @@
             const tipsList = document.getElementById('res-persiapan-list');
             tipsList.innerHTML = pkgInfo.tips.map(tip => `<li>${escapeHtml(tip)}</li>`).join('');
 
-            // Tampilkan Kartu Hasil
+            // Tampilkan Kartu Hasil dengan animasi ulang
             resultSection.classList.remove('hidden');
+            resultSection.classList.remove('animate-ios-pop');
+            void resultSection.offsetWidth;
+            resultSection.classList.add('animate-ios-pop');
             lucide.createIcons();
         }
 
@@ -1259,7 +1340,7 @@
             event.target.value = '';
         }
 
-        // Parser CSV Sederhana (mendukung delimiter koma atau titik koma)
+        // Parser CSV Sederhana
         function parseCSV(csvText) {
             const lines = csvText.split(/\r?\n/).filter(line => line.trim() !== '');
             if (lines.length < 2) return [];
@@ -1268,7 +1349,6 @@
             const results = [];
 
             for (let i = 1; i < lines.length; i++) {
-                // Split CSV dengan mempertimbangkan tanda kutip
                 const regex = new RegExp(`(?:^|${delimiter})(?:"([^"]*)"|([^${delimiter}]*))`, 'g');
                 const cols = [];
                 let match;
@@ -1294,25 +1374,25 @@
         // Helper Escape HTML & Highlight
         function escapeHtml(str) {
             return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
+                .replace(/&/g, '&')
+                .replace(/</g, '<')
+                .replace(/>/g, '>')
+                .replace(/"/g, '"');
         }
 
         function highlightMatch(text, query) {
             const safeText = escapeHtml(text);
             const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
             const regex = new RegExp(`(${escapedQuery})`, 'gi');
-            return safeText.replace(regex, '<mark class="bg-brand-100 text-brand-900 rounded px-0.5 font-bold">$1</mark>');
+            return safeText.replace(regex, '<mark class="bg-ios-blue/15 text-ios-blue rounded-md px-1 font-bold">$1</mark>');
         }
 
         function showToast(msg) {
             const toast = document.getElementById('toast');
             document.getElementById('toast-msg').textContent = msg;
-            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.remove('-translate-y-24', 'opacity-0');
             setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.add('-translate-y-24', 'opacity-0');
             }, 3500);
         }
     </script>
