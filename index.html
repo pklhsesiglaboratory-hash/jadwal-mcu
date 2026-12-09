@@ -142,17 +142,16 @@
     <!-- Konten Utama -->
     <main class="flex-grow max-w-3xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10">
 
-        <!-- Hero Card dengan Glass Overlay -->
-        <section class="relative text-center mb-7 rounded-[30px] overflow-hidden shadow-xl shadow-slate-900/10 border border-white/60 p-7 sm:p-11 text-white">
-            <!-- Background Image dengan Blur & Gradasi Gelap -->
-            <div class="absolute inset-0 bg-cover bg-center z-0 scale-105" style="background-image: url('https://www.sariasih.id/media/library/lg/ketahui-jenis-pemeriksaan-yang-dilakukan-saat-mcu.png');"></div>
-            <div class="absolute inset-0 bg-gradient-to-br from-slate-950/80 via-sky-950/75 to-indigo-950/80 z-10 backdrop-blur-md"></div>
+        <!-- Hero Card dengan Glass Overlay (Tanpa Poster Eksternal) -->
+        <section class="relative text-center mb-7 rounded-[30px] overflow-hidden shadow-xl shadow-slate-900/10 border border-white/60 p-7 sm:p-11 text-white bg-gradient-to-br from-slate-900 via-sky-950 to-indigo-950">
+            <!-- Aksen Cahaya Halus -->
+            <div class="absolute -top-20 -right-20 w-72 h-72 bg-sky-400/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-20 w-72 h-72 bg-indigo-400/20 rounded-full blur-3xl pointer-events-none"></div>
             <!-- Specular Highlight Atas -->
             <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/60 to-transparent z-20"></div>
             
             <div class="relative z-20">
                 <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 text-sky-100 border border-white/25 text-xs font-semibold mb-4 backdrop-blur-xl shadow-sm">
-                    
                     <span>Cek Jadwal & Paket Pemeriksaan Kesehatan</span>
                 </div>
                 <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3 text-white drop-shadow-xs">
@@ -198,7 +197,7 @@
         </section>
 
         <!-- Area Hasil Pencarian (Kartu Detail Karyawan iOS Glass) -->
-        <section id="result-section" class="max-w-2xl mx-auto hidden animate-ios-pop">
+        <section id="result-section" class="max-w-2xl mx-auto hidden animate-ios-pop mb-7">
             <div class="ios-glass rounded-[30px] overflow-hidden">
                 <!-- Header Kartu -->
                 <div class="bg-gradient-to-br from-slate-900/90 via-sky-950/90 to-indigo-950/90 backdrop-blur-xl px-6 py-6 sm:px-8 text-white relative overflow-hidden border-b border-white/20">
@@ -289,7 +288,7 @@
         </section>
 
         <!-- Empty / Initial Helper State (iOS Widget Style) -->
-        <section id="initial-helper" class="max-w-2xl mx-auto">
+        <section id="initial-helper" class="max-w-2xl mx-auto mb-7">
             <div class="ios-glass rounded-[24px] p-5 sm:p-6">
                 <div class="flex items-start gap-3.5">
                     <div class="w-10 h-10 rounded-[13px] bg-ios-blue/15 text-ios-blue border border-ios-blue/20 flex items-center justify-center shrink-0 mt-0.5">
@@ -303,11 +302,63 @@
             </div>
         </section>
 
+        <!-- Galeri / Carousel Foto Tampilan (Muncul Otomatis Jika Admin Menambahkan Foto) -->
+        <section id="photo-gallery-section" class="max-w-2xl mx-auto hidden animate-ios-pop">
+            <div class="ios-glass rounded-[28px] p-4 sm:p-6">
+                <div class="flex items-center justify-between mb-3.5 px-1">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-[10px] bg-ios-blue/15 text-ios-blue flex items-center justify-center">
+                            <i data-lucide="images" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">Informasi & Panduan MCU</h2>
+                            <p class="text-[11px] text-slate-500">Klik foto untuk memperbesar tampilan</p>
+                        </div>
+                    </div>
+                    <span id="gallery-counter" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white/75 text-slate-600 border border-white">
+                        1 / 1
+                    </span>
+                </div>
+
+                <!-- Container Slide Foto -->
+                <div class="relative rounded-[20px] overflow-hidden bg-slate-900/5 border border-white/80 group">
+                    <div id="gallery-display" class="relative w-full aspect-[16/10] sm:aspect-[16/9] bg-slate-100 flex items-center justify-center overflow-hidden cursor-zoom-in" onclick="openLightbox()">
+                        <img id="gallery-active-img" src="" alt="Foto Informasi MCU" class="w-full h-full object-contain transition-all duration-300">
+                    </div>
+
+                    <!-- Tombol Navigasi Kiri/Kanan -->
+                    <button type="button" id="gallery-prev-btn" onclick="prevSlide()" class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/55 hover:bg-slate-900/80 text-white backdrop-blur-md flex items-center justify-center transition-all active:scale-90 shadow-md" title="Foto Sebelumnya">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <button type="button" id="gallery-next-btn" onclick="nextSlide()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/55 hover:bg-slate-900/80 text-white backdrop-blur-md flex items-center justify-center transition-all active:scale-90 shadow-md" title="Foto Berikutnya">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Caption & Indikator Titik -->
+                <div class="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
+                    <p id="gallery-caption" class="text-xs sm:text-sm font-semibold text-slate-800"></p>
+                    <div id="gallery-dots" class="flex items-center gap-1.5 shrink-0"></div>
+                </div>
+            </div>
+        </section>
+
     </main>
+
+    <!-- Lightbox Modal (Perbesar Foto Saat Diklik) -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4" onclick="closeLightbox()">
+        <div class="relative max-w-4xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeLightbox()" class="self-end mb-3 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-all">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <img id="lightbox-img" src="" alt="Preview Foto" class="max-h-[80vh] w-auto rounded-[20px] shadow-2xl border border-white/20 object-contain">
+            <p id="lightbox-caption" class="mt-3 text-sm font-semibold text-white text-center"></p>
+        </div>
+    </div>
 
     <!-- Sub-Page / Modal Khusus Admin (/admin) dengan iOS Sheet Glass -->
     <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-slate-900/35 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-        <div class="ios-glass-thick rounded-[30px] max-w-lg w-full overflow-hidden animate-ios-pop my-auto">
+        <div class="ios-glass-thick rounded-[30px] max-w-xl w-full overflow-hidden animate-ios-pop my-auto">
             <!-- Header Admin -->
             <div class="bg-gradient-to-r from-slate-900/95 via-sky-950/95 to-slate-900/95 px-6 py-5 text-white flex items-center justify-between border-b border-white/15">
                 <div class="flex items-center gap-3">
@@ -316,7 +367,7 @@
                     </div>
                     <div>
                         <h2 class="font-bold text-base leading-tight">Panel Admin MCU</h2>
-                        <p class="text-xs text-slate-300">Pembaruan Jadwal & Jam Pemeriksaan</p>
+                        <p class="text-xs text-slate-300">Pembaruan Jadwal CSV & Foto Tampilan</p>
                     </div>
                 </div>
                 <button type="button" onclick="closeAdminPage()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 active:scale-90 flex items-center justify-center text-white transition-all" title="Kembali ke Beranda">
@@ -328,7 +379,7 @@
             <form id="admin-login-form" onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
                 <div class="p-3.5 rounded-[18px] bg-sky-500/10 border border-sky-500/20 text-xs text-slate-700 flex items-start gap-2.5">
                     <i data-lucide="lock" class="w-4 h-4 text-ios-blue shrink-0 mt-0.5"></i>
-                    <span>Silakan masukkan kredensial administrator <strong>HSE & HRD</strong> untuk mengakses fitur pembaruan data CSV jadwal MCU.</span>
+                    <span>Silakan masukkan kredensial administrator <strong>HSE & HRD</strong> untuk mengakses fitur pembaruan data CSV jadwal MCU dan pengaturan foto tampilan.</span>
                 </div>
 
                 <div id="admin-login-error" class="hidden p-3 rounded-[16px] bg-red-500/10 border border-red-500/25 text-xs font-semibold text-red-700 flex items-center gap-2">
@@ -379,7 +430,7 @@
             </form>
 
             <!-- Dashboard Admin (Tampil Setelah Login Berhasil) -->
-            <div id="admin-dashboard" class="hidden p-6 space-y-5">
+            <div id="admin-dashboard" class="hidden p-6 space-y-5 max-h-[82vh] overflow-y-auto">
                 <div class="flex items-center justify-between bg-emerald-500/12 border border-emerald-500/25 rounded-[18px] px-4 py-3">
                     <div class="flex items-center gap-2.5 text-xs text-emerald-950">
                         <span class="w-2 h-2 rounded-full bg-ios-green"></span>
@@ -390,38 +441,105 @@
                     </button>
                 </div>
 
-                <div class="space-y-1.5">
-                    <h3 class="text-sm font-bold text-slate-900">Unggah File CSV Jadwal & Jam Terbaru</h3>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                        Pastikan format kolom CSV sesuai urutan: <code class="bg-white/80 border border-slate-200/80 px-1.5 py-0.5 rounded-md text-slate-800">Nama Karyawan, Divisi, Jenis Kelamin, Paket MCU, Jadwal, Jam</code>.
-                    </p>
+                <!-- Tab Navigasi Admin -->
+                <div class="grid grid-cols-2 gap-2 p-1 rounded-full bg-slate-200/65">
+                    <button type="button" id="tab-btn-photos" onclick="switchAdminTab('photos')" class="py-2 px-3 rounded-full text-xs font-bold bg-white text-slate-900 shadow-xs transition-all flex items-center justify-center gap-1.5">
+                        <i data-lucide="images" class="w-3.5 h-3.5 text-ios-blue"></i>
+                        <span>Foto Tampilan</span>
+                    </button>
+                    <button type="button" id="tab-btn-csv" onclick="switchAdminTab('csv')" class="py-2 px-3 rounded-full text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-1.5">
+                        <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+                        <span>Update Jadwal CSV</span>
+                    </button>
                 </div>
 
-                <div class="border-2 border-dashed border-slate-300/80 hover:border-ios-blue rounded-[22px] p-6 text-center transition-all bg-white/45">
-                    <input type="file" id="csv-upload-input" accept=".csv" class="hidden" onchange="handleCSVUpload(event)">
-                    <div class="w-12 h-12 rounded-[16px] bg-ios-blue/15 text-ios-blue flex items-center justify-center mx-auto mb-3">
-                        <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
+                <!-- TAB 1: KELOLA FOTO TAMPILAN -->
+                <div id="admin-tab-photos" class="space-y-4">
+                    <div class="space-y-1">
+                        <h3 class="text-sm font-bold text-slate-900">Tambah & Urutkan Foto Tampilan</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Unggah foto alur MCU, denah ruangan, atau pengumuman. Gunakan tombol panah atas/bawah untuk mengatur urutan tampil di halaman depan.
+                        </p>
                     </div>
-                    <p class="text-xs font-bold text-slate-800 mb-1">Pilih file CSV data MCU yang sudah diperbarui</p>
-                    <p class="text-[11px] text-slate-500 mb-4">Mendukung pemisah koma (,) maupun titik koma (;)</p>
-                    <button
-                        type="button"
-                        onclick="document.getElementById('csv-upload-input').click()"
-                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ios-blue hover:bg-sky-600 active:scale-95 text-white text-xs font-semibold shadow-md shadow-ios-blue/25 transition-all"
-                    >
-                        <i data-lucide="upload" class="w-4 h-4"></i>
-                        <span>Upload CSV Update</span>
-                    </button>
+
+                    <!-- Form Tambah Foto -->
+                    <div class="p-4 rounded-[20px] bg-white/60 border border-white space-y-3">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Judul / Keterangan Foto (Opsional)</label>
+                            <input
+                                type="text"
+                                id="photo-caption-input"
+                                placeholder="Contoh: Alur Pemeriksaan MCU Karyawan"
+                                class="w-full px-3.5 py-2.5 text-xs bg-white/80 border border-slate-200/80 rounded-[12px] focus:outline-none focus:border-ios-blue"
+                            >
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input type="file" id="photo-upload-input" accept="image/*" multiple class="hidden" onchange="handlePhotoUpload(event)">
+                            <button
+                                type="button"
+                                onclick="document.getElementById('photo-upload-input').click()"
+                                class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-ios-blue hover:bg-sky-600 active:scale-95 text-white text-xs font-semibold shadow-sm transition-all"
+                            >
+                                <i data-lucide="image-plus" class="w-4 h-4"></i>
+                                <span>Pilih & Tambah Foto dari Perangkat</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Daftar Urutan Foto -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-slate-700">Daftar Urutan Tampilan (<span id="photo-count-badge">0</span>)</span>
+                            <button type="button" id="clear-photos-btn" onclick="clearAllPhotos()" class="hidden text-[11px] font-semibold text-ios-red hover:underline">
+                                Hapus semua foto
+                            </button>
+                        </div>
+
+                        <div id="admin-photo-list" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                            <!-- Diisi dinamis lewat JS -->
+                        </div>
+                    </div>
                 </div>
 
-                <div class="flex items-center justify-between pt-2 border-t border-slate-200/60">
-                    <button
-                        type="button"
-                        onclick="resetLocalData()"
-                        class="text-xs font-semibold text-slate-500 hover:text-ios-red transition-colors"
-                    >
-                        Reset ke data bawaan
-                    </button>
+                <!-- TAB 2: UPDATE CSV JADWAL -->
+                <div id="admin-tab-csv" class="hidden space-y-4">
+                    <div class="space-y-1.5">
+                        <h3 class="text-sm font-bold text-slate-900">Unggah File CSV Jadwal & Jam Terbaru</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Pastikan format kolom CSV sesuai urutan: <code class="bg-white/80 border border-slate-200/80 px-1.5 py-0.5 rounded-md text-slate-800">Nama Karyawan, Divisi, Jenis Kelamin, Paket MCU, Jadwal, Jam</code>.
+                        </p>
+                    </div>
+
+                    <div class="border-2 border-dashed border-slate-300/80 hover:border-ios-blue rounded-[22px] p-6 text-center transition-all bg-white/45">
+                        <input type="file" id="csv-upload-input" accept=".csv" class="hidden" onchange="handleCSVUpload(event)">
+                        <div class="w-12 h-12 rounded-[16px] bg-ios-blue/15 text-ios-blue flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
+                        </div>
+                        <p class="text-xs font-bold text-slate-800 mb-1">Pilih file CSV data MCU yang sudah diperbarui</p>
+                        <p class="text-[11px] text-slate-500 mb-4">Mendukung pemisah koma (,) maupun titik koma (;)</p>
+                        <button
+                            type="button"
+                            onclick="document.getElementById('csv-upload-input').click()"
+                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ios-blue hover:bg-sky-600 active:scale-95 text-white text-xs font-semibold shadow-md shadow-ios-blue/25 transition-all"
+                        >
+                            <i data-lucide="upload" class="w-4 h-4"></i>
+                            <span>Upload CSV Update</span>
+                        </button>
+                    </div>
+
+                    <div class="pt-1">
+                        <button
+                            type="button"
+                            onclick="resetLocalData()"
+                            class="text-xs font-semibold text-slate-500 hover:text-ios-red transition-colors"
+                        >
+                            Reset data jadwal ke pengaturan awal
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end pt-3 border-t border-slate-200/60">
                     <button
                         type="button"
                         onclick="closeAdminPage()"
@@ -434,18 +552,18 @@
         </div>
     </div>
 
-               <!-- Akses Sub-Page Admin -->
-            <div class="shrink-0 self-end sm:self-center">
-                <a
-                    href="/admin"
-                    onclick="openAdminPage(event)"
-                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/80 hover:bg-white active:scale-95 text-slate-800 border border-white shadow-xs text-xs font-semibold transition-all"
-                    title="Login Khusus Admin HSE & HRD"
-                >
-                    <i data-lucide="key-round" class="w-3.5 h-3.5 text-ios-blue"></i>
-                    <span>Admin</span>
-                </a>
-            </div>
+    <!-- Footer -->
+    <footer class="max-w-3xl w-full mx-auto px-4 sm:px-6 pb-8 pt-4 space-y-3">
+        <div class="flex justify-end">
+            <a
+                href="/admin"
+                onclick="openAdminPage(event)"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/80 hover:bg-white active:scale-95 text-slate-800 border border-white shadow-xs text-xs font-semibold transition-all"
+                title="Login Khusus Admin HSE & HRD"
+            >
+                <i data-lucide="key-round" class="w-3.5 h-3.5 text-ios-blue"></i>
+                <span>Admin</span>
+            </a>
         </div>
 
         <div class="text-center text-xs font-medium text-slate-500">
@@ -550,837 +668,4 @@
             ["Mohamad Fandji Nasrullah","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
             ["Doni Indro Pratama","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
             ["Ervan Fuji Maulana","Proficiency Testing Provider","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Egiana","Accounting & Tax","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Ganjar Bayu Aji","Research & Development","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Jeni Ainnur Fajarnisfi","Research & Development","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Edi Laksono","Proficiency Testing Provider","Male","Paket 1 + EKG","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Diajeng Ayu Savitri","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Dwi Lulu Agus Mulyana","Research & Development","Male","Paket 1 + EKG","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Mohammad Fathul Marom Ramadhan","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Ria Rismawati","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Adhitya Sukma Trijaya","Quality Control","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Novi Asmo Dewanti","Finance","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Bram Umar Zulfiqar","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Muhammad Luthfi Alfiyansyah","Quality Control","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Widda Nur Patihanisa","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Lutfi Yudha Finandi","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Averus Muhammad","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Anggi Hardi Fauzi","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Laveria Laraswati","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Reyhan Imam Suharyadi","Laboratorium","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Ratna Juwita","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Muhammad Arief Eka Kurniawan","Sampel & Administrasi","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Ulfhia Akhsan","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Dwi Vi Gita Sari","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Hendra Irawan","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Heri Maulana","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Fauzan Rizqy Kanz","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Afiifah Rahmalia","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Astrid Ayunda Lestari","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Angesti Mudiati","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Suwiton","Research & Development","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Lutfi Awaludin","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Yayan Sofiyan","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Ghifari Riezki","Research & Development","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Disha Aries Tya Tami","Laboratorium","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Opi Pitri Yani Agustin","Laboratorium","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Asep Jarkasih","General Affairs & Health Safety and Environment","Male","Paket 2 + EKG","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Aditya Rizki Pratama","Research & Development","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Saparudin","Laboratorium","Male","Paket 1 + EKG","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Muhamad Ryan Rifaldi","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Rizqi Pratomo","Quality Control","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Hana Yuliana","Accounting & Tax","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Ruri Karniadi","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Ummi Aminah Farah Umainah","Sales Support","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Agus Kurnelius","Marketing","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Fadhli Rachman","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Rahmadani Bakti Prayoga","Sales","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Deni Rusli P","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Andri Gunawan","General Affairs & Health Safety and Environment","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Soni Saputra","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Fauzan Abdurrahman","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Habib Vio Nanda","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Wisnu Rahadian Firwi","Sales","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Amalia Purwanti","Research & Development","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Fadhlil Wafi Nur Alluthfini","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Yulivia Sinaga","Laboratorium","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Rizqi Addinul Falah","Research & Development","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Fickry Sanjaya","Laboratorium","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Tri Yunianto","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Ryan Halim","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Ayang Putri Andini","Sampel & Administrasi","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Daniel Marselo Jaya","Research & Development","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Alvian Bayu Hartanto","Sales","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Sylvia Rosa Nur Zahra","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Khoirunisa Inayah","Research & Development","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Farhan Naufal Dwihadi","Laboratorium","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Pardamean","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Andri Maulana","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Hanifa Maulida Mustofa","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Ida Setiawati","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Erinna Noviola","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Herdianza","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Muhammad Fazlus Salam Lubis","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Novia Aviani","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Yulia Nurul Fatima","Human Research Development","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Fatwa Maulana Nurfirmansyah","Maintenance & Project","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Muhamad Ridwan Hambali","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Nela Aulia","Laboratorium","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Ekarani Dhara Oktarista","Laboratorium","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Muhamad Abrurrohman","Finance","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Prayudya Elang Perkasa","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Antonius Federikus Neta","Sampel & Administrasi","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Yobi Sukresna","Procurement","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["M Ashari Yusuf","Research & Development","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Sri Hardiyanti","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Alisha Adriani Pramesty","Laboratorium","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Indrawan Maulana","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Frizka Syaidatu Dhinar","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Arif Rahman Yusup Putra","Sales","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Dedy Irawan","Research & Development","Male","Paket 1 + EKG","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Nathania Tauristy","Research & Development","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Risma Ismayanti","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Giant Nurlatif Khalenda","Sales Support","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Bachtiar Oktavian","Information Technology","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Gloria Ruth Engelica","Procurement","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Karisa Nur Azizah","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Riafinola Ifanisari","Laboratorium","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["M Wildan Fauzan Ashari","Quality Control","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Putu Deviana Darma Putri","Sales Support","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Wahyudi Prabowo","Research & Development","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Muhamad Imam Khairy","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Sugianti","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Luh Made Dwirianty Suryada","Research & Development","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Husnun Hanifah","Sales Support","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Farida Rahman","Research & Development","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["R Rafdhillah Kustiyawan","Research & Development","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Adhimaghana Talentha Wibasenna","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Akhmad Hidayat","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Andrianus Suhardiman","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Giovanni Calvindoro","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Aulia Febriyanti Sohar","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Teofilus Elton Krismanda","Information Technology","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Ismail Ardha Wijaya","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Dini Safitri","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Lusy Nur Aisyah","Research & Development","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Dyna Fyorentyna","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Firdia Pradita Ramadhanti","Quality Assurance","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Maulana","Sales","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Rahmat Putra Pratama","Sales","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Adelia","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Ivonne Ramadhani","Quality Control","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Fadjar Ferdiansyah","Sales","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Giandini Patrisya","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Cintya Anggreawati","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Shinta Ayuningtyas","Finance","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Yanti Yuliantini","Research & Development","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Feni Eka Putri","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Alya Hakim","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Siti Annisa Savira","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Tannya Rahmardyanti Putri","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Pradipta Bagaskara","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["M Agie Fakhri","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Cucu Herawati","Sales Support","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Juwita Priscila","Sampel & Administrasi","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Zsasisi","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Muhammad Refi Nurul Amin","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Muhammad Mukhbit","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Rahayu Syafitri","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Eva Nurjanah","Finance","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Febilia Candia Ika Kusuma","Research & Development","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Herdi Noprizal","Information Technology","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Amelia Nuraeni","General Affairs","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Lukman Nulhakim","General Affairs","Male","Paket 1 + EKG","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Sopian","General Affairs","Male","Paket 1 + EKG","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Asep Yudiana","General Affairs","Male","Paket 1 + EKG","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Endri Maulana","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Wintang Wasesa Sagara","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Mohtar Wijaya","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Febrianto Bayu Sejati","General Affairs & Health Safety and Environment","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Serina Triandari","Maintenance & Project","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Mauludi Muhamad","Maintenance & Project","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Laily Sadiyah","Sales Support","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Putri Meyliani Sari","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Nurul Alyaa Faadiyah","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Silvi Dwi Putri","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Yogi Hermawan","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Rizka Amalia Hadi","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Muhamad Ariefin Ilham","Information Technology","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Galih Renda","Maintenance & Project","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Lukman Satrio Adi","Procurement","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Syavira Putri Melia Sukma","Laboratorium","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Syukron Husnul Asrilyakin","Laboratorium","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Cladetha Bintoro Kuntarto","Sampel & Administrasi","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Bilqis Rhamadanti Anshaly Arafha","Sampel & Administrasi","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Afrizal Wahyu Adli","Sampel & Administrasi","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Nur Ismi Dewi","Accounting & Tax","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Annisa Kusumawardhani","Sampel & Administrasi","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Aditya Aprizayansyah","Sales","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Boyque Van Allen","Research & Development","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Aida Nurul Shafa","Research & Development","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Azriel Gibran Al Ghazali","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Cindy Agustina","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Desta Refany","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Dini","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Emeraldi Irawan","Research & Development","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Fadhila Prastiti Istomo","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Fadia Riska Nurrahma","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Fajar Haidar Aqil","Research & Development","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Fakhri Musyaffa Ihsan","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Farhan Sulthan Irawan","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Fina Dini Renata","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Fira Aulia","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Grace Tina Jayanti","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Larisha Kirana Maharani","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Leily Aulia Rahayu","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Leorina Agis Anefya","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["M Anggawangsha Pratama P","Laboratorium","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Maulynaldo Rizky Abdi","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Miftahul Zanah","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Muhammad Farhan Firdaus","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Puspita Ade Agustin","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Ratika Pratiwi","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Restu Maulana","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Rifkah Nur Ajizah","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Rizmawati Sukmadewi","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Satrio Akmal Gusmawan","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Seventien Wahyu Hendry","Quality Control","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Siti Mutiara Insani","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Sri Ayu Lestari","Accounting & Tax","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Syafi' Muhammad Fadhli","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Tesar Mulyawan","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Thoriq Omar Ibrahim Syam","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Diana Legistira Dewi","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Danardika Rikasa Tandra Pragusna","Laboratorium","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Dila Astiana","Research & Development","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Dinda Aqidatul Izzah","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Fadillah Fikri","Sales","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Mahwan Pebrian","Research & Development","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Nurtiyah","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Prastira Indriastuti","Quality Control","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Rijal Nur Ramadhan","Quality Control","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Widya Nurul Fadilah","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Emanuela Dona Mesiani","General Affairs","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Arya Oksya Maulana","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Vaizha Haimalifasati Zuldysjah","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Edylia Maya Sapira","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Ressti Ayu Nurlanjari","Laboratorium","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Debby Karina Wahyuni","General Affairs","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Hesty Nurul Huriyah","Research & Development","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Michelle Leonetta Christy","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Rifki Abdul Gofar","Sales Support","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Ghifari Eka Nugroho","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Siti Aisah","Research & Development","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Tsaniyah Raihani Kartikaratri","Research & Development","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Ade Noviar","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Intan Maria Paramita","Research & Development","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Febbi Oktaviani","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Rian Julianto","Finance","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Risma Dafa Agustin","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Ananda Hediyeni","Human Research Development","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Risanty Meidina Dahlan","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Shania Caroline Paat","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Farid Solihin","Laboratorium","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Sari Mustika Siallagan","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Angga Pratama Putra","Sales","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Afra Nada Shafa","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Putri Maharani Dewi","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Saepul Bahri","Laboratorium","Male","Paket 2 + EKG","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Kevin Kalis Sulianto","Research & Development","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Rizky Maulana Shiddiq","Information Technology","Male","Paket 1 + EKG","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Rivaldi Nursoba Zakia","General Affairs & Health Safety and Environment","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["M Farian Thaib Ibrahim","Finance","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Halimatus Sa'diyah","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Sheren Regina Arthamevia","Quality Control","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Geraldus Billy Oentara","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Irza Muhammad Pratama","Proficiency Testing Provider","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Awaludin Ramadhan","Maintenance & Project","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Bila Salsabila","Sales Support","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Nu'man Habibur Rahman","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Diah Sri Ulina Pardede","Research & Development","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Achmad Al Birru Manittaqo","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Kania Suta Rizkanya","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Najla Fathiya Rahma Yus","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Nia Roshe Elfrida","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Annisa Putri Oktavianti","Research & Development","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Nisrina Afra Nabila","Quality Assurance","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Fransisca Andriani Liberto","Quality Assurance","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Farras Zahra","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Rifna Nur Habiba","Sales Support","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Mohamad Irdiana Firmansyah","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Anandita Rizka Wulandari Rahman","Research & Development","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Muhamad Handy Fauzan","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Muhamad Iqbal Pratama","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Elsi Resa Marsuanah","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Bagus Panji Pangestu","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Fergi Maulana","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Maspufah","Quality Assurance","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Nareswari Salma Khairunnisa Dewati","Sales Support","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Fairuzita Putri Khansarah","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Yolanda Marsela","Accounting & Tax","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Elda Musjarita","Research & Development","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Erick Rizky Barliansyah","Laboratorium","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Muhamad Arifin","Research & Development","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Novi Oktaviani","Marketing","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Akhmad Saefur Rosyid","Laboratorium","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Ikfi Bima Alex","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Muhammad Fathan Alwani","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Merlin Kusuma Wati","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Fawwas Kaazhim Kautsar","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Nabilla Ilmalina Reza","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Rini Sinta Puspitasari","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Muhammad Rasyid","Research & Development","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Mutiara Anjani Suri","Research & Development","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Riki Kurniawan","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Ahmad Fikri Haykal","General Affairs","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Andra Zidane Muzhaffar","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Muhammad R'Raqi Assaddama Riyadi","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Niken Purnamasari","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Indah Widyastuti Riatmojo","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Sonia Yuke Mahardhika","Sales","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Diajeng Nurizka Maulida","Research & Development","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Budi Yanto","General Affairs & Health Safety and Environment","Male","Paket 2 + EKG","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Deni Triana","General Affairs & Health Safety and Environment","Male","Paket 2 + EKG","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Fachrur Rozi","General Affairs & Health Safety and Environment","Male","Paket 2 + EKG","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Nandi Trial 2","Human Resource Development & General Affair","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Andika Prastya","Research & Development","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Miryam Elisia Aruri","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Damara Ratna Augustin","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Prima Dwi Rahma Putri","Sales Support","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Kholid Muhamad Ramdan","Laboratorium","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Muhamad Rezi","Laboratorium","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Nada Nadia Zahira","Sales Support","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Ike Febriyanti","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Fidya Nur Septyani","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Marisa Alfiani","Research & Development","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Muhammad Adwa Khalifah","Quality Control","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Jeremia Nadya Larissa","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Ir. JK. Kristiyono","Manajemen","Male","Paket 1 + EKG","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Adinugroho Kristiawan Santosa","Manajemen","Male","Paket 1 + EKG","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Amanda Khoirunisa","Sampel & Administrasi","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Allisa Julia Putri","Sales Support","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Angie Fidella","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Darin Fairuz Hakimah","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Gamma Irwandi Putra","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Anisa Surya Lufita","Research & Development","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Mochamad Edi Yusuf","Maintenance & Project","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Cicilia Dista Tribayu Puspita","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Adam Abdur Rohman","General Affairs & Health Safety and Environment","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Muhammad Rizky Syarief","General Affairs & Health Safety and Environment","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Fito Santosa","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Magray Setiawan","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Choerul Anam","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Annisa Maulidya Wijayanti","Research & Development","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Devi Putriyanti","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Ailsa Nursabella","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Pinkan","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Ardelia Febi Maharani","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Safina Annisa Shaleha","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Limiqatina","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Arisa Nabilla","Sampel & Administrasi","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Hani Triyani","Procurement","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Khaila Hanum Salsabila","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Muhammad Gilang Ramadhan","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Cantika Difia Surya Pratama Putri","Health Safety Environment","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Raihan Aziz","Laboratorium","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Siti Nur'Aziizah Rustam","Research & Development","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Friska Aulia Utami","Accounting & Tax","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Amalia Danti Safa Audia","Research & Development","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Lantika Intania","Research & Development","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Ghaida Nurin Athifah","Research & Development","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Cintya Agustiyaningsih","Marketing","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Radhy Ibrahim Naji Mukti","Laboratorium","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Nailan Ariq Gozali","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Muhammad Ikbal","Laboratorium","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Firly Maulida Pratiwi","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Dini Melati Permatasari","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Ni Putu Eka Krisnayanti","Research & Development","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Fadli Robbi Wahid","Accounting & Tax","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Burhanu Sultan Ramadan","Information Technology","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Nazman","Information Technology","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Fereshte Zahara Chaniago","Maintenance & Project","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Dimas Dwi Ardava","Laboratorium","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Angelica Claudya","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Rassya Rafliansyah","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Rizqa Nurul Aulia","Research & Development","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Ira Maya","Research & Development","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Annisa Primareni Razil","Sampel & Administrasi","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Inaya Qhairina Shawal","Laboratorium","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Viamitha Asdeliana","Sales Support","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Lucky Riana Putri","Laboratorium","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Septia Ayu Ningtyas","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Zhafira Nadha Aqila","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Andhika Maulana Ramadhan","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Adzhmi Walad Zaki Rahmat","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Khairunnisa Arin Kurnia","Accounting & Tax","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Mochamad Wawan Darmawan","General Affairs & Health Safety and Environment","Male","Paket 2 + EKG","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Ade Nurrahman Syah","General Affairs & Health Safety and Environment","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Frieda","Research & Development","-","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Aliza Intan Aprilia","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Tamara Sugihara","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Winda Nasasya","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Donita Najwa Molyda","Research & Development","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Cindy Shella Aprilia","Research & Development","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Sendy Aulia Prasetya","Laboratorium","Male","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Restu Martua Faletehan","Laboratorium","-","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Firza Erwandi","Finance","-","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Kasih Nabila Rahman","Laboratorium","Female","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Shekha Husnia Sari Suryadi","Laboratorium","-","Paket 2","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Riezha Amanda Putri","Research & Development","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Shafiah Nurhasanah","Finance","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Muhammad Yusfan Gofiqi","Human Research Development","Male","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Fachrur Rizal Mahendra","Laboratorium","Male","Masa Kerja (<1 Tahun)","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Aisyah Nur Fitriani Rohmah","Laboratorium","Female","Masa Kerja (<1 Tahun)","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Sari Marito Simarmata","Sales Support","-","Masa Kerja (<1 Tahun)","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Fauzia Agnia Aziz","Marketing","-","Masa Kerja (<1 Tahun)","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Ilham Syafaaruf Bari Setyoko","Information Technology","-","Masa Kerja (<1 Tahun)","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Valiza Zahra Kamelia Abdillah","Laboratorium","Female","Masa Kerja (<1 Tahun)","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Cahyawati Ameiliyani Putri","Laboratorium","Female","Masa Kerja (<1 Tahun)","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Muhammad Aufa","Laboratorium","Male","Masa Kerja (<1 Tahun)","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Fadia Isma Septiani","Research & Development","-","Masa Kerja (<1 Tahun)","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Khoirunisa Larasati","Laboratorium","Female","Masa Kerja (<1 Tahun)","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Fajar Nurdiansyah","Laboratorium","Male","Masa Kerja (<1 Tahun)","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Rama Andreansyah","Laboratorium","-","Masa Kerja (<1 Tahun)","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Divina Etheriel Aura","Research & Development","Female","Masa Kerja (<1 Tahun)","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Riyan Agusti Sihab","Maintenance & Project","-","Masa Kerja (<1 Tahun)","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Nazilaturohmah","Laboratorium","Female","Masa Kerja (<1 Tahun)","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Fadhil Muhammad","Laboratorium","Male","Masa Kerja (<1 Tahun)","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Claribel Wilona Kala","Laboratorium","Female","Masa Kerja (<1 Tahun)","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Muhammad Fatin Isamhauda Jibran","Laboratorium","Male","Masa Kerja (<1 Tahun)","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Anisa Nurhayati","Research & Development","Female","Masa Kerja (<1 Tahun)","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Mario Ahmad Firdaus","Research & Development","-","Masa Kerja (<1 Tahun)","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Putri Chalis Lestari","Laboratorium","Female","Masa Kerja (<1 Tahun)","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Salsyabilla Ananda Putri","Laboratorium","Female","Masa Kerja (<1 Tahun)","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Revalina Diva Ramadhani","Laboratorium","Female","Masa Kerja (<1 Tahun)","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Rachmi Dinda Risqy Ariputri","Sales Support","-","Masa Kerja (<1 Tahun)","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Chelsea Lorinta Butar Butar","Laboratorium","-","Masa Kerja (<1 Tahun)","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Marcellina Vera Puspitasari","Finance","Female","Paket 1","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Hanna Rosadiani","Finance","Female","Masa Kerja (<1 Tahun)","Belum Dijadwalkan","Belum Ditentukan"],
-            ["Romli","Laboratorium","Male","Masa Kerja (<1 Tahun)","Belum Dijadwalkan","Belum Ditentukan"]
-        ];
-
-        // Konfigurasi Detail Paket MCU dengan nuansa Glass Tint iOS
-        const paketConfig = {
-            "Paket 1": {
-                badgeClass: "bg-sky-500/10 border-sky-400/30 text-sky-950",
-                iconClass: "bg-gradient-to-b from-sky-400 to-ios-blue text-white shadow-sky-500/30",
-                desc: "Rincian pemeriksaan Paket 1: Pemeriksaan Fisik Dokter, Darah Lengkap + LED, Golongan Darah, Refraksi Mata, SGOT, SGPT, Urine Lengkap, Ureum & Kreatinin, Rontgen, Gula Darah Puasa, HBA1C, Kolesterol, HDL, LDL, Trigliserida, Asam Urat.",
-                tips: [
-                    "Wajib berpuasa selama 10–12 jam sebelum pengambilan sampel darah (hanya diperbolehkan minum air putih).",
-                    "Istirahat/tidur yang cukup minimal 6–8 jam pada malam sebelumnya.",
-                    "Membawa kartu identitas (KTP / ID Card Karyawan) saat registrasi."
-                ]
-            },
-            "Paket 1 + EKG": {
-                badgeClass: "bg-indigo-500/10 border-indigo-400/30 text-indigo-950",
-                iconClass: "bg-gradient-to-b from-indigo-400 to-ios-indigo text-white shadow-indigo-500/30",
-                desc: "Rincian pemeriksaan Paket 1 + EKG: Pemeriksaan Fisik Dokter, Darah Lengkap + LED, Golongan Darah, Refraksi Mata, SGOT, SGPT, Urine Lengkap, Ureum & Kreatinin, Rontgen, Gula Darah Puasa, HBA1C, Kolesterol, HDL, LDL, Trigliserida, Asam Urat, EKG > 40 tahun.",
-                tips: [
-                    "Wajib berpuasa selama 10–12 jam sebelum cek darah (hanya diperbolehkan minum air putih).",
-                    "Hindari konsumsi kopi/kafein, merokok, dan olahraga berat minimal 24 jam sebelum tes EKG.",
-                    "Gunakan pakaian yang nyaman dan mudah dibuka di bagian dada untuk pemasangan elektroda EKG."
-                ]
-            },
-            "Paket 2": {
-                badgeClass: "bg-teal-500/10 border-teal-400/30 text-teal-950",
-                iconClass: "bg-gradient-to-b from-teal-400 to-teal-600 text-white shadow-teal-500/30",
-                desc: "Rincian pemeriksaan Paket 2: Pemeriksaan Fisik Dokter, Darah Lengkap + LED, Golongan Darah, Refraksi Mata, SGOT, SGPT, Urine Lengkap, Ureum & Kreatinin, Rontgen, Gula Darah Puasa, HBA1C, Kolesterol, HDL, LDL, Trigliserida, Asam Urat, Spirometri.",
-                tips: [
-                    "Wajib berpuasa selama 10–12 jam sebelum pengambilan sampel darah (hanya minum air putih).",
-                    "Hindari paparan suara bising keras minimal 12–14 jam sebelum pemeriksaan.",
-                    "Tidak merokok sebelum tes Spirometri agar kapasitas pernapasan terbaca optimal."
-                ]
-            },
-            "Paket 2 + EKG": {
-                badgeClass: "bg-emerald-500/10 border-emerald-400/30 text-emerald-950",
-                iconClass: "bg-gradient-to-b from-emerald-400 to-emerald-600 text-white shadow-emerald-500/30",
-                desc: "Rincian pemeriksaan Paket 2 + EKG: Pemeriksaan Fisik Dokter, Darah Lengkap + LED, Golongan Darah, Refraksi Mata, SGOT, SGPT, Urine Lengkap, Ureum & Kreatinin, Rontgen, Gula Darah Puasa, HBA1C, Kolesterol, HDL, LDL, Trigliserida, Asam Urat, Spirometri, EKG > 40 tahun.",
-                tips: [
-                    "Wajib berpuasa selama 10–12 jam sebelum cek darah (hanya diperbolehkan minum air putih).",
-                    "Hindari kafein, rokok, olahraga berat, serta paparan bising keras sebelum pemeriksaan.",
-                    "Istirahat cukup minimal 6–8 jam dan bawa ID Card Karyawan / KTP."
-                ]
-            },
-            "Masa Kerja (<1 Tahun)": {
-                badgeClass: "bg-amber-500/12 border-amber-400/35 text-amber-950",
-                iconClass: "bg-gradient-to-b from-amber-400 to-ios-orange text-white shadow-amber-500/30",
-                desc: "Kategori karyawan dengan masa kerja kurang dari 1 tahun (telah mengikuti MCU Pra-Kerja / Pre-Employment saat proses rekrutmen).",
-                tips: [
-                    "Karyawan dengan masa kerja < 1 tahun umumnya tidak dijadwalkan ulang untuk MCU berkala periode ini kecuali ada instruksi khusus dari HSE/HRD.",
-                    "Silakan konfirmasi ke tim HRD atau HSE apabila Anda menerima undangan khusus."
-                ]
-            }
-        };
-
-        // Elemen DOM
-        const searchInput = document.getElementById('search-input');
-        const clearBtn = document.getElementById('clear-btn');
-        const dropdown = document.getElementById('suggestions-dropdown');
-        const resultSection = document.getElementById('result-section');
-        const initialHelper = document.getElementById('initial-helper');
-
-        const defaultMcuData = JSON.parse(JSON.stringify(mcuData));
-        const STORAGE_KEY = 'mcu_portal_data_v1';
-        const ADMIN_AUTH_KEY = 'mcu_admin_logged_in';
-
-        // Muat data tersimpan jika admin pernah upload CSV update
-        try {
-            const savedData = localStorage.getItem(STORAGE_KEY);
-            if (savedData) {
-                const parsedSaved = JSON.parse(savedData);
-                if (Array.isArray(parsedSaved) && parsedSaved.length > 0) {
-                    mcuData = parsedSaved;
-                }
-            }
-        } catch (err) {
-            console.warn('Gagal membaca penyimpanan lokal:', err);
-        }
-
-        // Inisialisasi Ikon & Cek Rute /admin
-        document.addEventListener('DOMContentLoaded', () => {
-            lucide.createIcons();
-            checkAdminRoute();
-        });
-
-        window.addEventListener('popstate', () => {
-            checkAdminRoute();
-        });
-
-        function checkAdminRoute() {
-            const path = window.location.pathname.replace(/\/+$/, '');
-            const hash = window.location.hash;
-            if (path === '/admin' || hash === '#admin') {
-                showAdminModal();
-            } else {
-                document.getElementById('admin-modal').classList.add('hidden');
-            }
-        }
-
-        function openAdminPage(e) {
-            if (e) e.preventDefault();
-            try {
-                window.history.pushState({ page: 'admin' }, '', '/admin');
-            } catch (err) {
-                window.location.hash = 'admin';
-            }
-            showAdminModal();
-        }
-
-        function closeAdminPage() {
-            document.getElementById('admin-modal').classList.add('hidden');
-            try {
-                if (window.location.pathname.replace(/\/+$/, '') === '/admin') {
-                    window.history.pushState({ page: 'home' }, '', '/');
-                }
-            } catch (err) {
-                if (window.location.hash === '#admin') {
-                    window.history.replaceState(null, '', window.location.pathname);
-                }
-            }
-        }
-
-        function showAdminModal() {
-            const modal = document.getElementById('admin-modal');
-            const loginForm = document.getElementById('admin-login-form');
-            const dashboard = document.getElementById('admin-dashboard');
-            const loginError = document.getElementById('admin-login-error');
-
-            loginError.classList.add('hidden');
-            modal.classList.remove('hidden');
-
-            if (sessionStorage.getItem(ADMIN_AUTH_KEY) === 'true') {
-                loginForm.classList.add('hidden');
-                dashboard.classList.remove('hidden');
-            } else {
-                loginForm.classList.remove('hidden');
-                dashboard.classList.add('hidden');
-                setTimeout(() => document.getElementById('admin-user').focus(), 100);
-            }
-            lucide.createIcons();
-        }
-
-        function handleAdminLogin(e) {
-            e.preventDefault();
-            const user = document.getElementById('admin-user').value.trim();
-            const pass = document.getElementById('admin-pass').value;
-            const loginError = document.getElementById('admin-login-error');
-
-            if (user === 'admin' && pass === 'adminsehat') {
-                sessionStorage.setItem(ADMIN_AUTH_KEY, 'true');
-                loginError.classList.add('hidden');
-                document.getElementById('admin-login-form').reset();
-                showAdminModal();
-                showToast('Login admin berhasil!');
-            } else {
-                loginError.classList.remove('hidden');
-                lucide.createIcons();
-            }
-        }
-
-        function logoutAdmin() {
-            sessionStorage.removeItem(ADMIN_AUTH_KEY);
-            showAdminModal();
-            showToast('Anda telah keluar dari panel admin.');
-        }
-
-        function resetLocalData() {
-            localStorage.removeItem(STORAGE_KEY);
-            mcuData = JSON.parse(JSON.stringify(defaultMcuData));
-            resetSearch();
-            showToast('Data dikembalikan ke pengaturan awal.');
-        }
-
-        // Event Listener Input Pencarian (Live Search)
-        searchInput.addEventListener('input', (e) => {
-            const query = e.target.value.trim();
-
-            if (query.length > 0) {
-                clearBtn.classList.remove('hidden');
-            } else {
-                clearBtn.classList.add('hidden');
-                dropdown.classList.add('hidden');
-                return;
-            }
-
-            if (query.length < 2) {
-                dropdown.classList.add('hidden');
-                return;
-            }
-
-            renderSuggestions(query);
-        });
-
-        // Tekan Enter pada kolom pencarian
-        searchInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                const query = searchInput.value.trim().toLowerCase();
-                if (query.length < 2) return;
-
-                const matches = mcuData.filter(row => row[0].toLowerCase().includes(query));
-                if (matches.length === 1) {
-                    selectEmployee(matches[0]);
-                } else if (matches.length > 1) {
-                    const exact = matches.find(row => row[0].toLowerCase() === query);
-                    if (exact) {
-                        selectEmployee(exact);
-                    } else {
-                        renderSuggestions(searchInput.value.trim());
-                    }
-                }
-            }
-        });
-
-        // Tutup dropdown jika klik di luar area pencarian
-        document.addEventListener('click', (e) => {
-            if (!document.getElementById('search-wrapper').contains(e.target)) {
-                dropdown.classList.add('hidden');
-            }
-        });
-
-        // Render Daftar Saran Dropdown
-        function renderSuggestions(query) {
-            const lowerQuery = query.toLowerCase();
-            const matches = mcuData.filter(row => row[0].toLowerCase().includes(lowerQuery));
-
-            dropdown.innerHTML = '';
-
-            if (matches.length === 0) {
-                dropdown.innerHTML = `
-                    <div class="p-5 text-center text-sm text-slate-500">
-                        <p class="font-semibold text-slate-800">Nama "${escapeHtml(query)}" tidak ditemukan</p>
-                        <p class="text-xs mt-1">Periksa kembali ejaan nama Anda atau coba ketik sebagian nama depan/belakang.</p>
-                    </div>
-                `;
-                dropdown.classList.remove('hidden');
-                return;
-            }
-
-            // Header info jumlah kecocokan
-            const infoHeader = document.createElement('div');
-            infoHeader.className = "px-4 py-2.5 bg-slate-100/60 backdrop-blur-md text-[11px] font-semibold text-slate-500 uppercase tracking-wider flex justify-between items-center";
-            infoHeader.innerHTML = `<span>Ditemukan ${matches.length} karyawan cocok</span><span>Pilih</span>`;
-            dropdown.appendChild(infoHeader);
-
-            matches.forEach(emp => {
-                const [nama, divisi, gender, paket] = emp;
-                const item = document.createElement('button');
-                item.type = 'button';
-                item.className = "w-full text-left px-4 py-3.5 hover:bg-ios-blue/10 active:bg-ios-blue/15 transition-colors flex items-center justify-between gap-3 group";
-                item.onclick = () => selectEmployee(emp);
-
-                const highlightedName = highlightMatch(nama, query);
-
-                item.innerHTML = `
-                    <div class="min-w-0">
-                        <div class="text-sm font-semibold text-slate-900 group-hover:text-ios-blue truncate">${highlightedName}</div>
-                        <div class="text-xs text-slate-500 truncate mt-0.5">${escapeHtml(divisi)}</div>
-                    </div>
-                    <span class="shrink-0 text-[11px] font-semibold px-3 py-1 rounded-full bg-white/80 group-hover:bg-white text-slate-700 border border-slate-200/80 shadow-2xs">
-                        ${escapeHtml(paket)}
-                    </span>
-                `;
-                dropdown.appendChild(item);
-            });
-
-            dropdown.classList.remove('hidden');
-        }
-
-        // Tampilkan Kartu Detail Karyawan
-        function selectEmployee(emp) {
-            const [nama, divisi, gender, paket, jadwal, jam] = emp;
-
-            searchInput.value = nama;
-            clearBtn.classList.remove('hidden');
-            dropdown.classList.add('hidden');
-            initialHelper.classList.add('hidden');
-
-            // Isi Nama & Divisi
-            document.getElementById('res-nama').textContent = nama;
-            document.getElementById('res-divisi').innerHTML = `
-                <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
-                <span>${escapeHtml(divisi)}</span>
-            `;
-
-            // Isi Gender
-            const genderLabel = gender === 'Male' ? 'Laki-laki (Male)' : gender === 'Female' ? 'Perempuan (Female)' : 'Tidak Tercantum';
-            document.getElementById('res-gender').textContent = genderLabel;
-
-            // Isi Paket MCU & Styling Dinamis
-            const pkgInfo = paketConfig[paket] || {
-                badgeClass: "bg-white/60 border-white text-slate-900",
-                iconClass: "bg-slate-800 text-white",
-                desc: "Paket pemeriksaan kesehatan berkala sesuai ketentuan perusahaan.",
-                tips: ["Pastikan istirahat cukup dan membawa kartu identitas karyawan saat hari pelaksanaan."]
-            };
-
-            const paketBox = document.getElementById('res-paket-box');
-            paketBox.className = `p-4 sm:p-5 rounded-[22px] border backdrop-blur-md transition-all shadow-xs ${pkgInfo.badgeClass}`;
-            document.getElementById('res-paket').textContent = paket;
-            document.getElementById('res-paket-desc').textContent = pkgInfo.desc;
-            document.getElementById('res-paket-icon').className = `w-11 h-11 rounded-[15px] flex items-center justify-center shrink-0 shadow-sm ${pkgInfo.iconClass}`;
-
-            // Isi Jadwal (Tanggal)
-            const jadwalEl = document.getElementById('res-jadwal');
-            jadwalEl.textContent = jadwal || "Belum Dijadwalkan";
-            if (!jadwal || jadwal.toLowerCase().includes('belum')) {
-                jadwalEl.className = "text-sm sm:text-base font-bold mt-0.5 text-amber-600";
-            } else {
-                jadwalEl.className = "text-sm sm:text-base font-extrabold mt-0.5 text-emerald-700";
-            }
-
-            // Isi Jam / Sesi
-            const jamEl = document.getElementById('res-jam');
-            jamEl.textContent = jam || "Belum Ditentukan";
-            if (!jam || jam.toLowerCase().includes('belum')) {
-                jamEl.className = "text-sm sm:text-base font-bold mt-0.5 text-amber-600";
-            } else {
-                jamEl.className = "text-sm sm:text-base font-extrabold mt-0.5 text-emerald-700";
-            }
-
-            // Isi Panduan Persiapan
-            const tipsList = document.getElementById('res-persiapan-list');
-            tipsList.innerHTML = pkgInfo.tips.map(tip => `<li>${escapeHtml(tip)}</li>`).join('');
-
-            // Tampilkan Kartu Hasil dengan animasi ulang
-            resultSection.classList.remove('hidden');
-            resultSection.classList.remove('animate-ios-pop');
-            void resultSection.offsetWidth;
-            resultSection.classList.add('animate-ios-pop');
-            lucide.createIcons();
-        }
-
-        // Reset Pencarian
-        function resetSearch() {
-            searchInput.value = '';
-            clearBtn.classList.add('hidden');
-            dropdown.classList.add('hidden');
-            resultSection.classList.add('hidden');
-            initialHelper.classList.remove('hidden');
-            searchInput.focus();
-        }
-
-        // Fitur Opsional Panitia: Upload CSV Update
-        function handleCSVUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const text = e.target.result;
-                const parsed = parseCSV(text);
-                if (parsed.length > 0) {
-                    mcuData = parsed;
-                    try {
-                        localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
-                    } catch (err) {
-                        console.warn('Gagal menyimpan ke localStorage:', err);
-                    }
-                    resetSearch();
-                    showToast('Data jadwal & jam MCU berhasil diperbarui!');
-                } else {
-                    showToast('Format CSV tidak sesuai atau kosong.');
-                }
-            };
-            reader.readAsText(file);
-            event.target.value = '';
-        }
-
-        // Parser CSV Sederhana
-        function parseCSV(csvText) {
-            const lines = csvText.split(/\r?\n/).filter(line => line.trim() !== '');
-            if (lines.length < 2) return [];
-
-            const delimiter = lines[0].includes(';') ? ';' : ',';
-            const results = [];
-
-            for (let i = 1; i < lines.length; i++) {
-                const regex = new RegExp(`(?:^|${delimiter})(?:"([^"]*)"|([^${delimiter}]*))`, 'g');
-                const cols = [];
-                let match;
-                while ((match = regex.exec(lines[i])) !== null) {
-                    if (match.index === regex.lastIndex) regex.lastIndex++;
-                    cols.push((match[1] !== undefined ? match[1] : match[2] || '').trim());
-                }
-
-                if (cols.length >= 4 && cols[0]) {
-                    results.push([
-                        cols[0],
-                        cols[1] || '-',
-                        cols[2] || '-',
-                        cols[3] || 'Paket 1',
-                        cols[4] || 'Belum Dijadwalkan',
-                        cols[5] || 'Belum Ditentukan'
-                    ]);
-                }
-            }
-            return results;
-        }
-
-        // Helper Escape HTML & Highlight
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, '&')
-                .replace(/</g, '<')
-                .replace(/>/g, '>')
-                .replace(/"/g, '"');
-        }
-
-        function highlightMatch(text, query) {
-            const safeText = escapeHtml(text);
-            const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            const regex = new RegExp(`(${escapedQuery})`, 'gi');
-            return safeText.replace(regex, '<mark class="bg-ios-blue/15 text-ios-blue rounded-md px-1 font-bold">$1</mark>');
-        }
-
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-msg').textContent = msg;
-            toast.classList.remove('-translate-y-24', 'opacity-0');
-            setTimeout(() => {
-                toast.classList.add('-translate-y-24', 'opacity-0');
-            }, 3500);
-        }
-    </script>
-</body>
-</html>
+            ["Eg
