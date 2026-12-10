@@ -3,1842 +3,672 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal Cek Jadwal & Paket MCU Karyawan 2026</title>
-    <!-- Tailwind CSS -->
+    <title>Portal Informasi & Jadwal MCU Karyawan 2026</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Inter & Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: radial-gradient(circle at 12% 15%, #dbeafe 0%, transparent 45%),
-                        radial-gradient(circle at 88% 20%, #e0e7ff 0%, transparent 45%),
-                        radial-gradient(circle at 50% 90%, #f0fdf4 0%, transparent 50%),
-                        #f1f5f9;
-            min-height: 100vh;
-            color: #0f172a;
-            overflow-x: hidden;
-        }
-
-        /* iOS Liquid Glass Effect */
-        .liquid-glass {
-            background: rgba(255, 255, 255, 0.72);
-            backdrop-filter: blur(22px) saturate(180%);
-            -webkit-backdrop-filter: blur(22px) saturate(180%);
-            border: 1px solid rgba(255, 255, 255, 0.85);
-            box-shadow: 0 12px 36px -8px rgba(15, 23, 42, 0.08),
-                        inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
-        }
-
-        .liquid-glass-subtle {
-            background: rgba(255, 255, 255, 0.55);
-            backdrop-filter: blur(14px) saturate(150%);
-            -webkit-backdrop-filter: blur(14px) saturate(150%);
-            border: 1px solid rgba(255, 255, 255, 0.7);
-        }
-
-        .liquid-dark {
-            background: rgba(15, 23, 42, 0.85);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: rgba(241, 245, 249, 0.5);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(148, 163, 184, 0.5);
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(100, 116, 139, 0.7);
-        }
-
-        /* Smooth Fade Animation */
-        @keyframes fadeSlideUp {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        .animate-fade-up {
-            animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-    </style>
-</head>
-<body class="antialiased selection:bg-blue-500 selection:text-white">
-
-    <!-- Toast Notification Container -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
-
-    <!-- Header Navigation Bar -->
-    <header class="sticky top-0 z-40 px-4 pt-3 pb-2">
-        <div class="max-w-6xl mx-auto liquid-glass rounded-2xl px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-            <!-- Brand & Title -->
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/25 shrink-0">
-                    <i class="fa-solid fa-heart-pulse text-lg"></i>
-                </div>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <h1 class="font-bold text-slate-900 text-sm sm:text-base tracking-tight">Portal MCU Karyawan 2026</h1>
-                        <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-100 text-blue-700 border border-blue-200">v2.5</span>
-                    </div>
-                    <p class="text-[11px] sm:text-xs text-slate-500">HSE &amp; Corporate Medical Service</p>
-                </div>
-            </div>
-
-            <!-- Right Status & Admin Button -->
-            <div class="flex items-center gap-2 sm:gap-3 ml-auto">
-                <!-- Active Service Badge -->
-                <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50/90 border border-emerald-200/80 text-emerald-700 text-xs font-medium shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span>Layanan Aktif</span>
-                </div>
-
-                <!-- Admin Access / Portal Switch Button -->
-                <button id="btn-header-admin" onclick="handleAdminHeaderClick()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs font-semibold shadow-sm transition-all cursor-pointer">
-                    <i id="header-admin-icon" class="fa-solid fa-shield-halved text-blue-400"></i>
-                    <span id="header-admin-label">Admin</span>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- ========================================================= -->
-    <!-- VIEW 1: PORTAL KARYAWAN (MAIN PUBLIC VIEW)                -->
-    <!-- ========================================================= -->
-    <main id="view-portal" class="max-w-6xl mx-auto px-4 py-5 space-y-6 animate-fade-up">
-
-        <!-- Top Grid: Countdown Banner + Poster Slider -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <!-- Countdown Card (5 cols) -->
-            <div class="lg:col-span-5 liquid-glass rounded-3xl p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden">
-                <div class="absolute -right-8 -top-8 w-36 h-36 bg-blue-400/15 rounded-full blur-2xl pointer-events-none"></div>
-                <div>
-                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200/70 text-blue-700 text-[11px] font-semibold mb-3">
-                        <i class="fa-regular fa-clock"></i>
-                        <span id="display-countdown-tag">Hitung Mundur Pelaksanaan</span>
-                    </div>
-                    <h2 id="display-countdown-title" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
-                        Pelaksanaan MCU Tahunan 2026
-                    </h2>
-                    <p id="display-countdown-subtitle" class="text-xs text-slate-500 mt-1">
-                        Pastikan Anda memeriksa jadwal &amp; persiapan puasa sebelum hari pemeriksaan.
-                    </p>
-                </div>
-
-                <!-- Countdown Boxes -->
-                <div class="grid grid-cols-4 gap-2.5 my-5">
-                    <div class="liquid-glass-subtle rounded-2xl p-2.5 text-center shadow-sm">
-                        <div id="cd-days" class="text-xl sm:text-2xl font-extrabold text-blue-600 tabular-nums">00</div>
-                        <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mt-0.5">Hari</div>
-                    </div>
-                    <div class="liquid-glass-subtle rounded-2xl p-2.5 text-center shadow-sm">
-                        <div id="cd-hours" class="text-xl sm:text-2xl font-extrabold text-indigo-600 tabular-nums">00</div>
-                        <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mt-0.5">Jam</div>
-                    </div>
-                    <div class="liquid-glass-subtle rounded-2xl p-2.5 text-center shadow-sm">
-                        <div id="cd-minutes" class="text-xl sm:text-2xl font-extrabold text-slate-800 tabular-nums">00</div>
-                        <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mt-0.5">Menit</div>
-                    </div>
-                    <div class="liquid-glass-subtle rounded-2xl p-2.5 text-center shadow-sm">
-                        <div id="cd-seconds" class="text-xl sm:text-2xl font-extrabold text-emerald-600 tabular-nums">00</div>
-                        <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mt-0.5">Detik</div>
-                    </div>
-                </div>
-
-                <!-- Quick Stats Bar -->
-                <div class="flex items-center justify-between pt-3 border-t border-slate-200/70 text-xs text-slate-600">
-                    <span class="flex items-center gap-1.5">
-                        <i class="fa-solid fa-users text-blue-500"></i>
-                        Terdaftar: <strong id="portal-total-emp" class="text-slate-900">0</strong> Karyawan
-                    </span>
-                    <span class="flex items-center gap-1.5">
-                        <i class="fa-solid fa-calendar-check text-emerald-500"></i>
-                        Terjadwal: <strong id="portal-scheduled-emp" class="text-slate-900">0</strong>
-                    </span>
-                </div>
-            </div>
-
-            <!-- Poster Information Slider & Lightbox Manager (7 cols) -->
-            <div class="lg:col-span-7 liquid-glass rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
-                <div class="flex items-center justify-between gap-2 mb-3">
-                    <div class="flex items-center gap-2">
-                        <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center text-xs">
-                            <i class="fa-regular fa-images"></i>
-                        </span>
-                        <div>
-                            <h3 class="text-sm font-bold text-slate-900">Informasi &amp; Panduan Poster MCU</h3>
-                            <p class="text-[11px] text-slate-500">Klik poster untuk memperbesar (Lightbox)</p>
-                        </div>
-                    </div>
-
-                    <!-- Poster Management Actions -->
-                    <div class="flex items-center gap-1.5">
-                        <label for="poster-upload-input" title="Tambah Poster Baru" class="cursor-pointer inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/80 hover:bg-white text-slate-700 border border-slate-200 text-xs font-medium shadow-sm transition">
-                            <i class="fa-solid fa-plus text-blue-600"></i>
-                            <span class="hidden sm:inline">Tambah</span>
-                        </label>
-                        <input type="file" id="poster-upload-input" accept="image/*" class="hidden" onchange="handleAddPoster(event)">
-
-                        <label for="poster-replace-input" title="Ganti Poster Aktif" class="cursor-pointer inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/80 hover:bg-white text-slate-700 border border-slate-200 text-xs font-medium shadow-sm transition">
-                            <i class="fa-solid fa-arrows-rotate text-amber-600"></i>
-                            <span class="hidden sm:inline">Ganti</span>
-                        </label>
-                        <input type="file" id="poster-replace-input" accept="image/*" class="hidden" onchange="handleReplacePoster(event)">
-
-                        <button onclick="handleDeletePoster()" title="Hapus Poster Aktif" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/80 hover:bg-rose-50 text-rose-600 border border-slate-200 text-xs font-medium shadow-sm transition cursor-pointer">
-                            <i class="fa-regular fa-trash-can"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Poster Frame -->
-                <div class="relative rounded-2xl overflow-hidden bg-slate-900/5 border border-white/80 aspect-[16/8] sm:aspect-[16/7] flex items-center justify-center group">
-                    <img id="poster-display-img" src="" alt="Poster Informasi MCU" onclick="openLightbox()" class="w-full h-full object-cover cursor-zoom-in transition-transform duration-500 group-hover:scale-[1.02]">
-
-                    <!-- Gradient Caption Overlay -->
-                    <div onclick="openLightbox()" class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-900/40 to-transparent p-3 sm:p-4 flex items-end justify-between cursor-zoom-in">
-                        <div>
-                            <span id="poster-badge" class="inline-block px-2 py-0.5 rounded-md bg-blue-500/90 text-white text-[10px] font-semibold mb-1">Info Utama</span>
-                            <h4 id="poster-title" class="text-white font-semibold text-xs sm:text-sm">Alur &amp; Persiapan Medical Check-Up 2026</h4>
-                        </div>
-                        <span class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center text-xs">
-                            <i class="fa-solid fa-expand"></i>
-                        </span>
-                    </div>
-
-                    <!-- Prev / Next Arrows -->
-                    <button onclick="prevPoster(event)" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/85 hover:bg-white text-slate-800 shadow-md flex items-center justify-center transition cursor-pointer">
-                        <i class="fa-solid fa-chevron-left text-xs"></i>
-                    </button>
-                    <button onclick="nextPoster(event)" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/85 hover:bg-white text-slate-800 shadow-md flex items-center justify-center transition cursor-pointer">
-                        <i class="fa-solid fa-chevron-right text-xs"></i>
-                    </button>
-                </div>
-
-                <!-- Dots Indicator -->
-                <div id="poster-dots" class="flex items-center justify-center gap-1.5 mt-3"></div>
-            </div>
-        </section>
-
-        <!-- Spotlight Search Section -->
-        <section class="liquid-glass rounded-3xl p-5 sm:p-8 shadow-lg">
-            <div class="max-w-2xl mx-auto text-center mb-5">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/70 text-xs font-semibold mb-2">
-                    <i class="fa-solid fa-magnifying-glass"></i> Spotlight Pencarian Cepat
-                </span>
-                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Cek Jadwal &amp; Paket MCU Anda</h2>
-                <p class="text-xs sm:text-sm text-slate-500 mt-1">Ketik nama lengkap atau divisi Anda untuk melihat tanggal, sesi jam, paket pemeriksaan, dan panduan persiapan.</p>
-            </div>
-
-            <!-- Spotlight Input Box -->
-            <div class="max-w-2xl mx-auto relative">
-                <div class="relative flex items-center">
-                    <i class="fa-solid fa-search absolute left-4 text-slate-400 text-base"></i>
-                    <input
-                        type="text"
-                        id="spotlight-search-input"
-                        placeholder="Ketik nama Anda (contoh: Budi Santoso, Siti Aminah, HSE)..."
-                        autocomplete="off"
-                        oninput="handleSpotlightSearch(this.value)"
-                        class="w-full pl-11 pr-24 py-3.5 sm:py-4 rounded-2xl bg-white/90 border border-slate-200/90 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15 outline-none text-sm sm:text-base font-medium text-slate-900 shadow-sm transition"
-                    >
-                    <button id="btn-clear-search" onclick="clearSpotlightSearch()" class="hidden absolute right-3 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold transition cursor-pointer">
-                        Hapus
-                    </button>
-                </div>
-
-                <!-- Autocomplete Dropdown Results -->
-                <div id="spotlight-dropdown" class="hidden mt-2 bg-white/95 backdrop-blur-xl rounded-2xl border border-slate-200/90 shadow-xl overflow-hidden divide-y divide-slate-100 max-h-72 overflow-y-auto z-30"></div>
-            </div>
-
-            <!-- Quick Sample Chips -->
-            <div class="max-w-2xl mx-auto mt-3 flex flex-wrap items-center justify-center gap-1.5 text-xs text-slate-500">
-                <span>Pencarian cepat:</span>
-                <div id="quick-sample-chips" class="flex flex-wrap justify-center gap-1.5"></div>
-            </div>
-
-            <!-- Selected Employee Detail Card -->
-            <div id="employee-result-container" class="max-w-3xl mx-auto mt-6 hidden animate-fade-up"></div>
-        </section>
-
-    </main>
-
-    <!-- ========================================================= -->
-    <!-- VIEW 2: ADMIN DASHBOARD (SUB-HALAMAN / PANEL ADMIN)       -->
-    <!-- ========================================================= -->
-    <section id="view-admin" class="hidden max-w-6xl mx-auto px-4 py-5 space-y-6 animate-fade-up">
-
-        <!-- Admin Top Banner -->
-        <div class="liquid-glass rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-4 border-l-blue-600">
-            <div>
-                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold mb-1.5">
-                    <i class="fa-solid fa-user-shield"></i> Mode Administrator HSE / HR
-                </div>
-                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Dashboard Manajemen Data MCU 2026</h2>
-                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Kelola jadwal karyawan, import &amp; gabungkan (merge) CSV, serta atur hitung mundur secara otomatis tersimpan di browser.</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2 shrink-0">
-                <button onclick="exportEmployeesCSV()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition cursor-pointer">
-                    <i class="fa-solid fa-file-export"></i>
-                    <span>Export Data ke CSV</span>
-                </button>
-                <button onclick="switchToPortalView()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-xs font-semibold shadow-sm transition cursor-pointer">
-                    <i class="fa-solid fa-arrow-left"></i>
-                    <span>Kembali ke Portal</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- 1. Statistik Ringkas Real-Time -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            <div class="liquid-glass rounded-2xl p-4 sm:p-5">
-                <div class="flex items-center justify-between text-slate-500 text-xs font-semibold">
-                    <span>Total Karyawan</span>
-                    <span class="w-8 h-8 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-users"></i></span>
-                </div>
-                <div id="stat-total" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">0</div>
-                <p class="text-[11px] text-slate-500 mt-1">Terdaftar dalam database</p>
-            </div>
-
-            <div class="liquid-glass rounded-2xl p-4 sm:p-5">
-                <div class="flex items-center justify-between text-slate-500 text-xs font-semibold">
-                    <span>Sudah Dijadwalkan</span>
-                    <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-calendar-check"></i></span>
-                </div>
-                <div id="stat-scheduled" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-2">0</div>
-                <p id="stat-scheduled-pct" class="text-[11px] text-slate-500 mt-1">0% dari total karyawan</p>
-            </div>
-
-            <div class="liquid-glass rounded-2xl p-4 sm:p-5">
-                <div class="flex items-center justify-between text-slate-500 text-xs font-semibold">
-                    <span>Belum Dijadwalkan</span>
-                    <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-hourglass-half"></i></span>
-                </div>
-                <div id="stat-unscheduled" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-2">0</div>
-                <p class="text-[11px] text-slate-500 mt-1">Menunggu penentuan tanggal</p>
-            </div>
-
-            <div class="liquid-glass rounded-2xl p-4 sm:p-5">
-                <div class="flex items-center justify-between text-slate-500 text-xs font-semibold mb-1.5">
-                    <span>Distribusi Paket MCU</span>
-                    <span class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center"><i class="fa-solid fa-box-open"></i></span>
-                </div>
-                <div id="stat-packages-breakdown" class="space-y-1 text-xs"></div>
-            </div>
-        </div>
-
-        <!-- Admin Navigation Sub-Tabs -->
-        <div class="flex flex-wrap gap-2 border-b border-slate-200/80 pb-2">
-            <button onclick="switchAdminTab('csv')" id="tab-btn-csv" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white shadow-sm transition cursor-pointer">
-                <i class="fa-solid fa-file-csv mr-1.5"></i> Import &amp; Merge CSV
-            </button>
-            <button onclick="switchAdminTab('employees')" id="tab-btn-employees" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/80 text-slate-700 hover:bg-white transition cursor-pointer">
-                <i class="fa-solid fa-user-pen mr-1.5"></i> Kelola &amp; Tambah Karyawan
-            </button>
-            <button onclick="switchAdminTab('settings')" id="tab-btn-settings" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/80 text-slate-700 hover:bg-white transition cursor-pointer">
-                <i class="fa-solid fa-sliders mr-1.5"></i> Pengaturan Countdown &amp; Reset
-            </button>
-        </div>
-
-        <!-- TAB A: IMPORT & MERGE CSV -->
-        <div id="admin-tab-csv" class="space-y-5">
-            <div class="liquid-glass rounded-3xl p-5 sm:p-6 space-y-5">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <h3 class="text-base sm:text-lg font-bold text-slate-900">Import &amp; Gabungkan (Merge) Data CSV</h3>
-                        <p class="text-xs text-slate-500 mt-0.5">Mendukung pemisah koma (<code class="bg-slate-200/70 px-1 rounded">,</code>) maupun titik koma (<code class="bg-slate-200/70 px-1 rounded">;</code>) dari Excel Indonesia, serta tanda kutip.</p>
-                    </div>
-                    <button onclick="downloadTemplateCSV()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold transition cursor-pointer shrink-0">
-                        <i class="fa-solid fa-download"></i>
-                        <span>Download Template CSV</span>
-                    </button>
-                </div>
-
-                <!-- File Dropzone & Textarea -->
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                    <!-- Upload File Box -->
-                    <div class="border-2 border-dashed border-slate-300 hover:border-blue-500 rounded-2xl p-5 bg-white/60 flex flex-col items-center justify-center text-center transition">
-                        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl mb-3">
-                            <i class="fa-solid fa-cloud-arrow-up"></i>
-                        </div>
-                        <p class="text-sm font-semibold text-slate-800">Pilih File .CSV dari Komputer</p>
-                        <p class="text-xs text-slate-500 mt-1 mb-3">Kolom standar: <strong>Nama, Divisi, Gender, Paket, Jadwal, Jam</strong></p>
-                        <label for="csv-file-input" class="cursor-pointer px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition">
-                            Pilih File CSV
-                        </label>
-                        <input type="file" id="csv-file-input" accept=".csv,text/csv" class="hidden" onchange="handleCSVFileUpload(event)">
-                        <span id="csv-file-name" class="text-[11px] text-slate-500 mt-2">Belum ada file dipilih</span>
-                    </div>
-
-                    <!-- Paste CSV Text Box -->
-                    <div class="flex flex-col">
-                        <label for="csv-paste-input" class="text-xs font-semibold text-slate-700 mb-1.5 flex items-center justify-between">
-                            <span>Atau Paste Teks CSV Langsung di Sini:</span>
-                            <button onclick="loadSampleCSVToPaste()" class="text-blue-600 hover:underline text-[11px] font-medium cursor-pointer">Isi Contoh CSV</button>
-                        </label>
-                        <textarea
-                            id="csv-paste-input"
-                            rows="6"
-                            placeholder="Nama,Divisi,Gender,Paket,Jadwal,Jam&#10;Budi Santoso,Produksi,Laki-laki,Paket 2,18 Mei 2026,07:30 - 09:00 WIB&#10;Rina Marlina,Finance,Perempuan,Paket 1,19 Mei 2026,08:00 - 09:30 WIB"
-                            class="w-full flex-1 rounded-2xl bg-white/90 border border-slate-200 p-3 text-xs font-mono text-slate-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none"
-                        ></textarea>
-                        <div class="flex justify-end mt-2">
-                            <button onclick="parseCSVFromTextarea()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition cursor-pointer">
-                                <i class="fa-solid fa-magnifying-glass-chart mr-1"></i> Pratinjau Data CSV
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- CSV Preview & Merge Mode Controls -->
-                <div id="csv-preview-section" class="hidden space-y-4 pt-4 border-t border-slate-200/80 animate-fade-up">
-                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-blue-50/80 border border-blue-200/80 rounded-2xl p-4">
-                        <div>
-                            <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-                                <i class="fa-solid fa-table-list text-blue-600"></i>
-                                Pratinjau Hasil Parsing CSV (<span id="csv-preview-count">0</span> baris valid)
-                            </h4>
-                            <p id="csv-preview-summary" class="text-xs text-slate-600 mt-0.5"></p>
-                        </div>
-
-                        <!-- Integration Mode Selection -->
-                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                            <select id="csv-import-mode" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-semibold text-slate-800 outline-none focus:border-blue-500">
-                                <option value="merge">Mode Gabung / Merge (Upsert)</option>
-                                <option value="replace">Mode Ganti Total (Replace All)</option>
-                            </select>
-
-                            <button onclick="executeCSVImport()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">
-                                <i class="fa-solid fa-check-double mr-1"></i> Terapkan Data ke Database
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Explanation of Modes -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                        <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200/70 text-emerald-900">
-                            <strong><i class="fa-solid fa-code-merge mr-1"></i> Mode Gabung / Merge (Upsert):</strong> Memperbarui jadwal/jam/paket karyawan yang namanya cocok tanpa menghapus karyawan lain, dan menambahkan karyawan baru.
-                        </div>
-                        <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/70 text-amber-900">
-                            <strong><i class="fa-solid fa-arrows-rotate mr-1"></i> Mode Ganti Total (Replace All):</strong> Menghapus seluruh database lama dan menggantinya 100% dengan isi file CSV ini.
-                        </div>
-                    </div>
-
-                    <!-- Preview Table -->
-                    <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white/90 max-h-80">
-                        <table class="w-full text-left border-collapse text-xs">
-                            <thead class="bg-slate-100 text-slate-700 sticky top-0">
-                                <tr>
-                                    <th class="py-2.5 px-3 font-bold">Status Deteksi</th>
-                                    <th class="py-2.5 px-3 font-bold">Nama</th>
-                                    <th class="py-2.5 px-3 font-bold">Divisi</th>
-                                    <th class="py-2.5 px-3 font-bold">Gender</th>
-                                    <th class="py-2.5 px-3 font-bold">Paket MCU</th>
-                                    <th class="py-2.5 px-3 font-bold">Jadwal</th>
-                                    <th class="py-2.5 px-3 font-bold">Jam / Sesi</th>
-                                </tr>
-                            </thead>
-                            <tbody id="csv-preview-tbody" class="divide-y divide-slate-100"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- TAB B: KELOLA & TAMBAH KARYAWAN SATUAN -->
-        <div id="admin-tab-employees" class="hidden space-y-5">
-            <!-- Form Tambah / Edit Satuan -->
-            <div class="liquid-glass rounded-3xl p-5 sm:p-6">
-                <div class="flex items-center justify-between mb-4">
-                    <h3 id="emp-form-title" class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
-                        <i class="fa-solid fa-user-plus text-blue-600"></i>
-                        <span>Tambah Karyawan Baru</span>
-                    </h3>
-                    <button id="btn-cancel-edit" onclick="resetEmployeeForm()" class="hidden px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold transition cursor-pointer">
-                        Batal Edit
-                    </button>
-                </div>
-
-                <form id="employee-form" onsubmit="handleSaveSingleEmployee(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
-                    <input type="hidden" id="emp-edit-id" value="">
-
-                    <div class="lg:col-span-2">
-                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Lengkap *</label>
-                        <input type="text" id="emp-name" required placeholder="Contoh: Ahmad Fauzi" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium focus:border-blue-500 outline-none">
-                    </div>
-
-                    <div>
-                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Divisi / Departemen *</label>
-                        <input type="text" id="emp-division" required placeholder="Contoh: Engineering" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium focus:border-blue-500 outline-none">
-                    </div>
-
-                    <div>
-                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Gender</label>
-                        <select id="emp-gender" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium focus:border-blue-500 outline-none">
-                            <option value="Laki-laki">Laki-laki</option>
-                            <option value="Perempuan">Perempuan</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Paket MCU</label>
-                        <select id="emp-package" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium focus:border-blue-500 outline-none">
-                            <option value="Paket 1">Paket 1 (Basic)</option>
-                            <option value="Paket 2">Paket 2 (Executive / Puasa)</option>
-                            <option value="Paket 3">Paket 3 (Comprehensive + USG)</option>
-                            <option value="Paket Khusus">Paket Khusus (Hazard Specific)</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tanggal / Jadwal</label>
-                        <input type="text" id="emp-schedule" placeholder="Contoh: 20 Mei 2026" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium focus:border-blue-500 outline-none">
-                    </div>
-
-                    <div class="sm:col-span-2 lg:col-span-4">
-                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Jam / Sesi &amp; Lokasi Klinik</label>
-                        <input type="text" id="emp-time" placeholder="Contoh: 07:30 - 09:00 WIB (Klinik Utama Lt. 2)" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium focus:border-blue-500 outline-none">
-                    </div>
-
-                    <div class="sm:col-span-2 lg:col-span-2 flex items-end">
-                        <button type="submit" id="btn-submit-emp" class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">
-                            <i class="fa-solid fa-floppy-disk mr-1"></i> Simpan Data Karyawan
-                        </button>
-                    </div>
-                </form>
-            </div>
-
-            <!-- Tabel Daftar Seluruh Karyawan -->
-            <div class="liquid-glass rounded-3xl p-5 sm:p-6 space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <h3 class="text-base sm:text-lg font-bold text-slate-900">Daftar Database Karyawan MCU</h3>
-                        <p class="text-xs text-slate-500">Klik ikon edit untuk mengubah jadwal/paket atau hapus baris data.</p>
-                    </div>
-
-                    <!-- Filter Search & Status -->
-                    <div class="flex flex-wrap items-center gap-2">
-                        <div class="relative">
-                            <i class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                            <input type="text" id="admin-table-search" oninput="renderAdminEmployeeTable()" placeholder="Cari nama / divisi..." class="pl-8 pr-3 py-2 rounded-xl bg-white border border-slate-200 text-xs outline-none focus:border-blue-500">
-                        </div>
-                        <select id="admin-table-filter" onchange="renderAdminEmployeeTable()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium outline-none focus:border-blue-500">
-                            <option value="all">Semua Status</option>
-                            <option value="scheduled">Sudah Dijadwalkan</option>
-                            <option value="unscheduled">Belum Dijadwalkan</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="overflow-x-auto rounded-2xl border border-slate-200/90 bg-white/90 max-h-[460px]">
-                    <table class="w-full text-left border-collapse text-xs">
-                        <thead class="bg-slate-100/90 text-slate-700 sticky top-0 z-10">
-                            <tr>
-                                <th class="py-3 px-3.5 font-bold">Nama Karyawan</th>
-                                <th class="py-3 px-3.5 font-bold">Divisi</th>
-                                <th class="py-3 px-3.5 font-bold">Gender</th>
-                                <th class="py-3 px-3.5 font-bold">Paket MCU</th>
-                                <th class="py-3 px-3.5 font-bold">Jadwal</th>
-                                <th class="py-3 px-3.5 font-bold">Jam / Sesi</th>
-                                <th class="py-3 px-3.5 font-bold text-right">Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody id="admin-employee-tbody" class="divide-y divide-slate-100"></tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-        <!-- TAB C: PENGATURAN COUNTDOWN & RESET DATA -->
-        <div id="admin-tab-settings" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <!-- Pengaturan Target Countdown MCU -->
-            <div class="liquid-glass rounded-3xl p-5 sm:p-6 space-y-4">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
-                        <i class="fa-regular fa-clock"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-base font-bold text-slate-900">Pengaturan Hitung Mundur (Countdown)</h3>
-                        <p class="text-xs text-slate-500">Ubah tanggal target &amp; judul event MCU pada halaman utama.</p>
-                    </div>
-                </div>
-
-                <form onsubmit="saveCountdownSettings(event)" class="space-y-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Label Tag Atas</label>
-                        <input type="text" id="setting-cd-tag" required class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium outline-none focus:border-blue-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Judul Event MCU</label>
-                        <input type="text" id="setting-cd-title" required class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium outline-none focus:border-blue-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal &amp; Waktu Target</label>
-                        <input type="datetime-local" id="setting-cd-datetime" required class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium outline-none focus:border-blue-500">
-                    </div>
-                    <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">
-                        <i class="fa-solid fa-check mr-1"></i> Simpan Pengaturan Countdown
-                    </button>
-                </form>
-            </div>
-
-            <!-- Reset Database & Manajemen Penyimpanan -->
-            <div class="liquid-glass rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
-                <div class="space-y-3">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center">
-                            <i class="fa-solid fa-database"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-base font-bold text-slate-900">Pemeliharaan &amp; Reset Database</h3>
-                            <p class="text-xs text-slate-500">Semua perubahan tersimpan otomatis di <code class="bg-slate-200/80 px-1 rounded">localStorage</code> browser ini.</p>
-                        </div>
-                    </div>
-
-                    <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-xs text-amber-900 space-y-1.5">
-                        <p class="font-bold"><i class="fa-solid fa-circle-info mr-1"></i> Tips Sinkronisasi Antar Perangkat:</p>
-                        <p>Karena aplikasi ini berjalan mandiri (client-side), gunakan tombol <strong>Export Data ke CSV</strong> setelah memperbarui jadwal, lalu bagikan file CSV atau file HTML ini jika ingin membuka di perangkat lain.</p>
-                    </div>
-                </div>
-
-                <div class="pt-3 border-t border-slate-200/70 space-y-2.5">
-                    <button onclick="openResetConfirmModal()" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">
-                        <i class="fa-solid fa-rotate-left mr-1"></i> Reset ke Data Bawaan Awal
-                    </button>
-                </div>
-            </div>
-        </div>
-
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- MODAL 1: LOGIN PIN ADMIN                                  -->
-    <!-- ========================================================= -->
-    <div id="modal-admin-login" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 backdrop-blur-sm p-4">
-        <div class="liquid-glass bg-white/95 rounded-3xl max-w-sm w-full p-6 shadow-2xl animate-fade-up">
-            <div class="flex items-center justify-between mb-4">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 rounded-2xl bg-slate-900 text-blue-400 flex items-center justify-center text-lg">
-                        <i class="fa-solid fa-shield-halved"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-base font-bold text-slate-900">Akses Panel Admin</h3>
-                        <p class="text-[11px] text-slate-500">Otorisasi HSE / HR Department</p>
-                    </div>
-                </div>
-                <button onclick="closeAdminLoginModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <form onsubmit="verifyAdminPin(event)" class="space-y-4">
-                <div>
-                    <label for="admin-pin-input" class="block text-xs font-semibold text-slate-700 mb-1.5">Masukkan PIN Admin</label>
-                    <input
-                        type="password"
-                        id="admin-pin-input"
-                        placeholder="••••••"
-                        required
-                        class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-500/15 text-center text-lg font-bold tracking-widest outline-none"
-                    >
-                    <p id="admin-pin-error" class="hidden text-xs text-rose-600 font-medium mt-1.5 text-center">
-                        <i class="fa-solid fa-circle-exclamation mr-1"></i> PIN tidak valid. Silakan coba lagi.
-                    </p>
-                </div>
-
-                <!-- Subtle Hint for HSE/HR Testing -->
-                <div class="px-3 py-2 rounded-xl bg-slate-100/90 border border-slate-200/80 text-[11px] text-slate-500 text-center">
-                    Info uji coba HSE/HR — PIN default: <strong class="text-slate-700 font-mono">2026</strong> atau <strong class="text-slate-700 font-mono">admin123</strong>
-                </div>
-
-                <button type="submit" class="w-full py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-md transition cursor-pointer">
-                    Masuk ke Dashboard Admin
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- ========================================================= -->
-    <!-- MODAL 2: KONFIRMASI RESET DATABASE (NO NATIVE CONFIRM)    -->
-    <!-- ========================================================= -->
-    <div id="modal-reset-confirm" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 backdrop-blur-sm p-4">
-        <div class="liquid-glass bg-white/95 rounded-3xl max-w-sm w-full p-6 shadow-2xl animate-fade-up">
-            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl mx-auto mb-3">
-                <i class="fa-solid fa-triangle-exclamation"></i>
-            </div>
-            <h3 class="text-base font-bold text-slate-900 text-center">Reset Database ke Data Awal?</h3>
-            <p class="text-xs text-slate-500 text-center mt-1.5 leading-relaxed">
-                Seluruh perubahan jadwal, tambahan karyawan, dan hasil import CSV akan dihapus dan dikembalikan ke data bawaan awal.
-            </p>
-            <div class="grid grid-cols-2 gap-2.5 mt-5">
-                <button onclick="closeResetConfirmModal()" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer">
-                    Batal
-                </button>
-                <button onclick="executeResetDatabase()" class="py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition cursor-pointer">
-                    Ya, Reset Sekarang
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ========================================================= -->
-    <!-- MODAL 3: POSTER LIGHTBOX ZOOM                             -->
-    <!-- ========================================================= -->
-    <div id="modal-lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 backdrop-blur-md p-4">
-        <div onclick="event.stopPropagation()" class="relative max-w-4xl w-full flex flex-col items-center">
-            <button onclick="closeLightbox()" class="self-end mb-3 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
-                <i class="fa-solid fa-xmark"></i> Tutup Lightbox
-            </button>
-            <img id="lightbox-img" src="" alt="Preview Poster" class="max-h-[80vh] w-auto rounded-2xl shadow-2xl border border-white/20 object-contain">
-            <p id="lightbox-caption" class="text-white text-sm font-semibold mt-3 text-center"></p>
-        </div>
-    </div>
-
-    <!-- Footer -->
-    <footer class="max-w-6xl mx-auto px-4 py-6 text-center text-xs text-slate-500">
-        <p>&copy; 2026 HSE &amp; Corporate Medical Service &bull; Portal Informasi MCU Karyawan</p>
-    </footer>
-
-    <!-- ========================================================= -->
-    <!-- JAVASCRIPT APPLICATION LOGIC                              -->
-    <!-- ========================================================= -->
+    <script src="https://unpkg.com/lucide@latest"></script>
     <script>
-        // ---------------------------------------------------------
-        // 1. STORAGE KEYS & DEFAULT DATA
-        // ---------------------------------------------------------
-        const STORAGE_KEYS = {
-            EMPLOYEES: 'mcu_portal_employees_2026_v25',
-            POSTERS: 'mcu_portal_posters_2026_v25',
-            COUNTDOWN: 'mcu_portal_countdown_2026_v25'
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ios-blue': '#007AFF',
+                        'ios-green': '#34C759',
+                        'ios-red': '#FF3B30',
+                        'ios-amber': '#FF9500'
+                    }
+                }
+            }
         };
 
-        const DEFAULT_EMPLOYEES = [
-            { id: 'emp-1', name: 'Budi Santoso', division: 'Produksi', gender: 'Laki-laki', package: 'Paket 2', schedule: '18 Mei 2026', time: '07:30 - 09:00 WIB (Klinik Utama Lt. 1)' },
-            { id: 'emp-2', name: 'Siti Aminah', division: 'HR & GA', gender: 'Perempuan', package: 'Paket 2', schedule: '18 Mei 2026', time: '08:30 - 10:00 WIB (Klinik Utama Lt. 1)' },
-            { id: 'emp-3', name: 'Andi Wijaya', division: 'Engineering', gender: 'Laki-laki', package: 'Paket 3', schedule: '19 Mei 2026', time: '07:30 - 09:30 WIB (Executive Wing Lt. 2)' },
-            { id: 'emp-4', name: 'Dewi Lestari', division: 'Finance & Accounting', gender: 'Perempuan', package: 'Paket 1', schedule: '19 Mei 2026', time: '09:30 - 11:00 WIB (Klinik Utama Lt. 1)' },
-            { id: 'emp-5', name: 'Rizky Pratama', division: 'HSE & Security', gender: 'Laki-laki', package: 'Paket Khusus', schedule: '20 Mei 2026', time: '07:30 - 09:00 WIB (Audiometri & Spirometri Lt. 2)' },
-            { id: 'emp-6', name: 'Nadia Putri', division: 'Supply Chain', gender: 'Perempuan', package: 'Paket 1', schedule: 'Belum Dijadwalkan', time: '-' },
-            { id: 'emp-7', name: 'Hendra Gunawan', division: 'Maintenance', gender: 'Laki-laki', package: 'Paket 3', schedule: '20 Mei 2026', time: '08:30 - 10:30 WIB (Executive Wing Lt. 2)' },
-            { id: 'emp-8', name: 'Fajar Nugroho', division: 'IT & Digital', gender: 'Laki-laki', package: 'Paket 1', schedule: 'Belum Dijadwalkan', time: '-' }
+        const POSTER_STORAGE_KEY = 'mcu_poster_slides_v1';
+        const ADMIN_AUTH_KEY = 'mcu_admin_logged_in';
+
+        let defaultPosterSlides = [];
+        let posterSlidesData = [];
+        let currentPosterSlide = 0;
+        let isLightboxZoomed = false;
+        let posterUploadMode = 'insert'; // 'insert' | 'replace'
+        let posterTargetIndex = 0;
+
+        const ACCEPTED_IMAGE_TYPES = [
+            'image/jpeg',
+            'image/png',
+            'image/svg+xml'
         ];
 
-        // Generate SVG Data URLs for crisp built-in posters (no external URL breakage)
-        function createBuiltInPosterSVG(title, subtitle, badge, bg1, bg2) {
-            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520">
-                <defs>
-                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="${bg1}"/>
-                        <stop offset="100%" stop-color="${bg2}"/>
-                    </linearGradient>
-                </defs>
-                <rect width="1200" height="520" fill="url(#g)"/>
-                <circle cx="1050" cy="90" r="180" fill="#ffffff" fill-opacity="0.08"/>
-                <circle cx="140" cy="450" r="140" fill="#ffffff" fill-opacity="0.07"/>
-                <rect x="70" y="75" width="190" height="36" rx="18" fill="#ffffff" fill-opacity="0.2"/>
-                <text x="165" y="99" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">${badge}</text>
-                <text x="70" y="185" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="800" fill="#ffffff">${title}</text>
-                <text x="70" y="240" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="400" fill="#e2e8f0">${subtitle}</text>
-                <rect x="70" y="295" width="320" height="95" rx="18" fill="#ffffff" fill-opacity="0.14"/>
-                <text x="95" y="335" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff">1. Puasa 10 - 12 Jam</text>
-                <text x="95" y="365" font-family="Inter, Arial, sans-serif" font-size="15" fill="#f1f5f9">Hanya diperbolehkan minum air putih</text>
-                <rect x="415" y="295" width="340" height="95" rx="18" fill="#ffffff" fill-opacity="0.14"/>
-                <text x="440" y="335" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff">2. Bawa ID Card &amp; KTP</text>
-                <text x="440" y="365" font-family="Inter, Arial, sans-serif" font-size="15" fill="#f1f5f9">Hadir 15 menit sebelum sesi dimulai</text>
-                <rect x="780" y="295" width="350" height="95" rx="18" fill="#ffffff" fill-opacity="0.14"/>
-                <text x="805" y="335" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff">3. Istirahat Cukup</text>
-                <text x="805" y="365" font-family="Inter, Arial, sans-serif" font-size="15" fill="#f1f5f9">Tidur minimal 6-7 jam sebelum MCU</text>
-            </svg>`;
-            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        function isAdminAuthenticated() {
+            return sessionStorage.getItem(ADMIN_AUTH_KEY) === 'true';
         }
 
-        const DEFAULT_POSTERS = [
-            {
-                id: 'poster-1',
-                badge: 'Panduan Utama',
-                title: 'Alur & Persiapan Wajib Medical Check-Up 2026',
-                url: createBuiltInPosterSVG('Persiapan Wajib MCU 2026', 'Pastikan puasa, istirahat cukup, dan datang tepat waktu sesuai sesi', 'PANDUAN HSE 2026', '#1d4ed8', '#312e81')
-            },
-            {
-                id: 'poster-2',
-                badge: 'Info Paket',
-                title: 'Rincian Pemeriksaan Paket 1, Paket 2 & Paket 3',
-                url: createBuiltInPosterSVG('Rincian Paket Pemeriksaan MCU', 'Darah Lengkap, Kimia Klinik, EKG, Rontgen Thorax & USG Abdomen', 'PAKET MCU 2026', '#0f766e', '#1e3a8a')
-            }
-        ];
-
-        const DEFAULT_COUNTDOWN = {
-            tag: 'Hitung Mundur Pelaksanaan',
-            title: 'Pelaksanaan MCU Tahunan 2026',
-            targetDate: '2026-05-18T07:30'
-        };
-
-        // Package Preparation Guides Dictionary
-        const PACKAGE_GUIDES = {
-            'Paket 1': {
-                label: 'Paket 1 — Standard Wellness',
-                color: 'blue',
-                items: [
-                    'Pemeriksaan Fisik Dokter, Visus Mata, Tekanan Darah & BMI.',
-                    'Laboratorium Darah Lengkap & Urinalisis Rutin.',
-                    'Rontgen Thorax (Dada) — lepaskan perhiasan logam di area dada.',
-                    'Tidak wajib puasa ketat, namun hindari makanan berlemak tinggi sebelum pemeriksaan.'
-                ]
-            },
-            'Paket 2': {
-                label: 'Paket 2 — Executive & Metabolic (Wajib Puasa)',
-                color: 'indigo',
-                items: [
-                    'WAJIB PUASA 10–12 jam sebelum pengambilan darah (hanya boleh minum air putih).',
-                    'Cakupan: Darah Lengkap, Gula Darah Puasa, Profil Lipid (Kolesterol), Fungsi Hati & Ginjal.',
-                    'Rekam Jantung (EKG) & Rontgen Thorax.',
-                    'Hindari olahraga berat dan merokok minimal 12 jam sebelum pemeriksaan.'
-                ]
-            },
-            'Paket 3': {
-                label: 'Paket 3 — Comprehensive + USG & Treadmill',
-                color: 'emerald',
-                items: [
-                    'WAJIB PUASA 10–12 jam (air putih diperbolehkan, tahan buang air kecil 1 jam sebelum USG Abdomen).',
-                    'Cakupan: Seluruh item Paket 2 + USG Abdomen + Treadmill Test / Spirometri.',
-                    'Bawa sepatu olahraga dan pakaian nyaman untuk pemeriksaan Treadmill.',
-                    'Istirahat tidur minimal 7 jam pada malam sebelum pelaksanaan MCU.'
-                ]
-            },
-            'Paket Khusus': {
-                label: 'Paket Khusus — Occupational Hazard Specific',
-                color: 'amber',
-                items: [
-                    'WAJIB PUASA 10–12 jam sebelum pengambilan sampel darah.',
-                    'Cakupan: Audiometri (hindari paparan bising keras 14 jam sebelumnya), Spirometri & Biomonitoring.',
-                    'Bawa alat bantu dengar atau kacamata bila digunakan sehari-hari.'
-                ]
-            }
-        };
-
-        // ---------------------------------------------------------
-        // 2. APPLICATION STATE
-        // ---------------------------------------------------------
-        let employees = [];
-        let posters = [];
-        let countdownConfig = {};
-        let currentPosterIndex = 0;
-        let isAdminAuthenticated = false;
-        let parsedCSVPreviewRows = [];
-        let countdownInterval = null;
-
-        // ---------------------------------------------------------
-        // 3. INITIALIZATION & PERSISTENCE
-        // ---------------------------------------------------------
-        function loadStateFromStorage() {
-            try {
-                const storedEmp = localStorage.getItem(STORAGE_KEYS.EMPLOYEES);
-                employees = storedEmp ? JSON.parse(storedEmp) : [...DEFAULT_EMPLOYEES];
-
-                const storedPosters = localStorage.getItem(STORAGE_KEYS.POSTERS);
-                posters = storedPosters ? JSON.parse(storedPosters) : [...DEFAULT_POSTERS];
-
-                const storedCd = localStorage.getItem(STORAGE_KEYS.COUNTDOWN);
-                countdownConfig = storedCd ? JSON.parse(storedCd) : { ...DEFAULT_COUNTDOWN };
-            } catch (e) {
-                console.error('Error reading localStorage:', e);
-                employees = [...DEFAULT_EMPLOYEES];
-                posters = [...DEFAULT_POSTERS];
-                countdownConfig = { ...DEFAULT_COUNTDOWN };
-            }
+        function isAcceptedPosterFile(file) {
+            if (!file) return false;
+            const lowerName = (file.name || '').toLowerCase();
+            const hasValidExt = /\.(jpg|jpeg|png|svg)$/i.test(lowerName);
+            return ACCEPTED_IMAGE_TYPES.includes(file.type) || hasValidExt;
         }
 
-        function saveEmployeesToStorage() {
-            localStorage.setItem(STORAGE_KEYS.EMPLOYEES, JSON.stringify(employees));
-            updateAllPortalAndAdminStats();
-        }
-
-        function savePostersToStorage() {
-            localStorage.setItem(STORAGE_KEYS.POSTERS, JSON.stringify(posters));
-            renderPosterSlider();
-        }
-
-        function saveCountdownToStorage() {
-            localStorage.setItem(STORAGE_KEYS.COUNTDOWN, JSON.stringify(countdownConfig));
-            applyCountdownUI();
-        }
-
-        window.onload = function () {
-            loadStateFromStorage();
-            applyCountdownUI();
-            startCountdownTimer();
-            renderPosterSlider();
-            updateAllPortalAndAdminStats();
-            renderQuickSampleChips();
-        };
-
-        // ---------------------------------------------------------
-        // 4. TOAST NOTIFICATION HELPER
-        // ---------------------------------------------------------
-        function showToast(message, type = 'success') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            const colors = {
-                success: 'bg-emerald-900/95 text-white border-emerald-500/40',
-                error: 'bg-rose-900/95 text-white border-rose-500/40',
-                info: 'bg-slate-900/95 text-white border-blue-500/40'
-            };
-            const icons = {
-                success: 'fa-circle-check text-emerald-400',
-                error: 'fa-circle-exclamation text-rose-400',
-                info: 'fa-circle-info text-blue-400'
-            };
-            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-xl backdrop-blur-md text-xs font-medium animate-fade-up ${colors[type] || colors.info}`;
-            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-sm"></i><span>${message}</span>`;
-            container.appendChild(toast);
-
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transform = 'translateY(6px)';
-                toast.style.transition = 'all 0.25s ease';
-                setTimeout(() => toast.remove(), 250);
-            }, 3400);
-        }
-
-        // ---------------------------------------------------------
-        // 5. COUNTDOWN LOGIC
-        // ---------------------------------------------------------
-        function applyCountdownUI() {
-            document.getElementById('display-countdown-tag').textContent = countdownConfig.tag || DEFAULT_COUNTDOWN.tag;
-            document.getElementById('display-countdown-title').textContent = countdownConfig.title || DEFAULT_COUNTDOWN.title;
-
-            // Populate admin settings inputs
-            document.getElementById('setting-cd-tag').value = countdownConfig.tag || DEFAULT_COUNTDOWN.tag;
-            document.getElementById('setting-cd-title').value = countdownConfig.title || DEFAULT_COUNTDOWN.title;
-            document.getElementById('setting-cd-datetime').value = countdownConfig.targetDate || DEFAULT_COUNTDOWN.targetDate;
-        }
-
-        function startCountdownTimer() {
-            if (countdownInterval) clearInterval(countdownInterval);
-
-            function updateTick() {
-                const target = new Date(countdownConfig.targetDate || DEFAULT_COUNTDOWN.targetDate).getTime();
-                const now = Date.now();
-                const diff = Math.max(0, target - now);
-
-                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-                const minutes = Math.floor((diff / (1000 * 60)) % 60);
-                const seconds = Math.floor((diff / 1000) % 60);
-
-                document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
-                document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
-                document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
-                document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
-            }
-
-            updateTick();
-            countdownInterval = setInterval(updateTick, 1000);
-        }
-
-        function saveCountdownSettings(event) {
-            event.preventDefault();
-            countdownConfig = {
-                tag: document.getElementById('setting-cd-tag').value.trim(),
-                title: document.getElementById('setting-cd-title').value.trim(),
-                targetDate: document.getElementById('setting-cd-datetime').value
-            };
-            saveCountdownToStorage();
-            showToast('Pengaturan hitung mundur MCU berhasil diperbarui!', 'success');
-        }
-
-        // ---------------------------------------------------------
-        // 6. POSTER SLIDER & LIGHTBOX LOGIC
-        // ---------------------------------------------------------
-        function renderPosterSlider() {
-            if (!posters || posters.length === 0) {
-                posters = [...DEFAULT_POSTERS];
-            }
-            if (currentPosterIndex >= posters.length) currentPosterIndex = 0;
-            if (currentPosterIndex < 0) currentPosterIndex = posters.length - 1;
-
-            const active = posters[currentPosterIndex];
-            document.getElementById('poster-display-img').src = active.url;
-            document.getElementById('poster-badge').textContent = active.badge || `Slide ${currentPosterIndex + 1}`;
-            document.getElementById('poster-title').textContent = active.title || 'Informasi MCU 2026';
-
-            const dotsContainer = document.getElementById('poster-dots');
-            dotsContainer.innerHTML = posters.map((p, idx) => `
-                <button onclick="goToPoster(${idx})" class="h-1.5 rounded-full transition-all cursor-pointer ${idx === currentPosterIndex ? 'w-6 bg-blue-600' : 'w-1.5 bg-slate-300 hover:bg-slate-400'}"></button>
-            `).join('');
-        }
-
-        function prevPoster(e) {
-            if (e) e.stopPropagation();
-            currentPosterIndex = (currentPosterIndex - 1 + posters.length) % posters.length;
-            renderPosterSlider();
-        }
-
-        function nextPoster(e) {
-            if (e) e.stopPropagation();
-            currentPosterIndex = (currentPosterIndex + 1) % posters.length;
-            renderPosterSlider();
-        }
-
-        function goToPoster(idx) {
-            currentPosterIndex = idx;
-            renderPosterSlider();
-        }
-
-        function handleAddPoster(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                posters.push({
-                    id: 'poster-' + Date.now(),
-                    badge: 'Info Baru',
-                    title: file.name.replace(/\.[^/.]+$/, ''),
-                    url: e.target.result
-                });
-                currentPosterIndex = posters.length - 1;
-                savePostersToStorage();
-                showToast('Poster baru berhasil ditambahkan!', 'success');
-            };
-            reader.readAsDataURL(file);
-            event.target.value = '';
-        }
-
-        function handleReplacePoster(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                posters[currentPosterIndex] = {
-                    ...posters[currentPosterIndex],
-                    title: file.name.replace(/\.[^/.]+$/, ''),
-                    url: e.target.result
-                };
-                savePostersToStorage();
-                showToast('Poster aktif berhasil diganti!', 'success');
-            };
-            reader.readAsDataURL(file);
-            event.target.value = '';
-        }
-
-        function handleDeletePoster() {
-            if (posters.length <= 1) {
-                showToast('Minimal 1 poster informasi harus tetap tersedia.', 'error');
-                return;
-            }
-            posters.splice(currentPosterIndex, 1);
-            currentPosterIndex = Math.max(0, currentPosterIndex - 1);
-            savePostersToStorage();
-            showToast('Poster berhasil dihapus.', 'info');
-        }
-
-        function openLightbox() {
-            const active = posters[currentPosterIndex];
-            document.getElementById('lightbox-img').src = active.url;
-            document.getElementById('lightbox-caption').textContent = active.title;
-            const modal = document.getElementById('modal-lightbox');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeLightbox() {
-            const modal = document.getElementById('modal-lightbox');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        // ---------------------------------------------------------
-        // 7. SPOTLIGHT EMPLOYEE SEARCH & RESULT CARD
-        // ---------------------------------------------------------
-        function renderQuickSampleChips() {
-            const container = document.getElementById('quick-sample-chips');
-            const samples = employees.slice(0, 4);
-            container.innerHTML = samples.map(emp => `
-                <button onclick="selectEmployeeById('${emp.id}')" class="px-2.5 py-1 rounded-full bg-white/80 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200/80 text-[11px] font-medium transition cursor-pointer">
-                    ${emp.name}
-                </button>
-            `).join('');
-        }
-
-        function handleSpotlightSearch(query) {
-            const trimmed = query.trim().toLowerCase();
-            const clearBtn = document.getElementById('btn-clear-search');
-            const dropdown = document.getElementById('spotlight-dropdown');
-
-            if (trimmed.length > 0) {
-                clearBtn.classList.remove('hidden');
-            } else {
-                clearBtn.classList.add('hidden');
-                dropdown.classList.add('hidden');
-                return;
-            }
-
-            const matches = employees.filter(emp =>
-                emp.name.toLowerCase().includes(trimmed) ||
-                emp.division.toLowerCase().includes(trimmed) ||
-                (emp.package && emp.package.toLowerCase().includes(trimmed))
-            );
-
-            if (matches.length === 0) {
-                dropdown.innerHTML = `
-                    <div class="p-4 text-center text-xs text-slate-500">
-                        <i class="fa-regular fa-face-frown text-base mb-1 block text-slate-400"></i>
-                        Data karyawan dengan kata kunci "<strong>${escapeHTML(query)}</strong>" tidak ditemukan.
-                    </div>
-                `;
-            } else {
-                dropdown.innerHTML = matches.slice(0, 12).map(emp => {
-                    const isScheduled = isEmployeeScheduled(emp);
-                    return `
-                        <button onclick="selectEmployeeById('${emp.id}')" class="w-full text-left px-4 py-3 hover:bg-blue-50/80 flex items-center justify-between gap-3 transition cursor-pointer">
-                            <div>
-                                <div class="text-sm font-bold text-slate-900">${escapeHTML(emp.name)}</div>
-                                <div class="text-xs text-slate-500">${escapeHTML(emp.division)} &bull; ${escapeHTML(emp.gender)}</div>
-                            </div>
-                            <div class="text-right shrink-0">
-                                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${isScheduled ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
-                                    ${isScheduled ? escapeHTML(emp.schedule) : 'Belum Dijadwalkan'}
-                                </span>
-                                <div class="text-[11px] text-slate-500 mt-0.5">${escapeHTML(emp.package)}</div>
-                            </div>
-                        </button>
-                    `;
-                }).join('');
-            }
-
-            dropdown.classList.remove('hidden');
-        }
-
-        function clearSpotlightSearch() {
-            document.getElementById('spotlight-search-input').value = '';
-            document.getElementById('btn-clear-search').classList.add('hidden');
-            document.getElementById('spotlight-dropdown').classList.add('hidden');
-            document.getElementById('employee-result-container').classList.add('hidden');
-        }
-
-        function selectEmployeeById(empId) {
-            const emp = employees.find(e => e.id === empId);
-            if (!emp) return;
-
-            document.getElementById('spotlight-search-input').value = emp.name;
-            document.getElementById('btn-clear-search').classList.remove('hidden');
-            document.getElementById('spotlight-dropdown').classList.add('hidden');
-
-            const isScheduled = isEmployeeScheduled(emp);
-            const guide = getPackageGuide(emp.package);
-
-            const container = document.getElementById('employee-result-container');
-            container.innerHTML = `
-                <div class="rounded-3xl bg-white/90 border border-slate-200/90 shadow-xl overflow-hidden">
-                    <!-- Top Card Header -->
-                    <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 p-5 sm:p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div class="flex items-center gap-3.5">
-                            <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-md flex items-center justify-center text-xl font-extrabold text-blue-300 shrink-0">
-                                ${escapeHTML(emp.name.charAt(0).toUpperCase())}
-                            </div>
-                            <div>
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <h3 class="text-lg sm:text-xl font-extrabold">${escapeHTML(emp.name)}</h3>
-                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/15 text-blue-200">
-                                        ${escapeHTML(emp.gender)}
-                                    </span>
-                                </div>
-                                <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
-                                    <i class="fa-solid fa-building-user mr-1 text-blue-400"></i> Divisi: <strong>${escapeHTML(emp.division)}</strong>
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="shrink-0">
-                            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold ${isScheduled ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30' : 'bg-amber-500/20 text-amber-300 border border-amber-400/30'}">
-                                <i class="fa-solid ${isScheduled ? 'fa-circle-check' : 'fa-clock'}"></i>
-                                ${isScheduled ? 'Jadwal Terkonfirmasi' : 'Menunggu Penjadwalan'}
-                            </span>
-                        </div>
-                    </div>
-
-                    <!-- Schedule & Package Grid -->
-                    <div class="p-5 sm:p-6 space-y-5">
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
-                                <div class="text-[11px] font-semibold text-slate-500 uppercase">Tanggal MCU</div>
-                                <div class="text-sm sm:text-base font-extrabold text-slate-900 mt-1 flex items-center gap-2">
-                                    <i class="fa-regular fa-calendar text-blue-600"></i>
-                                    <span>${escapeHTML(emp.schedule || 'Belum Dijadwalkan')}</span>
-                                </div>
-                            </div>
-
-                            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
-                                <div class="text-[11px] font-semibold text-slate-500 uppercase">Jam / Sesi &amp; Lokasi</div>
-                                <div class="text-sm font-bold text-slate-900 mt-1 flex items-center gap-2">
-                                    <i class="fa-regular fa-clock text-indigo-600"></i>
-                                    <span>${escapeHTML(emp.time && emp.time !== '-' ? emp.time : 'Akan diinfokan HSE')}</span>
-                                </div>
-                            </div>
-
-                            <div class="p-3.5 rounded-2xl bg-blue-50/70 border border-blue-200/80">
-                                <div class="text-[11px] font-semibold text-blue-700 uppercase">Paket Pemeriksaan</div>
-                                <div class="text-sm sm:text-base font-extrabold text-blue-900 mt-1 flex items-center gap-2">
-                                    <i class="fa-solid fa-kit-medical text-blue-600"></i>
-                                    <span>${escapeHTML(emp.package)}</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Automatic Preparation Instructions -->
-                        <div class="rounded-2xl bg-gradient-to-br from-blue-50/90 to-indigo-50/80 border border-blue-200/80 p-4 sm:p-5">
-                            <h4 class="text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-2 mb-2.5">
-                                <span class="w-6 h-6 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xs">
-                                    <i class="fa-solid fa-clipboard-check"></i>
-                                </span>
-                                Panduan Persiapan Otomatis (${escapeHTML(guide.label)})
-                            </h4>
-                            <ul class="space-y-2 text-xs text-slate-700">
-                                ${guide.items.map(item => `
-                                    <li class="flex items-start gap-2">
-                                        <i class="fa-solid fa-check text-emerald-600 mt-0.5 shrink-0"></i>
-                                        <span>${escapeHTML(item)}</span>
-                                    </li>
-                                `).join('')}
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            `;
-            container.classList.remove('hidden');
-        }
-
-        function getPackageGuide(pkgName) {
-            if (!pkgName) return PACKAGE_GUIDES['Paket 1'];
-            const lower = pkgName.toLowerCase();
-            if (lower.includes('3')) return PACKAGE_GUIDES['Paket 3'];
-            if (lower.includes('2')) return PACKAGE_GUIDES['Paket 2'];
-            if (lower.includes('khusus') || lower.includes('special')) return PACKAGE_GUIDES['Paket Khusus'];
-            return PACKAGE_GUIDES['Paket 1'];
-        }
-
-        function isEmployeeScheduled(emp) {
-            if (!emp.schedule) return false;
-            const s = emp.schedule.trim().toLowerCase();
-            return s !== '' && s !== '-' && !s.includes('belum');
-        }
-
-        // ---------------------------------------------------------
-        // 8. ADMIN AUTHENTICATION & VIEW NAVIGATION
-        // ---------------------------------------------------------
-        function handleAdminHeaderClick() {
-            const adminView = document.getElementById('view-admin');
-            const isCurrentlyInAdmin = !adminView.classList.contains('hidden');
-
-            if (isCurrentlyInAdmin) {
-                switchToPortalView();
-            } else if (isAdminAuthenticated) {
-                switchToAdminView();
-            } else {
-                openAdminLoginModal();
-            }
-        }
-
-        function openAdminLoginModal() {
-            const modal = document.getElementById('modal-admin-login');
-            document.getElementById('admin-pin-input').value = '';
-            document.getElementById('admin-pin-error').classList.add('hidden');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
-        }
-
-        function closeAdminLoginModal() {
-            const modal = document.getElementById('modal-admin-login');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function verifyAdminPin(event) {
-            event.preventDefault();
-            const pin = document.getElementById('admin-pin-input').value.trim();
-            if (pin === '2026' || pin.toLowerCase() === 'admin123') {
-                isAdminAuthenticated = true;
-                closeAdminLoginModal();
-                switchToAdminView();
-                showToast('Berhasil masuk ke Dashboard Admin MCU.', 'success');
-            } else {
-                document.getElementById('admin-pin-error').classList.remove('hidden');
-            }
-        }
-
-        function switchToAdminView() {
-            document.getElementById('view-portal').classList.add('hidden');
-            document.getElementById('view-admin').classList.remove('hidden');
-
-            // Update Header Button to indicate return to Portal
-            document.getElementById('header-admin-icon').className = 'fa-solid fa-house text-emerald-400';
-            document.getElementById('header-admin-label').textContent = 'Portal Karyawan';
-
-            updateAllPortalAndAdminStats();
-            renderAdminEmployeeTable();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function switchToPortalView() {
-            document.getElementById('view-admin').classList.add('hidden');
-            document.getElementById('view-portal').classList.remove('hidden');
-
-            // Restore Header Button
-            document.getElementById('header-admin-icon').className = 'fa-solid fa-shield-halved text-blue-400';
-            document.getElementById('header-admin-label').textContent = 'Admin';
-
-            updateAllPortalAndAdminStats();
-            renderQuickSampleChips();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function switchAdminTab(tabName) {
-            ['csv', 'employees', 'settings'].forEach(t => {
-                const panel = document.getElementById('admin-tab-' + t);
-                const btn = document.getElementById('tab-btn-' + t);
-                if (t === tabName) {
-                    panel.classList.remove('hidden');
-                    btn.className = 'admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white shadow-sm transition cursor-pointer';
-                } else {
-                    panel.classList.add('hidden');
-                    btn.className = 'admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/80 text-slate-700 hover:bg-white transition cursor-pointer';
-                }
-            });
-        }
-
-        // ---------------------------------------------------------
-        // 9. REAL-TIME STATISTICS (PORTAL & ADMIN)
-        // ---------------------------------------------------------
-        function updateAllPortalAndAdminStats() {
-            const total = employees.length;
-            const scheduled = employees.filter(isEmployeeScheduled).length;
-            const unscheduled = total - scheduled;
-            const pct = total > 0 ? Math.round((scheduled / total) * 100) : 0;
-
-            // Portal Stats
-            document.getElementById('portal-total-emp').textContent = total;
-            document.getElementById('portal-scheduled-emp').textContent = scheduled;
-
-            // Admin Stats
-            document.getElementById('stat-total').textContent = total;
-            document.getElementById('stat-scheduled').textContent = scheduled;
-            document.getElementById('stat-scheduled-pct').textContent = `${pct}% dari total karyawan`;
-            document.getElementById('stat-unscheduled').textContent = unscheduled;
-
-            // Package distribution breakdown
-            const pkgCounts = {};
-            employees.forEach(emp => {
-                const key = (emp.package || 'Paket 1').trim();
-                pkgCounts[key] = (pkgCounts[key] || 0) + 1;
-            });
-
-            const pkgContainer = document.getElementById('stat-packages-breakdown');
-            const sortedPkgs = Object.entries(pkgCounts).sort((a, b) => a[0].localeCompare(b[0]));
-            if (sortedPkgs.length === 0) {
-                pkgContainer.innerHTML = '<span class="text-slate-400">Belum ada data</span>';
-            } else {
-                pkgContainer.innerHTML = sortedPkgs.map(([pkg, count]) => `
-                    <div class="flex items-center justify-between">
-                        <span class="text-slate-600 truncate pr-2">${escapeHTML(pkg)}</span>
-                        <span class="font-bold text-slate-900 bg-slate-100 px-2 py-0.5 rounded-md">${count}</span>
-                    </div>
-                `).join('');
-            }
-        }
-
-        // ---------------------------------------------------------
-        // 10. CSV PARSER, PREVIEW & MERGE ENGINE
-        // ---------------------------------------------------------
-        function downloadTemplateCSV() {
-            const templateContent = [
-                'Nama,Divisi,Gender,Paket,Jadwal,Jam',
-                'Budi Santoso,Produksi,Laki-laki,Paket 2,18 Mei 2026,07:30 - 09:00 WIB (Klinik Utama)',
-                'Nadia Putri,Supply Chain,Perempuan,Paket 1,21 Mei 2026,08:00 - 09:30 WIB (Klinik Utama)',
-                'Karyawan Baru Contoh,Quality Assurance,Laki-laki,Paket 3,22 Mei 2026,07:30 - 09:30 WIB (Executive Wing)'
-            ].join('\n');
-
-            triggerCSVDownload(templateContent, 'Template_MCU_Karyawan_2026.csv');
-            showToast('Template CSV berhasil diunduh.', 'info');
-        }
-
-        function exportEmployeesCSV() {
-            const headers = ['Nama', 'Divisi', 'Gender', 'Paket', 'Jadwal', 'Jam'];
-            const rows = employees.map(emp => [
-                csvEscapeField(emp.name),
-                csvEscapeField(emp.division),
-                csvEscapeField(emp.gender),
-                csvEscapeField(emp.package),
-                csvEscapeField(emp.schedule),
-                csvEscapeField(emp.time)
-            ].join(','));
-
-            const csvString = [headers.join(','), ...rows].join('\n');
-            const dateStamp = new Date().toISOString().slice(0, 10);
-            triggerCSVDownload(csvString, `Database_MCU_Karyawan_${dateStamp}.csv`);
-            showToast(`Berhasil mengekspor ${employees.length} data karyawan ke CSV.`, 'success');
-        }
-
-        function csvEscapeField(val) {
-            const str = String(val ?? '');
-            if (str.includes(',') || str.includes(';') || str.includes('"') || str.includes('\n')) {
-                return '"' + str.replace(/"/g, '""') + '"';
-            }
-            return str;
-        }
-
-        function triggerCSVDownload(content, filename) {
-            // Add BOM for Excel UTF-8 compatibility
-            const blob = new Blob(['\uFEFF' + content], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = filename;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-        }
-
-        function loadSampleCSVToPaste() {
-            document.getElementById('csv-paste-input').value =
-`Nama,Divisi,Gender,Paket,Jadwal,Jam
-Nadia Putri,Supply Chain,Perempuan,Paket 1,21 Mei 2026,08:00 - 09:30 WIB
-Fajar Nugroho,IT & Digital,Laki-laki,Paket 2,21 Mei 2026,09:00 - 10:30 WIB
-Clarissa Tan,Marketing,Perempuan,Paket 3,22 Mei 2026,07:30 - 09:30 WIB`;
-            parseCSVFromTextarea();
-        }
-
-        function handleCSVFileUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            document.getElementById('csv-file-name').textContent = `File terpilih: ${file.name}`;
-
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                const text = e.target.result;
-                document.getElementById('csv-paste-input').value = text;
-                processCSVText(text);
-            };
-            reader.readAsText(file);
-            event.target.value = '';
-        }
-
-        function parseCSVFromTextarea() {
-            const text = document.getElementById('csv-paste-input').value;
-            if (!text.trim()) {
-                showToast('Silakan pilih file CSV atau tempel teks CSV terlebih dahulu.', 'error');
-                return;
-            }
-            processCSVText(text);
-        }
-
-        // Robust RFC-compliant CSV parser supporting ',' or ';' and quoted fields
-        function parseCSVLines(text) {
-            const cleanText = text.replace(/^\uFEFF/, '').trim();
-            const firstLine = cleanText.split(/\r?\n/)[0] || '';
-            // Auto-detect delimiter (semicolon vs comma)
-            const semicolonCount = (firstLine.match(/;/g) || []).length;
-            const commaCount = (firstLine.match(/,/g) || []).length;
-            const delimiter = semicolonCount > commaCount ? ';' : ',';
-
-            const rows = [];
-            let currentRow = [];
-            let currentField = '';
-            let inQuotes = false;
-
-            for (let i = 0; i < cleanText.length; i++) {
-                const char = cleanText[i];
-                const nextChar = cleanText[i + 1];
-
-                if (inQuotes) {
-                    if (char === '"' && nextChar === '"') {
-                        currentField += '"';
-                        i++;
-                    } else if (char === '"') {
-                        inQuotes = false;
-                    } else {
-                        currentField += char;
-                    }
-                } else {
-                    if (char === '"') {
-                        inQuotes = true;
-                    } else if (char === delimiter) {
-                        currentRow.push(currentField.trim());
-                        currentField = '';
-                    } else if (char === '\r' && nextChar === '\n') {
-                        currentRow.push(currentField.trim());
-                        rows.push(currentRow);
-                        currentRow = [];
-                        currentField = '';
-                        i++;
-                    } else if (char === '\n' || char === '\r') {
-                        currentRow.push(currentField.trim());
-                        rows.push(currentRow);
-                        currentRow = [];
-                        currentField = '';
-                    } else {
-                        currentField += char;
-                    }
-                }
-            }
-            if (currentField.length > 0 || currentRow.length > 0) {
-                currentRow.push(currentField.trim());
-                rows.push(currentRow);
-            }
-            return rows.filter(r => r.some(cell => cell !== ''));
-        }
-
-        function processCSVText(text) {
-            const rawRows = parseCSVLines(text);
-            if (rawRows.length === 0) {
-                showToast('File CSV kosong atau format tidak terbaca.', 'error');
-                return;
-            }
-
-            // Detect header row
-            const firstRowLower = rawRows[0].map(c => c.toLowerCase());
-            const hasHeader = firstRowLower.some(c =>
-                c.includes('nama') || c.includes('name') || c.includes('divisi') || c.includes('paket')
-            );
-
-            let colMap = { name: 0, division: 1, gender: 2, package: 3, schedule: 4, time: 5 };
-            let dataStartIndex = 0;
-
-            if (hasHeader) {
-                dataStartIndex = 1;
-                firstRowLower.forEach((col, idx) => {
-                    if (col.includes('nama') || col.includes('name')) colMap.name = idx;
-                    else if (col.includes('divisi') || col.includes('dept') || col.includes('bagian')) colMap.division = idx;
-                    else if (col.includes('gender') || col.includes('kelamin') || col.includes('jk')) colMap.gender = idx;
-                    else if (col.includes('paket') || col.includes('package')) colMap.package = idx;
-                    else if (col.includes('jadwal') || col.includes('tanggal') || col.includes('date')) colMap.schedule = idx;
-                    else if (col.includes('jam') || col.includes('sesi') || col.includes('waktu') || col.includes('time')) colMap.time = idx;
-                });
-            }
-
-            parsedCSVPreviewRows = [];
-            let updateCount = 0;
-            let newCount = 0;
-
-            for (let i = dataStartIndex; i < rawRows.length; i++) {
-                const r = rawRows[i];
-                const name = (r[colMap.name] || '').trim();
-                if (!name) continue;
-
-                const division = (r[colMap.division] || 'Umum').trim();
-                const gender = (r[colMap.gender] || 'Laki-laki').trim();
-                const pkg = (r[colMap.package] || 'Paket 1').trim();
-                const schedule = (r[colMap.schedule] || 'Belum Dijadwalkan').trim();
-                const time = (r[colMap.time] || '-').trim();
-
-                // Match existing employee by (Name + Division) first, fallback to exact Name
-                const existingMatch = findMatchingEmployee(name, division);
-                const status = existingMatch ? 'update' : 'new';
-                if (status === 'update') updateCount++;
-                else newCount++;
-
-                parsedCSVPreviewRows.push({
-                    name,
-                    division,
-                    gender,
-                    package: pkg,
-                    schedule,
-                    time,
-                    status,
-                    matchedId: existingMatch ? existingMatch.id : null
-                });
-            }
-
-            if (parsedCSVPreviewRows.length === 0) {
-                showToast('Tidak ada baris karyawan valid yang ditemukan dalam CSV.', 'error');
-                return;
-            }
-
-            // Render Preview UI
-            document.getElementById('csv-preview-count').textContent = parsedCSVPreviewRows.length;
-            document.getElementById('csv-preview-summary').innerHTML =
-                `Terdeteksi <strong class="text-blue-700">${updateCount} data cocok (akan diperbarui)</strong> dan <strong class="text-emerald-700">${newCount} karyawan baru</strong>.`;
-
-            const tbody = document.getElementById('csv-preview-tbody');
-            tbody.innerHTML = parsedCSVPreviewRows.map(row => `
-                <tr class="hover:bg-slate-50">
-                    <td class="py-2 px-3">
-                        ${row.status === 'update'
-                            ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 font-semibold text-[11px]"><i class="fa-solid fa-arrows-rotate"></i> Update</span>'
-                            : '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold text-[11px]"><i class="fa-solid fa-plus"></i> Baru</span>'
-                        }
-                    </td>
-                    <td class="py-2 px-3 font-bold text-slate-900">${escapeHTML(row.name)}</td>
-                    <td class="py-2 px-3 text-slate-600">${escapeHTML(row.division)}</td>
-                    <td class="py-2 px-3 text-slate-600">${escapeHTML(row.gender)}</td>
-                    <td class="py-2 px-3 font-semibold text-indigo-700">${escapeHTML(row.package)}</td>
-                    <td class="py-2 px-3 text-slate-800">${escapeHTML(row.schedule)}</td>
-                    <td class="py-2 px-3 text-slate-600">${escapeHTML(row.time)}</td>
-                </tr>
-            `).join('');
-
-            document.getElementById('csv-preview-section').classList.remove('hidden');
-            showToast(`Berhasil membaca ${parsedCSVPreviewRows.length} baris CSV. Silakan tinjau sebelum menerapkan.`, 'info');
-        }
-
-        function findMatchingEmployee(name, division) {
-            const normName = name.trim().toLowerCase();
-            const normDiv = (division || '').trim().toLowerCase();
-
-            // Priority 1: Exact Name + Division
-            let match = employees.find(e =>
-                e.name.trim().toLowerCase() === normName &&
-                e.division.trim().toLowerCase() === normDiv
-            );
-            // Priority 2: Exact Name
-            if (!match) {
-                match = employees.find(e => e.name.trim().toLowerCase() === normName);
-            }
-            return match;
-        }
-
-        function executeCSVImport() {
-            if (parsedCSVPreviewRows.length === 0) return;
-            const mode = document.getElementById('csv-import-mode').value;
-
-            if (mode === 'replace') {
-                employees = parsedCSVPreviewRows.map((row, idx) => ({
-                    id: 'emp-' + Date.now() + '-' + idx,
-                    name: row.name,
-                    division: row.division,
-                    gender: row.gender,
-                    package: row.package,
-                    schedule: row.schedule,
-                    time: row.time
-                }));
-                showToast(`Database diganti total dengan ${employees.length} data karyawan dari CSV!`, 'success');
-            } else {
-                // Upsert / Merge mode
-                let updated = 0;
-                let inserted = 0;
-
-                parsedCSVPreviewRows.forEach((row, idx) => {
-                    const existing = findMatchingEmployee(row.name, row.division);
-                    if (existing) {
-                        existing.division = row.division || existing.division;
-                        existing.gender = row.gender || existing.gender;
-                        existing.package = row.package || existing.package;
-                        existing.schedule = row.schedule || existing.schedule;
-                        existing.time = row.time || existing.time;
-                        updated++;
-                    } else {
-                        employees.push({
-                            id: 'emp-' + Date.now() + '-' + idx,
-                            name: row.name,
-                            division: row.division,
-                            gender: row.gender,
-                            package: row.package,
-                            schedule: row.schedule,
-                            time: row.time
-                        });
-                        inserted++;
-                    }
-                });
-                showToast(`Merge berhasil: ${updated} karyawan diperbarui, ${inserted} karyawan baru ditambahkan!`, 'success');
-            }
-
-            saveEmployeesToStorage();
-            renderAdminEmployeeTable();
-            document.getElementById('csv-preview-section').classList.add('hidden');
-            parsedCSVPreviewRows = [];
-        }
-
-        // ---------------------------------------------------------
-        // 11. SINGLE EMPLOYEE ADD / EDIT / DELETE & ADMIN TABLE
-        // ---------------------------------------------------------
-        function handleSaveSingleEmployee(event) {
-            event.preventDefault();
-            const editId = document.getElementById('emp-edit-id').value;
-            const name = document.getElementById('emp-name').value.trim();
-            const division = document.getElementById('emp-division').value.trim();
-            const gender = document.getElementById('emp-gender').value;
-            const pkg = document.getElementById('emp-package').value;
-            const scheduleInput = document.getElementById('emp-schedule').value.trim();
-            const timeInput = document.getElementById('emp-time').value.trim();
-
-            const schedule = scheduleInput || 'Belum Dijadwalkan';
-            const time = timeInput || '-';
-
-            if (editId) {
-                const idx = employees.findIndex(e => e.id === editId);
-                if (idx !== -1) {
-                    employees[idx] = { ...employees[idx], name, division, gender, package: pkg, schedule, time };
-                    showToast(`Data karyawan "${name}" berhasil diperbarui.`, 'success');
-                }
-            } else {
-                employees.unshift({
-                    id: 'emp-' + Date.now(),
-                    name,
-                    division,
-                    gender,
-                    package: pkg,
-                    schedule,
-                    time
-                });
-                showToast(`Karyawan baru "${name}" berhasil ditambahkan.`, 'success');
-            }
-
-            saveEmployeesToStorage();
-            renderAdminEmployeeTable();
-            resetEmployeeForm();
-        }
-
-        function editEmployeeRow(empId) {
-            const emp = employees.find(e => e.id === empId);
-            if (!emp) return;
-
-            document.getElementById('emp-edit-id').value = emp.id;
-            document.getElementById('emp-name').value = emp.name;
-            document.getElementById('emp-division').value = emp.division;
-            document.getElementById('emp-gender').value = emp.gender;
-            document.getElementById('emp-package').value = emp.package;
-            document.getElementById('emp-schedule').value = emp.schedule === 'Belum Dijadwalkan' ? '' : emp.schedule;
-            document.getElementById('emp-time').value = emp.time === '-' ? '' : emp.time;
-
-            document.getElementById('emp-form-title').innerHTML = `<i class="fa-solid fa-pen-to-square text-amber-600"></i><span>Edit Data: ${escapeHTML(emp.name)}</span>`;
-            document.getElementById('btn-submit-emp').innerHTML = `<i class="fa-solid fa-check mr-1"></i> Perbarui Data Karyawan`;
-            document.getElementById('btn-cancel-edit').classList.remove('hidden');
-
-            document.getElementById('employee-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-
-        function resetEmployeeForm() {
-            document.getElementById('employee-form').reset();
-            document.getElementById('emp-edit-id').value = '';
-            document.getElementById('emp-form-title').innerHTML = `<i class="fa-solid fa-user-plus text-blue-600"></i><span>Tambah Karyawan Baru</span>`;
-            document.getElementById('btn-submit-emp').innerHTML = `<i class="fa-solid fa-floppy-disk mr-1"></i> Simpan Data Karyawan`;
-            document.getElementById('btn-cancel-edit').classList.add('hidden');
-        }
-
-        function deleteEmployeeRow(empId) {
-            const emp = employees.find(e => e.id === empId);
-            if (!emp) return;
-            employees = employees.filter(e => e.id !== empId);
-            saveEmployeesToStorage();
-            renderAdminEmployeeTable();
-            showToast(`Data "${emp.name}" telah dihapus.`, 'info');
-        }
-
-        function renderAdminEmployeeTable() {
-            const query = (document.getElementById('admin-table-search').value || '').trim().toLowerCase();
-            const filter = document.getElementById('admin-table-filter').value;
-
-            const filtered = employees.filter(emp => {
-                const matchesQuery = !query ||
-                    emp.name.toLowerCase().includes(query) ||
-                    emp.division.toLowerCase().includes(query) ||
-                    (emp.package && emp.package.toLowerCase().includes(query));
-
-                const scheduled = isEmployeeScheduled(emp);
-                const matchesFilter = filter === 'all' ||
-                    (filter === 'scheduled' && scheduled) ||
-                    (filter === 'unscheduled' && !scheduled);
-
-                return matchesQuery && matchesFilter;
-            });
-
-            const tbody = document.getElementById('admin-employee-tbody');
-            if (filtered.length === 0) {
-                tbody.innerHTML = `
-                    <tr>
-                        <td colspan="7" class="py-8 text-center text-slate-500">
-                            Tidak ada data karyawan yang sesuai dengan filter pencarian.
-                        </td>
-                    </tr>
-                `;
-                return;
-            }
-
-            tbody.innerHTML = filtered.map(emp => {
-                const scheduled = isEmployeeScheduled(emp);
-                return `
-                    <tr class="hover:bg-blue-50/40 transition">
-                        <td class="py-3 px-3.5 font-bold text-slate-900">${escapeHTML(emp.name)}</td>
-                        <td class="py-3 px-3.5 text-slate-600">${escapeHTML(emp.division)}</td>
-                        <td class="py-3 px-3.5 text-slate-600">${escapeHTML(emp.gender)}</td>
-                        <td class="py-3 px-3.5">
-                            <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/70 font-semibold text-[11px]">
-                                ${escapeHTML(emp.package)}
-                            </span>
-                        </td>
-                        <td class="py-3 px-3.5">
-                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${scheduled ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70' : 'bg-amber-50 text-amber-700 border border-amber-200/70'}">
-                                ${escapeHTML(emp.schedule)}
-                            </span>
-                        </td>
-                        <td class="py-3 px-3.5 text-slate-600">${escapeHTML(emp.time)}</td>
-                        <td class="py-3 px-3.5 text-right whitespace-nowrap">
-                            <button onclick="editEmployeeRow('${emp.id}')" title="Edit Data" class="p-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 mr-1 transition cursor-pointer">
-                                <i class="fa-solid fa-pen-to-square"></i>
-                            </button>
-                            <button onclick="deleteEmployeeRow('${emp.id}')" title="Hapus Data" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 transition cursor-pointer">
-                                <i class="fa-regular fa-trash-can"></i>
-                            </button>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        // ---------------------------------------------------------
-        // 12. RESET DATABASE MODAL & EXECUTION
-        // ---------------------------------------------------------
-        function openResetConfirmModal() {
-            const modal = document.getElementById('modal-reset-confirm');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeResetConfirmModal() {
-            const modal = document.getElementById('modal-reset-confirm');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function executeResetDatabase() {
-            employees = [...DEFAULT_EMPLOYEES];
-            countdownConfig = { ...DEFAULT_COUNTDOWN };
-            saveEmployeesToStorage();
-            saveCountdownToStorage();
-            renderAdminEmployeeTable();
-            closeResetConfirmModal();
-            showToast('Database & pengaturan berhasil direset ke data bawaan awal.', 'success');
-        }
-
-        // ---------------------------------------------------------
-        // 13. SECURITY / XSS ESCAPE UTILITY
-        // ---------------------------------------------------------
-        function escapeHTML(str) {
-            return String(str ?? '')
+        function escapePosterHtml(str) {
+            return String(str || '')
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
+                .replace(/"/g, '&quot;');
         }
+
+        function savePostersToStorage() {
+            try {
+                localStorage.setItem(POSTER_STORAGE_KEY, JSON.stringify(posterSlidesData));
+                return true;
+            } catch (err) {
+                console.warn('Ukuran poster melebihi batas localStorage:', err);
+                return false;
+            }
+        }
+
+        function initPosterSlider() {
+            const imgs = document.querySelectorAll('#poster-slider-track img');
+            if (imgs.length > 0 && defaultPosterSlides.length === 0) {
+                defaultPosterSlides = Array.from(imgs).map((img, idx) => {
+                    const title = img.getAttribute('data-title') || img.alt || `Poster MCU ${idx + 1}`;
+                    const shortLabel = img.getAttribute('data-short-label') || `${idx + 1}. ${title}`;
+                    return {
+                        src: img.getAttribute('src'),
+                        title,
+                        shortLabel,
+                        caption: `Slide ${idx + 1} dari ${imgs.length} • ${title}`
+                    };
+                });
+            }
+
+            let loadedFromStorage = false;
+            try {
+                const saved = localStorage.getItem(POSTER_STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        posterSlidesData = parsed;
+                        loadedFromStorage = true;
+                    }
+                }
+            } catch (err) {
+                console.warn('Gagal membaca poster dari localStorage:', err);
+            }
+
+            if (!loadedFromStorage) {
+                posterSlidesData = JSON.parse(JSON.stringify(defaultPosterSlides));
+            }
+
+            currentPosterSlide = 0;
+            renderPosterSlidesAndControls();
+
+            const posterTrack = document.getElementById('poster-slider-track');
+            if (posterTrack && !posterTrack.dataset.scrollBound) {
+                posterTrack.dataset.scrollBound = 'true';
+                posterTrack.addEventListener('scroll', () => {
+                    const slideWidth = posterTrack.clientWidth;
+                    if (slideWidth > 0 && posterSlidesData.length > 0) {
+                        const idx = Math.min(
+                            posterSlidesData.length - 1,
+                            Math.max(0, Math.round(posterTrack.scrollLeft / slideWidth))
+                        );
+                        if (idx !== currentPosterSlide) {
+                            updatePosterSlideUI(idx);
+                        }
+                    }
+                }, { passive: true });
+            }
+        }
+
+        function rebuildCaptions() {
+            const total = posterSlidesData.length;
+            posterSlidesData = posterSlidesData.map((slide, idx) => ({
+                ...slide,
+                caption: `Slide ${idx + 1} dari ${total} • ${slide.title}`
+            }));
+        }
+
+        function renderAdminPosterManager() {
+            const listEl = document.getElementById('admin-poster-list');
+            const countEl = document.getElementById('admin-poster-count');
+            if (countEl) countEl.textContent = posterSlidesData.length;
+            if (!listEl) return;
+
+            const canDelete = posterSlidesData.length > 1;
+
+            listEl.innerHTML = posterSlidesData.map((slide, idx) => `
+                <div class="rounded-2xl bg-white border border-slate-200/90 overflow-hidden shadow-2xs flex flex-col justify-between">
+                    <div class="relative bg-slate-100 h-36 flex items-center justify-center overflow-hidden">
+                        <img src="${slide.src}" alt="${escapePosterHtml(slide.title)}" class="max-h-full max-w-full object-contain">
+                        <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-slate-900/75 text-white text-[10px] font-bold">
+                            Slide ${idx + 1}
+                        </span>
+                    </div>
+                    <div class="p-3 space-y-2">
+                        <p class="text-xs font-bold text-slate-800 truncate" title="${escapePosterHtml(slide.title)}">
+                            ${escapePosterHtml(slide.title)}
+                        </p>
+                        <div class="flex items-center gap-1.5">
+                            <button
+                                type="button"
+                                onclick="triggerPosterUpload('replace', ${idx})"
+                                class="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 text-[11px] font-semibold transition-all"
+                            >
+                                <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                                <span>Ganti</span>
+                            </button>
+                            <button
+                                type="button"
+                                onclick="deletePosterSlideByIndex(${idx})"
+                                ${canDelete ? '' : 'disabled'}
+                                class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-xl border text-[11px] font-semibold transition-all ${
+                                    canDelete
+                                        ? 'bg-red-50 hover:bg-red-100 text-ios-red border-red-200'
+                                        : 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
+                                }"
+                                title="${canDelete ? 'Hapus slide ini' : 'Minimal tersisa 1 poster'}"
+                            >
+                                <i data-lucide="trash-2" class="w-3 h-3"></i>
+                                <span>Hapus</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function renderPosterSlidesAndControls() {
+            rebuildCaptions();
+            const track = document.getElementById('poster-slider-track');
+            const dotsContainer = document.getElementById('poster-dots-container');
+            const lbPillsContainer = document.getElementById('lightbox-pills-container');
+
+            if (currentPosterSlide >= posterSlidesData.length) {
+                currentPosterSlide = Math.max(0, posterSlidesData.length - 1);
+            }
+
+            if (track) {
+                track.innerHTML = posterSlidesData.map((slide, idx) => `
+                    <div class="w-full shrink-0 snap-center flex flex-col items-center justify-center p-3 sm:p-4">
+                        <div
+                            onclick="openPosterLightbox(${idx})"
+                            class="relative group cursor-zoom-in rounded-[18px] overflow-hidden shadow-lg border border-white/90 bg-white max-h-[540px] flex items-center justify-center"
+                        >
+                            <img
+                                src="${slide.src}"
+                                alt="${escapePosterHtml(slide.title)}"
+                                data-title="${escapePosterHtml(slide.title)}"
+                                class="max-h-[540px] w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-[1.01]"
+                            >
+                            <div class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-slate-950/75 backdrop-blur-md text-white text-[11px] font-semibold flex items-center gap-1.5 shadow-md opacity-90 group-hover:opacity-100 transition-opacity">
+                                <i data-lucide="zoom-in" class="w-3.5 h-3.5 text-sky-300"></i>
+                                <span>Klik untuk Full Screen</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            if (dotsContainer) {
+                dotsContainer.innerHTML = posterSlidesData.map((_, i) => `
+                    <button
+                        type="button"
+                        id="poster-dot-${i}"
+                        onclick="goToPosterSlide(${i})"
+                        aria-label="Pilih Slide ${i + 1}"
+                        class="${i === currentPosterSlide ? 'h-2.5 w-7 rounded-full bg-ios-blue transition-all' : 'h-2.5 w-2.5 rounded-full bg-slate-300 hover:bg-slate-400 transition-all'}"
+                    ></button>
+                `).join('');
+            }
+
+            if (lbPillsContainer) {
+                lbPillsContainer.innerHTML = posterSlidesData.map((slide, i) => `
+                    <button
+                        type="button"
+                        id="lb-pill-${i}"
+                        onclick="setLightboxSlide(${i})"
+                        class="${i === currentPosterSlide ? 'px-3.5 py-1 rounded-full text-xs font-semibold bg-ios-blue text-white transition-all' : 'px-3.5 py-1 rounded-full text-xs font-semibold text-slate-200 hover:bg-white/10 transition-all'}"
+                    >
+                        ${escapePosterHtml(slide.shortLabel || `Slide ${i + 1}`)}
+                    </button>
+                `).join('');
+            }
+
+            updatePosterSlideUI(currentPosterSlide);
+            renderAdminPosterManager();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function triggerPosterUpload(mode = 'insert', index = 0) {
+            if (!isAdminAuthenticated()) {
+                if (typeof showToast === 'function') showToast('Akses ditolak. Silakan login sebagai Admin.');
+                return;
+            }
+            posterUploadMode = mode;
+            posterTargetIndex = index;
+            const input = document.getElementById('poster-file-input');
+            if (!input) return;
+            input.multiple = (mode === 'insert');
+            input.value = '';
+            input.click();
+        }
+
+        function handlePosterFileSelect(event) {
+            if (!isAdminAuthenticated()) return;
+            const files = Array.from(event.target.files || []);
+            if (files.length === 0) return;
+
+            const validFiles = files.filter(isAcceptedPosterFile);
+            if (validFiles.length === 0) {
+                if (typeof showToast === 'function') {
+                    showToast('Format tidak didukung. Pilih file JPG, PNG, atau SVG.');
+                } else {
+                    alert('Format file tidak didukung. Silakan pilih file JPG, PNG, atau SVG.');
+                }
+                return;
+            }
+
+            const readFileAsDataURL = (file) => new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const cleanTitle = (file.name || 'Poster MCU')
+                        .replace(/\.(jpg|jpeg|png|svg)$/i, '')
+                        .replace(/[-_]+/g, ' ')
+                        .trim() || 'Poster MCU';
+                    resolve({
+                        src: reader.result,
+                        title: cleanTitle,
+                        shortLabel: cleanTitle.length > 22 ? cleanTitle.slice(0, 20) + '…' : cleanTitle
+                    });
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+
+            Promise.all(validFiles.map(readFileAsDataURL)).then((newItems) => {
+                if (posterUploadMode === 'replace' && posterSlidesData.length > 0) {
+                    const targetIdx = Math.min(Math.max(0, posterTargetIndex), posterSlidesData.length - 1);
+                    posterSlidesData[targetIdx] = {
+                        src: newItems[0].src,
+                        title: newItems[0].title,
+                        shortLabel: `${targetIdx + 1}. ${newItems[0].shortLabel}`
+                    };
+                    currentPosterSlide = targetIdx;
+                } else {
+                    const startNum = posterSlidesData.length + 1;
+                    const formattedItems = newItems.map((item, idx) => ({
+                        ...item,
+                        shortLabel: `${startNum + idx}. ${item.shortLabel}`
+                    }));
+                    posterSlidesData.push(...formattedItems);
+                    currentPosterSlide = posterSlidesData.length - newItems.length;
+                }
+
+                const savedOk = savePostersToStorage();
+                renderPosterSlidesAndControls();
+                goToPosterSlide(currentPosterSlide);
+
+                const modal = document.getElementById('poster-lightbox');
+                if (modal && !modal.classList.contains('hidden')) {
+                    setLightboxSlide(currentPosterSlide);
+                }
+
+                if (typeof showToast === 'function') {
+                    const actionLabel = posterUploadMode === 'replace' ? 'Slide poster diganti' : `${newItems.length} poster ditambahkan`;
+                    showToast(savedOk
+                        ? `${actionLabel} & tersimpan otomatis!`
+                        : `${actionLabel} (ukuran besar, aktif selama halaman terbuka).`
+                    );
+                }
+            }).catch(() => {
+                if (typeof showToast === 'function') {
+                    showToast('Gagal membaca file gambar.');
+                } else {
+                    alert('Gagal membaca file gambar. Silakan coba lagi.');
+                }
+            });
+        }
+
+        function deletePosterSlideByIndex(index) {
+            if (!isAdminAuthenticated()) {
+                if (typeof showToast === 'function') showToast('Akses ditolak. Silakan login sebagai Admin.');
+                return;
+            }
+            if (posterSlidesData.length <= 1) {
+                if (typeof showToast === 'function') showToast('Minimal harus tersisa 1 poster.');
+                return;
+            }
+            posterSlidesData.splice(index, 1);
+            posterSlidesData = posterSlidesData.map((s, idx) => {
+                const cleanShort = (s.shortLabel || s.title).replace(/^\d+\.\s*/, '');
+                return {
+                    ...s,
+                    shortLabel: `${idx + 1}. ${cleanShort}`
+                };
+            });
+            if (currentPosterSlide >= posterSlidesData.length) {
+                currentPosterSlide = posterSlidesData.length - 1;
+            }
+            savePostersToStorage();
+            renderPosterSlidesAndControls();
+            goToPosterSlide(currentPosterSlide);
+
+            const modal = document.getElementById('poster-lightbox');
+            if (modal && !modal.classList.contains('hidden')) {
+                setLightboxSlide(currentPosterSlide);
+            }
+            if (typeof showToast === 'function') showToast('Slide poster berhasil dihapus.');
+        }
+
+        function resetDefaultPosters() {
+            if (!isAdminAuthenticated()) {
+                if (typeof showToast === 'function') showToast('Akses ditolak. Silakan login sebagai Admin.');
+                return;
+            }
+            localStorage.removeItem(POSTER_STORAGE_KEY);
+            posterSlidesData = JSON.parse(JSON.stringify(defaultPosterSlides));
+            currentPosterSlide = 0;
+            renderPosterSlidesAndControls();
+            goToPosterSlide(0);
+
+            const modal = document.getElementById('poster-lightbox');
+            if (modal && !modal.classList.contains('hidden')) {
+                setLightboxSlide(0);
+            }
+            if (typeof showToast === 'function') showToast('Poster dikembalikan ke bawaan awal.');
+        }
+
+        function updatePosterSlideUI(index) {
+            if (!posterSlidesData[index]) return;
+            currentPosterSlide = index;
+            const captionEl = document.getElementById('poster-slide-caption');
+            if (captionEl) captionEl.textContent = posterSlidesData[index].caption;
+
+            posterSlidesData.forEach((_, i) => {
+                const dot = document.getElementById(`poster-dot-${i}`);
+                if (!dot) return;
+                if (i === index) {
+                    dot.className = "h-2.5 w-7 rounded-full bg-ios-blue transition-all";
+                } else {
+                    dot.className = "h-2.5 w-2.5 rounded-full bg-slate-300 hover:bg-slate-400 transition-all";
+                }
+            });
+        }
+
+        function goToPosterSlide(index) {
+            const track = document.getElementById('poster-slider-track');
+            if (!track || !posterSlidesData[index]) return;
+            const slideWidth = track.clientWidth;
+            track.scrollTo({ left: slideWidth * index, behavior: 'smooth' });
+            updatePosterSlideUI(index);
+        }
+
+        function nextPosterSlide() {
+            if (posterSlidesData.length === 0) return;
+            const nextIdx = (currentPosterSlide + 1) % posterSlidesData.length;
+            goToPosterSlide(nextIdx);
+        }
+
+        function prevPosterSlide() {
+            if (posterSlidesData.length === 0) return;
+            const prevIdx = (currentPosterSlide - 1 + posterSlidesData.length) % posterSlidesData.length;
+            goToPosterSlide(prevIdx);
+        }
+
+        function openPosterLightbox(index = 0) {
+            if (posterSlidesData.length === 0) initPosterSlider();
+            const modal = document.getElementById('poster-lightbox');
+            if (!modal || posterSlidesData.length === 0) return;
+            const safeIdx = Math.min(Math.max(0, index), posterSlidesData.length - 1);
+            setLightboxSlide(safeIdx);
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function closePosterLightbox() {
+            const modal = document.getElementById('poster-lightbox');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+            resetLightboxZoom();
+        }
+
+        function setLightboxSlide(index) {
+            if (!posterSlidesData[index]) return;
+            resetLightboxZoom();
+            currentPosterSlide = index;
+            goToPosterSlide(index);
+
+            const imgEl = document.getElementById('lightbox-image');
+            const counterEl = document.getElementById('lightbox-counter');
+            const titleEl = document.getElementById('lightbox-title');
+
+            if (imgEl) {
+                imgEl.src = posterSlidesData[index].src;
+                imgEl.alt = posterSlidesData[index].title;
+            }
+            if (counterEl) counterEl.textContent = `${index + 1} / ${posterSlidesData.length}`;
+            if (titleEl) titleEl.textContent = posterSlidesData[index].title;
+
+            posterSlidesData.forEach((_, i) => {
+                const pill = document.getElementById(`lb-pill-${i}`);
+                if (!pill) return;
+                if (i === index) {
+                    pill.className = "px-3.5 py-1 rounded-full text-xs font-semibold bg-ios-blue text-white transition-all";
+                } else {
+                    pill.className = "px-3.5 py-1 rounded-full text-xs font-semibold text-slate-200 hover:bg-white/10 transition-all";
+                }
+            });
+        }
+
+        function nextLightboxSlide(e) {
+            if (e) e.stopPropagation();
+            if (posterSlidesData.length === 0) return;
+            setLightboxSlide((currentPosterSlide + 1) % posterSlidesData.length);
+        }
+
+        function prevLightboxSlide(e) {
+            if (e) e.stopPropagation();
+            if (posterSlidesData.length === 0) return;
+            setLightboxSlide((currentPosterSlide - 1 + posterSlidesData.length) % posterSlidesData.length);
+        }
+
+        function resetLightboxZoom() {
+            isLightboxZoomed = false;
+            const imgEl = document.getElementById('lightbox-image');
+            const btnEl = document.getElementById('lightbox-zoom-btn');
+            if (imgEl) {
+                imgEl.className = "max-h-[86vh] sm:max-h-[90vh] max-w-[96vw] w-auto h-auto object-contain rounded-2xl shadow-2xl border border-white/20 cursor-zoom-in transition-all duration-200 select-none";
+            }
+            if (btnEl) {
+                btnEl.innerHTML = '<i data-lucide="zoom-in" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">Zoom</span>';
+            }
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function toggleLightboxZoom() {
+            const imgEl = document.getElementById('lightbox-image');
+            const btnEl = document.getElementById('lightbox-zoom-btn');
+            if (!imgEl) return;
+
+            isLightboxZoomed = !isLightboxZoomed;
+            if (isLightboxZoomed) {
+                imgEl.className = "max-w-none w-[95vw] sm:w-[760px] h-auto object-contain rounded-2xl shadow-2xl border border-white/20 cursor-zoom-out transition-all duration-200 select-none";
+                if (btnEl) {
+                    btnEl.innerHTML = '<i data-lucide="zoom-out" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">Fit Layar</span>';
+                }
+            } else {
+                resetLightboxZoom();
+                return;
+            }
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            const modal = document.getElementById('poster-lightbox');
+            if (!modal || modal.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closePosterLightbox();
+            if (e.key === 'ArrowRight') nextLightboxSlide();
+            if (e.key === 'ArrowLeft') prevLightboxSlide();
+        });
+
+        document.addEventListener('DOMContentLoaded', initPosterSlider);
     </script>
+</head>
+<body class="min-h-screen text-slate-800 antialiased">
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-6">
+        <!-- Letakkan bagian Header, Pencarian Nama Karyawan, Hasil & Detail Paket MCU di sini -->
+
+        <!-- Section Poster Informasi & Persiapan MCU (Tampilan Publik: Lihat & Perbesar Saja) -->
+        <section class="max-w-2xl mx-auto mt-8" aria-label="Poster Informasi & Persiapan MCU">
+            <div class="ios-glass rounded-[28px] p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2.5 mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-[12px] bg-ios-blue/15 text-ios-blue border border-ios-blue/20 flex items-center justify-center shrink-0">
+                            <i data-lucide="images" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">Informasi & Panduan Persiapan MCU</h2>
+                            <p class="text-[11px] text-slate-500 font-medium">Geser atau klik poster untuk tampilan layar penuh</p>
+                        </div>
+                    </div>
+                    <button
+                        type="button"
+                        onclick="openPosterLightbox(currentPosterSlide)"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-ios-blue/10 hover:bg-ios-blue/20 active:scale-95 text-ios-blue border border-ios-blue/20 text-xs font-semibold transition-all"
+                    >
+                        <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                        <span>Perbesar</span>
+                    </button>
+                </div>
+
+                <div class="relative rounded-[22px] overflow-hidden bg-slate-900/5 border border-white/80 shadow-inner">
+                    <div
+                        id="poster-slider-track"
+                        class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar"
+                        style="scrollbar-width: none; -ms-overflow-style: none;"
+                    >
+                        <!-- Slide 1 & Slide 2 bawaan (data:image/jpeg;base64,...) -->
+                    </div>
+                    <button type="button" onclick="prevPosterSlide()" aria-label="Slide sebelumnya" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/85 hover:bg-white active:scale-90 text-slate-800 shadow-lg border border-white flex items-center justify-center backdrop-blur-md transition-all z-10">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <button type="button" onclick="nextPosterSlide()" aria-label="Slide berikutnya" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/85 hover:bg-white active:scale-90 text-slate-800 shadow-lg border border-white flex items-center justify-center backdrop-blur-md transition-all z-10">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+                    <span id="poster-slide-caption" class="text-xs font-semibold text-slate-600">
+                        Slide 1 dari 2 • Informasi Jadwal & Lokasi MCU 2026
+                    </span>
+                    <div id="poster-dots-container" class="flex items-center gap-2"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Lightbox (Khusus Lihat & Zoom) -->
+    <div
+        id="poster-lightbox"
+        onclick="if(event.target === this) closePosterLightbox()"
+        class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-xl flex flex-col items-center justify-between p-2 sm:p-4 animate-ios-pop"
+    >
+        <div class="w-full max-w-5xl flex items-center justify-between gap-2 px-3 py-2 rounded-full bg-white/10 border border-white/15 text-white backdrop-blur-md shrink-0">
+            <div class="flex items-center gap-2 min-w-0">
+                <span id="lightbox-counter" class="px-2.5 py-0.5 rounded-full bg-ios-blue text-white text-xs font-bold shrink-0">1 / 2</span>
+                <span id="lightbox-title" class="text-xs sm:text-sm font-semibold truncate">Informasi Jadwal & Lokasi MCU 2026</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button
+                    type="button"
+                    onclick="toggleLightboxZoom()"
+                    id="lightbox-zoom-btn"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 active:scale-95 text-xs font-semibold transition-all"
+                    title="Perbesar / Sesuaikan Layar"
+                >
+                    <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">Zoom</span>
+                </button>
+                <button
+                    type="button"
+                    onclick="closePosterLightbox()"
+                    class="w-8 h-8 rounded-full bg-white/15 hover:bg-ios-red active:scale-90 flex items-center justify-center text-white transition-all"
+                    title="Tutup (ESC)"
+                >
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="lightbox-scroll-area" class="relative flex-grow w-full flex items-center justify-center overflow-auto my-2">
+            <img
+                id="lightbox-image"
+                src=""
+                alt="Poster MCU Layar Penuh"
+                onclick="toggleLightboxZoom()"
+                class="max-h-[86vh] sm:max-h-[90vh] max-w-[96vw] w-auto h-auto object-contain rounded-2xl shadow-2xl border border-white/20 cursor-zoom-in transition-all duration-200 select-none"
+            >
+            <button type="button" onclick="prevLightboxSlide(event)" aria-label="Poster sebelumnya" class="fixed left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/20 hover:bg-white/35 active:scale-90 text-white border border-white/25 backdrop-blur-md flex items-center justify-center shadow-xl transition-all z-10">
+                <i data-lucide="chevron-left" class="w-6 h-6"></i>
+            </button>
+            <button type="button" onclick="nextLightboxSlide(event)" aria-label="Poster berikutnya" class="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/20 hover:bg-white/35 active:scale-90 text-white border border-white/25 backdrop-blur-md flex items-center justify-center shadow-xl transition-all z-10">
+                <i data-lucide="chevron-right" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <div id="lightbox-pills-container" class="flex flex-wrap items-center justify-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md shrink-0 max-w-[95vw] overflow-x-auto"></div>
+    </div>
+
+    <!-- Panel Admin (#admin-dashboard) memuat Manajemen Poster -->
+    <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="ios-glass-thick rounded-[30px] max-w-4xl w-full overflow-hidden animate-ios-pop my-auto max-h-[92vh] flex flex-col">
+            <!-- Header Admin & Form Login tetap seperti semula -->
+            <div id="admin-dashboard" class="hidden p-5 sm:p-6 space-y-5 overflow-y-auto">
+                <!-- Rekap Paket, Tabel Karyawan, Countdown & CSV tetap di sini -->
+
+                <!-- Manajemen Poster Informasi MCU (Khusus Admin) -->
+                <div class="p-4 rounded-[22px] bg-white/70 border border-white space-y-3 shadow-xs">
+                    <input
+                        type="file"
+                        id="poster-file-input"
+                        accept=".jpg,.jpeg,.png,.svg,image/jpeg,image/png,image/svg+xml"
+                        onchange="handlePosterFileSelect(event)"
+                        class="hidden"
+                    >
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div>
+                            <h3 class="text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                                <i data-lucide="images" class="w-4 h-4 text-ios-blue"></i>
+                                <span>Manajemen Poster Informasi MCU (<span id="admin-poster-count">2</span> Slide)</span>
+                            </h3>
+                            <p class="text-[11px] text-slate-500">Tambah (JPG/PNG/SVG), ganti, atau hapus slide poster yang tampil di beranda.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button
+                                type="button"
+                                onclick="triggerPosterUpload('insert')"
+                                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-ios-blue hover:bg-sky-600 active:scale-95 text-white text-xs font-semibold shadow-xs transition-all"
+                            >
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                <span>Insert Foto</span>
+                            </button>
+                            <button
+                                type="button"
+                                onclick="resetDefaultPosters()"
+                                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white hover:bg-slate-100 active:scale-95 text-slate-600 border border-slate-200 text-xs font-semibold transition-all"
+                            >
+                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                                <span>Reset Poster</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="admin-poster-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
