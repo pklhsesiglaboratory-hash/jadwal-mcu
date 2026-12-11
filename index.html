@@ -81,21 +81,17 @@
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
         .animate-fade-up { animation: fadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        .carousel-slide { transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
     </style>
 </head>
 <body class="text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-ios-blue selection:text-white">
 
-    <!-- Toast Notification Global -->
+    <!-- Toast Notification -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 1: PORTAL PUBLIK MCU (UNTUK KARYAWAN)                            -->
+    <!-- VIEW 1: PORTAL PUBLIK MCU                                             -->
     <!-- ===================================================================== -->
     <div id="public-portal-view" class="min-h-screen flex flex-col justify-between">
-        <!-- Navbar Publik -->
         <header class="ios-nav-blur sticky top-0 z-30">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
@@ -117,10 +113,8 @@
             </div>
         </header>
 
-        <!-- Konten Utama Publik -->
         <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10 space-y-6 sm:space-y-8">
-
-            <!-- Hero & Countdown Card -->
+            <!-- Hero & Countdown -->
             <section class="ios-glass-dark rounded-[28px] sm:rounded-[34px] p-6 sm:p-10 text-white relative overflow-hidden">
                 <div class="absolute -top-24 -right-24 w-72 h-72 bg-sky-400/25 rounded-full blur-3xl pointer-events-none"></div>
                 <div class="absolute -bottom-24 -left-16 w-72 h-72 bg-teal-400/20 rounded-full blur-3xl pointer-events-none"></div>
@@ -129,23 +123,22 @@
                     <div class="space-y-3 max-w-xl">
                         <div class="inline-flex items-center gap-2 bg-white/12 backdrop-blur-md border border-white/20 px-3.5 py-1.5 rounded-full text-xs font-semibold text-sky-200">
                             <span class="w-2 h-2 rounded-full bg-ios-green animate-pulse"></span>
-                            <span>Program Kesehatan Kerja Tahunan</span>
+                            <span id="countdown-status-badge">Program Kesehatan Kerja Tahunan</span>
                         </div>
                         <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-white">
                             Cek Jadwal & Paket Medical Check-Up Anda
                         </h1>
                         <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                            Ketik nama lengkap Anda pada kolom pencarian di bawah untuk mengetahui tanggal pelaksanaan, sesi waktu, serta paket pemeriksaan kesehatan kerja.
+                            Ketik nama lengkap atau divisi Anda pada kolom pencarian di bawah untuk mengetahui jadwal pelaksanaan, sesi waktu, serta paket pemeriksaan kesehatan kerja.
                         </p>
                     </div>
 
-                    <!-- Countdown Box -->
                     <div class="bg-white/10 backdrop-blur-xl border border-white/20 rounded-[24px] p-4 sm:p-5 shrink-0 lg:min-w-[300px]">
                         <div class="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-sky-200 mb-3">
                             <i data-lucide="timer" class="w-3.5 h-3.5"></i>
-                            <span id="countdown-label">Hitung Mundur Pelaksanaan MCU</span>
+                            <span id="countdown-target-label">Menuju Jadwal MCU Karyawan</span>
                         </div>
-                        <div class="grid grid-cols-4 gap-2 text-center" id="countdown-grid">
+                        <div class="grid grid-cols-4 gap-2 text-center">
                             <div class="bg-white/10 rounded-2xl py-2.5 px-1 border border-white/15">
                                 <span id="cd-days" class="text-xl sm:text-2xl font-extrabold text-white block leading-none">00</span>
                                 <span class="text-[10px] text-slate-300 font-medium mt-1 block">Hari</span>
@@ -167,7 +160,7 @@
                 </div>
             </section>
 
-            <!-- Poster Informasi Carousel -->
+            <!-- Poster Carousel -->
             <section class="ios-glass rounded-[28px] sm:rounded-[34px] p-5 sm:p-7">
                 <div class="flex items-center justify-between gap-2 mb-4">
                     <div class="flex items-center gap-2.5">
@@ -176,7 +169,7 @@
                         </div>
                         <div>
                             <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">Poster Informasi & Alur MCU</h2>
-                            <p class="text-[11px] sm:text-xs text-slate-500">Geser untuk melihat alur dan persiapan pemeriksaan</p>
+                            <p id="poster-caption" class="text-[11px] sm:text-xs text-slate-500">Geser untuk melihat alur dan persiapan pemeriksaan</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-1.5">
@@ -195,7 +188,7 @@
                 <div id="poster-carousel-dots" class="flex items-center justify-center gap-2 mt-4"></div>
             </section>
 
-            <!-- Search Box Karyawan -->
+            <!-- Search Karyawan -->
             <section class="ios-glass-thick rounded-[28px] sm:rounded-[34px] p-6 sm:p-8 relative z-20">
                 <div class="max-w-2xl mx-auto">
                     <label for="search-input" class="block text-center text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">
@@ -224,15 +217,13 @@
                         </button>
                     </div>
 
-                    <!-- Autocomplete Dropdown -->
                     <div id="autocomplete-dropdown" class="hidden mt-2 rounded-[20px] bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-xl overflow-hidden max-h-64 overflow-y-auto"></div>
                 </div>
 
-                <!-- Area Hasil Pencarian -->
                 <div id="search-result-container" class="mt-6 max-w-2xl mx-auto"></div>
             </section>
 
-            <!-- Ringkasan Seluruh Paket MCU -->
+            <!-- Panduan & Paket -->
             <section id="panduan-section" class="ios-glass rounded-[28px] sm:rounded-[34px] p-6 sm:p-8">
                 <div class="flex items-center gap-3 mb-6">
                     <div class="w-10 h-10 rounded-[14px] bg-ios-indigo/15 text-ios-indigo border border-ios-indigo/25 flex items-center justify-center shrink-0">
@@ -244,13 +235,10 @@
                     </div>
                 </div>
 
-                <div id="public-paket-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <!-- Dirender dinamis dari master paket -->
-                </div>
+                <div id="public-paket-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
             </section>
         </main>
 
-        <!-- Footer Publik dengan Akses Halaman Admin -->
         <footer class="ios-nav-blur mt-10">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
                 <p>&copy; 2026 HSE & Human Resource Dept. — Portal Informasi MCU Karyawan</p>
@@ -267,10 +255,9 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 2: HALAMAN KHUSUS LOGIN ADMIN (FULL PAGE, BUKAN MODAL POP-UP)    -->
+    <!-- VIEW 2: HALAMAN LOGIN ADMIN (TERPISAH DARI PORTAL PUBLIK)            -->
     <!-- ===================================================================== -->
     <div id="admin-login-view" class="hidden min-h-screen flex flex-col justify-between animate-fade-up">
-        <!-- Navbar Login Admin -->
         <header class="ios-nav-blur sticky top-0 z-30">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
                 <div class="flex items-center gap-3">
@@ -279,7 +266,7 @@
                     </div>
                     <div>
                         <span class="font-bold text-slate-900 text-sm sm:text-base block leading-tight">Admin Portal MCU</span>
-                        <span class="text-[11px] text-slate-500 font-medium block">Akses Terbatas Pengelola</span>
+                        <span class="text-[11px] text-slate-500 font-medium block">Supabase Authenticated Access</span>
                     </div>
                 </div>
                 <button
@@ -293,7 +280,6 @@
             </div>
         </header>
 
-        <!-- Kontainer Form Login Tengah Halaman -->
         <main class="flex-grow flex items-center justify-center px-4 py-10">
             <div class="w-full max-w-md ios-glass-thick rounded-[32px] p-7 sm:p-9">
                 <div class="text-center mb-7">
@@ -302,23 +288,25 @@
                     </div>
                     <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Login Administrator</h1>
                     <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
-                        Masuk untuk mengelola jadwal, tanggal, paket MCU, dan poster informasi.
+                        Masuk menggunakan akun Supabase admin untuk mengelola data <code>mcu_employees</code>, countdown, dan poster.
                     </p>
                 </div>
 
                 <form id="admin-login-form" onsubmit="handleAdminLogin(event)" class="space-y-4">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Email / Username Admin</label>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Username Admin</label>
                         <div class="relative">
-                            <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
                             <input
                                 type="text"
-                                id="login-email"
+                                id="login-username"
+                                value="admin"
                                 required
-                                placeholder="admin@mcu.id"
+                                placeholder="admin"
                                 class="w-full pl-10 pr-4 py-3 rounded-[16px] bg-white/90 border border-slate-200/90 text-sm font-medium text-slate-900 focus:outline-none focus:ring-4 focus:ring-ios-blue/20 focus:border-ios-blue"
                             >
                         </div>
+                        <p class="text-[11px] text-slate-400 mt-1">Email auth Supabase: <code>admin@portal-mcu.local</code></p>
                     </div>
 
                     <div>
@@ -329,7 +317,7 @@
                                 type="password"
                                 id="login-password"
                                 required
-                                placeholder="••••••••"
+                                placeholder="Masukkan password akun Supabase"
                                 class="w-full pl-10 pr-11 py-3 rounded-[16px] bg-white/90 border border-slate-200/90 text-sm font-medium text-slate-900 focus:outline-none focus:ring-4 focus:ring-ios-blue/20 focus:border-ios-blue"
                             >
                             <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
@@ -340,23 +328,18 @@
 
                     <div id="login-error-box" class="hidden rounded-xl bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs text-red-700 font-medium flex items-center gap-2">
                         <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 text-ios-red"></i>
-                        <span id="login-error-text">Email atau kata sandi salah.</span>
+                        <span id="login-error-text">Username atau password tidak sesuai.</span>
                     </div>
 
                     <button
                         type="submit"
+                        id="login-submit-btn"
                         class="w-full py-3.5 rounded-full bg-ios-blue hover:bg-sky-600 active:scale-[0.98] text-white font-bold text-sm shadow-lg shadow-ios-blue/25 transition-all flex items-center justify-center gap-2 mt-2"
                     >
                         <span>Masuk ke Dashboard Admin</span>
                         <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </button>
                 </form>
-
-                <div class="mt-6 pt-5 border-t border-slate-200/70 text-center">
-                    <p class="text-[11px] text-slate-400">
-                        Akun Demo Lokal: <strong class="text-slate-600">admin@mcu.id</strong> / <strong class="text-slate-600">admin123</strong>
-                    </p>
-                </div>
             </div>
         </main>
 
@@ -366,10 +349,9 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 3: HALAMAN KHUSUS ADMIN DASHBOARD (FULL PAGE DEDICATED VIEW)     -->
+    <!-- VIEW 3: HALAMAN ADMIN DASHBOARD (TERHUBUNG KE SUPABASE)              -->
     <!-- ===================================================================== -->
     <div id="admin-dashboard-view" class="hidden min-h-screen flex flex-col animate-fade-up">
-        <!-- Navbar Dashboard Admin -->
         <header class="ios-nav-blur sticky top-0 z-30">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
@@ -379,9 +361,9 @@
                     <div class="min-w-0">
                         <div class="flex items-center gap-2">
                             <span class="font-extrabold text-slate-900 text-sm sm:text-base tracking-tight truncate">Dashboard Admin MCU</span>
-                            <span class="px-2 py-0.5 rounded-full bg-ios-green/15 text-ios-green text-[10px] font-bold">AKTIF</span>
+                            <span id="admin-role-badge" class="px-2 py-0.5 rounded-full bg-ios-green/15 text-ios-green text-[10px] font-bold">SUPABASE</span>
                         </div>
-                        <span id="admin-user-email" class="text-[11px] text-slate-500 font-medium block truncate">admin@mcu.id</span>
+                        <span id="admin-user-email" class="text-[11px] text-slate-500 font-medium block truncate">admin@portal-mcu.local</span>
                     </div>
                 </div>
 
@@ -406,10 +388,8 @@
             </div>
         </header>
 
-        <!-- Isi Utama Dashboard -->
         <div class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
-
-            <!-- Ringkasan Statistik -->
+            <!-- Statistik -->
             <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mb-6">
                 <div class="ios-glass rounded-[22px] p-4 sm:p-5">
                     <div class="flex items-center justify-between mb-2">
@@ -419,7 +399,7 @@
                         </div>
                     </div>
                     <p id="stat-total" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</p>
-                    <span class="text-[11px] text-slate-400">Karyawan terdaftar</span>
+                    <span class="text-[11px] text-slate-400">Tabel mcu_employees</span>
                 </div>
 
                 <div class="ios-glass rounded-[22px] p-4 sm:p-5">
@@ -430,7 +410,7 @@
                         </div>
                     </div>
                     <p id="stat-scheduled" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</p>
-                    <span class="text-[11px] text-slate-400">Tanggal sudah ditentukan</span>
+                    <span class="text-[11px] text-slate-400">Memiliki jadwal aktif</span>
                 </div>
 
                 <div class="ios-glass rounded-[22px] p-4 sm:p-5">
@@ -441,56 +421,37 @@
                         </div>
                     </div>
                     <p id="stat-unscheduled" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</p>
-                    <span class="text-[11px] text-slate-400">Menunggu penjadwalan</span>
+                    <span class="text-[11px] text-slate-400">Perlu penjadwalan</span>
                 </div>
 
                 <div class="ios-glass rounded-[22px] p-4 sm:p-5">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-semibold text-slate-500">Kategori Paket</span>
+                        <span class="text-xs font-semibold text-slate-500">Jumlah Poster</span>
                         <div class="w-8 h-8 rounded-xl bg-ios-indigo/15 text-ios-indigo flex items-center justify-center">
-                            <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                            <i data-lucide="images" class="w-4 h-4"></i>
                         </div>
                     </div>
-                    <p id="stat-packages" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</p>
-                    <span class="text-[11px] text-slate-400">Paket pemeriksaan aktif</span>
+                    <p id="stat-posters" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</p>
+                    <span class="text-[11px] text-slate-400">Tabel mcu_posters</span>
                 </div>
             </section>
 
-            <!-- Navigasi Tab Dashboard -->
+            <!-- Tab Navigasi -->
             <div class="flex flex-wrap items-center gap-2 mb-6 ios-glass p-2 rounded-[20px] w-fit">
-                <button
-                    type="button"
-                    onclick="switchAdminTab('peserta')"
-                    id="tab-btn-peserta"
-                    class="px-4 py-2.5 rounded-[14px] text-xs sm:text-sm font-bold bg-ios-blue text-white shadow-sm transition-all flex items-center gap-2"
-                >
+                <button type="button" onclick="switchAdminTab('peserta')" id="tab-btn-peserta"
+                    class="px-4 py-2.5 rounded-[14px] text-xs sm:text-sm font-bold bg-ios-blue text-white shadow-sm transition-all flex items-center gap-2">
                     <i data-lucide="user-cog" class="w-4 h-4"></i>
-                    <span>Kelola Peserta & Jadwal</span>
+                    <span>Data Peserta & Jadwal</span>
                 </button>
-                <button
-                    type="button"
-                    onclick="switchAdminTab('paket')"
-                    id="tab-btn-paket"
-                    class="px-4 py-2.5 rounded-[14px] text-xs sm:text-sm font-bold text-slate-600 hover:bg-white/70 transition-all flex items-center gap-2"
-                >
-                    <i data-lucide="package" class="w-4 h-4"></i>
-                    <span>Master Paket MCU</span>
-                </button>
-                <button
-                    type="button"
-                    onclick="switchAdminTab('pengaturan')"
-                    id="tab-btn-pengaturan"
-                    class="px-4 py-2.5 rounded-[14px] text-xs sm:text-sm font-bold text-slate-600 hover:bg-white/70 transition-all flex items-center gap-2"
-                >
+                <button type="button" onclick="switchAdminTab('pengaturan')" id="tab-btn-pengaturan"
+                    class="px-4 py-2.5 rounded-[14px] text-xs sm:text-sm font-bold text-slate-600 hover:bg-white/70 transition-all flex items-center gap-2">
                     <i data-lucide="sliders" class="w-4 h-4"></i>
-                    <span>Countdown & Poster</span>
+                    <span>Countdown & Poster Supabase</span>
                 </button>
             </div>
 
-            <!-- TAB 1: KELOLA DATA PESERTA, TANGGAL & PAKET MCU -->
+            <!-- TAB 1: KELOLA DATA PESERTA (SYNC VIA RPC replace_mcu_employees) -->
             <div id="admin-tab-peserta" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-                <!-- Panel Form Tambah / Edit Peserta -->
                 <div class="lg:col-span-4 ios-glass-thick rounded-[26px] p-5 sm:p-6 lg:sticky lg:top-20">
                     <div class="flex items-center justify-between mb-4">
                         <div class="flex items-center gap-2">
@@ -499,28 +460,23 @@
                             </div>
                             <h2 id="form-peserta-title" class="text-base font-extrabold text-slate-900">Tambah Peserta MCU</h2>
                         </div>
-                        <button
-                            type="button"
-                            id="cancel-edit-btn"
-                            onclick="resetPesertaForm()"
-                            class="hidden text-xs font-semibold text-ios-red hover:underline"
-                        >
+                        <button type="button" id="cancel-edit-btn" onclick="resetPesertaForm()" class="hidden text-xs font-semibold text-ios-red hover:underline">
                             Batal Edit
                         </button>
                     </div>
 
-                    <form id="peserta-form" onsubmit="savePeserta(event)" class="space-y-3.5">
-                        <input type="hidden" id="edit-peserta-id">
+                    <form id="peserta-form" onsubmit="savePesertaToSupabase(event)" class="space-y-3.5">
+                        <input type="hidden" id="edit-peserta-index" value="-1">
 
                         <div>
-                            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Nama Lengkap Karyawan *</label>
-                            <input type="text" id="input-nama" required placeholder="Contoh: Budi Santoso"
+                            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Nama Lengkap *</label>
+                            <input type="text" id="input-nama" required placeholder="Nama lengkap karyawan"
                                 class="w-full px-3.5 py-2.5 rounded-[14px] bg-white/90 border border-slate-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ios-blue">
                         </div>
 
                         <div class="grid grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Divisi / Dept *</label>
+                                <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Divisi *</label>
                                 <input type="text" id="input-divisi" required placeholder="Contoh: HSE"
                                     class="w-full px-3.5 py-2.5 rounded-[14px] bg-white/90 border border-slate-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ios-blue">
                             </div>
@@ -538,6 +494,11 @@
                             <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Paket MCU *</label>
                             <select id="input-paket" required
                                 class="w-full px-3.5 py-2.5 rounded-[14px] bg-white/90 border border-slate-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ios-blue">
+                                <option value="Paket 1">Paket 1</option>
+                                <option value="Paket 1 + EKG">Paket 1 + EKG</option>
+                                <option value="Paket 2">Paket 2</option>
+                                <option value="Paket 2 + EKG">Paket 2 + EKG</option>
+                                <option value="Masa Kerja (<1 Tahun)">Masa Kerja (&lt;1 Tahun)</option>
                             </select>
                         </div>
 
@@ -545,21 +506,13 @@
                             <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Tanggal Jadwal MCU</label>
                             <input type="date" id="input-tanggal-raw" onchange="syncFormattedDate()"
                                 class="w-full px-3.5 py-2.5 rounded-[14px] bg-white/90 border border-slate-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ios-blue mb-1.5">
-                            <input type="text" id="input-jadwal" placeholder="Atau ketik teks, misal: Senin, 14 Des 2026"
+                            <input type="text" id="input-jadwal" placeholder="Misal: Selasa, 15 Des 2026"
                                 class="w-full px-3.5 py-2 rounded-[12px] bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-ios-blue">
                         </div>
 
                         <div>
                             <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Jam / Sesi MCU</label>
-                            <select onchange="if(this.value) document.getElementById('input-jam').value = this.value"
-                                class="w-full px-3.5 py-2 rounded-[12px] bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 mb-1.5">
-                                <option value="">-- Pilih Sesi Cepat (Opsional) --</option>
-                                <option value="07.00 - 09.00 WIB (Sesi 1)">07.00 - 09.00 WIB (Sesi 1)</option>
-                                <option value="09.00 - 11.00 WIB (Sesi 2)">09.00 - 11.00 WIB (Sesi 2)</option>
-                                <option value="11.00 - 13.00 WIB (Sesi 3)">11.00 - 13.00 WIB (Sesi 3)</option>
-                                <option value="Belum Ditentukan">Belum Ditentukan</option>
-                            </select>
-                            <input type="text" id="input-jam" placeholder="Contoh: 07.00 - 09.00 WIB"
+                            <input type="text" id="input-jam" placeholder="Misal: 07.30 - 09.30 WIB"
                                 class="w-full px-3.5 py-2.5 rounded-[14px] bg-white/90 border border-slate-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ios-blue">
                         </div>
 
@@ -567,35 +520,46 @@
                             <button type="submit" id="save-peserta-btn"
                                 class="w-full py-3 rounded-full bg-ios-blue hover:bg-sky-600 text-white text-xs sm:text-sm font-bold shadow-md shadow-ios-blue/20 transition-all flex items-center justify-center gap-1.5">
                                 <i data-lucide="save" class="w-4 h-4"></i>
-                                <span>Simpan Peserta</span>
+                                <span>Simpan ke Supabase</span>
                             </button>
                         </div>
                     </form>
                 </div>
 
-                <!-- Tabel Daftar Peserta -->
                 <div class="lg:col-span-8 ios-glass rounded-[26px] p-5 sm:p-6">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                         <div>
-                            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Daftar Peserta & Jadwal MCU</h2>
-                            <p class="text-xs text-slate-500">Klik <strong>Edit</strong> untuk mengubah nama, tanggal, sesi jam, atau paket MCU peserta.</p>
+                            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Data Peserta MCU (Supabase)</h2>
+                            <p id="admin-count-info" class="text-xs text-slate-500">Memuat data dari mcu_employees...</p>
                         </div>
-                        <button type="button" onclick="exportPesertaCSV()"
-                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-all w-fit">
-                            <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                            <span>Export CSV</span>
-                        </button>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="loadEmployeeData()"
+                                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/80 hover:bg-white border border-slate-200 text-xs font-bold text-slate-700 transition-all">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                                <span>Muat Ulang</span>
+                            </button>
+                            <button type="button" onclick="exportPesertaCSV()"
+                                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-all">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                <span>Export CSV</span>
+                            </button>
+                        </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4">
                         <div class="relative sm:col-span-2">
                             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                            <input type="text" id="admin-search-peserta" oninput="renderPesertaTable()" placeholder="Cari nama atau divisi peserta..."
+                            <input type="text" id="admin-search-peserta" oninput="renderPesertaTable()" placeholder="Filter nama atau divisi..."
                                 class="w-full pl-9 pr-4 py-2.5 rounded-[14px] bg-white/85 border border-slate-200 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ios-blue">
                         </div>
                         <select id="admin-filter-paket" onchange="renderPesertaTable()"
                             class="px-3.5 py-2.5 rounded-[14px] bg-white/85 border border-slate-200 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ios-blue">
                             <option value="ALL">Semua Paket MCU</option>
+                            <option value="Paket 1">Paket 1</option>
+                            <option value="Paket 1 + EKG">Paket 1 + EKG</option>
+                            <option value="Paket 2">Paket 2</option>
+                            <option value="Paket 2 + EKG">Paket 2 + EKG</option>
+                            <option value="Masa Kerja (<1 Tahun)">Masa Kerja (&lt;1 Tahun)</option>
                         </select>
                     </div>
 
@@ -605,7 +569,7 @@
                                 <tr class="bg-slate-900/5 border-b border-slate-200/70 text-[11px] font-bold text-slate-600 uppercase tracking-wider">
                                     <th class="py-3 px-4">Nama & Divisi</th>
                                     <th class="py-3 px-4">Paket MCU</th>
-                                    <th class="py-3 px-4">Tanggal & Jam</th>
+                                    <th class="py-3 px-4">Jadwal & Jam</th>
                                     <th class="py-3 px-4 text-right">Aksi</th>
                                 </tr>
                             </thead>
@@ -615,179 +579,129 @@
                 </div>
             </div>
 
-            <!-- TAB 2: KELOLA MASTER PAKET MCU -->
-            <div id="admin-tab-paket" class="hidden space-y-5">
-                <div class="ios-glass rounded-[26px] p-5 sm:p-6">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-                        <div>
-                            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Pengaturan Paket Pemeriksaan & Panduan Persiapan</h2>
-                            <p class="text-xs text-slate-500">Perubahan akan langsung muncul di halaman depan maupun kartu hasil pencarian karyawan.</p>
-                        </div>
-                        <button type="button" onclick="addNewPaket()"
-                            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-ios-blue hover:bg-sky-600 text-white text-xs font-bold shadow-sm transition-all w-fit">
-                            <i data-lucide="plus" class="w-4 h-4"></i>
-                            <span>Tambah Paket Baru</span>
-                        </button>
-                    </div>
-
-                    <div id="admin-paket-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-                </div>
-            </div>
-
-            <!-- TAB 3: PENGATURAN COUNTDOWN & POSTER CAROUSEL -->
-            <div id="admin-tab-pengaturan" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <!-- Pengaturan Countdown -->
+            <!-- TAB 2: COUNTDOWN (mcu_settings) & POSTER (mcu_posters + storage) -->
+            <div id="admin-tab-pengaturan" class="hidden grid-cols-1 lg:grid-cols-2 gap-6">
                 <div class="ios-glass rounded-[26px] p-5 sm:p-6">
                     <div class="flex items-center gap-2.5 mb-4">
                         <div class="w-9 h-9 rounded-xl bg-ios-blue/15 text-ios-blue flex items-center justify-center">
                             <i data-lucide="timer" class="w-4 h-4"></i>
                         </div>
                         <div>
-                            <h2 class="text-base font-extrabold text-slate-900">Hitung Mundur (Countdown) MCU</h2>
-                            <p class="text-xs text-slate-500">Atur target waktu hitung mundur di halaman publik.</p>
+                            <h2 class="text-base font-extrabold text-slate-900">Countdown Bersama (mcu_settings)</h2>
+                            <p class="text-xs text-slate-500">Tersimpan pada key <code>countdown_target</code> di Supabase.</p>
                         </div>
                     </div>
 
-                    <form onsubmit="saveCountdownConfig(event)" class="space-y-4">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Label Keterangan Jadwal</label>
-                            <input type="text" id="cfg-cd-label" placeholder="Contoh: Menuju Pelaksanaan MCU Tahap 1"
-                                class="w-full px-3.5 py-2.5 rounded-[14px] bg-white/90 border border-slate-200 text-sm font-medium">
-                        </div>
+                    <form onsubmit="saveCountdownToSupabase(event)" class="space-y-4">
                         <div>
                             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Tanggal & Waktu Target MCU</label>
-                            <input type="datetime-local" id="cfg-cd-datetime" required
+                            <input type="datetime-local" id="admin-countdown-input" required
                                 class="w-full px-3.5 py-2.5 rounded-[14px] bg-white/90 border border-slate-200 text-sm font-medium">
                         </div>
                         <button type="submit"
                             class="px-6 py-3 rounded-full bg-ios-blue hover:bg-sky-600 text-white text-xs font-bold shadow-md transition-all">
-                            Simpan Pengaturan Countdown
+                            Simpan Countdown ke Supabase
                         </button>
                     </form>
                 </div>
 
-                <!-- Pengaturan Slide Poster Informasi -->
                 <div class="ios-glass rounded-[26px] p-5 sm:p-6 space-y-4">
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-9 h-9 rounded-xl bg-ios-indigo/15 text-ios-indigo flex items-center justify-center">
-                                <i data-lucide="image" class="w-4 h-4"></i>
-                            </div>
-                            <div>
-                                <h2 class="text-base font-extrabold text-slate-900">Kelola Slide Poster Informasi</h2>
-                                <p class="text-xs text-slate-500">Tambah atau hapus poster di carousel halaman depan.</p>
-                            </div>
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-ios-indigo/15 text-ios-indigo flex items-center justify-center">
+                            <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-base font-extrabold text-slate-900">Upload Poster ke Storage & mcu_posters</h2>
+                            <p class="text-xs text-slate-500">Mengunggah gambar ke bucket <code>mcu-posters</code> & menyinkronkan lewat <code>replace_mcu_posters</code>.</p>
                         </div>
                     </div>
 
-                    <form onsubmit="addPosterSlide(event)" class="space-y-2.5 bg-white/70 p-3.5 rounded-2xl border border-slate-200/80">
-                        <input type="text" id="poster-title-input" required placeholder="Judul Slide (misal: Alur Registrasi MCU)"
+                    <form onsubmit="addPosterToSupabase(event)" class="space-y-2.5 bg-white/70 p-3.5 rounded-2xl border border-slate-200/80">
+                        <input type="text" id="poster-title-input" required placeholder="Judul Poster (contoh: Alur MCU 2026)"
                             class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium">
-                        <input type="text" id="poster-desc-input" required placeholder="Keterangan singkat poster..."
-                            class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium">
-                        <input type="url" id="poster-img-input" placeholder="URL Gambar Poster (Opsional, kosongkan untuk kartu info)"
+                        <input type="file" id="poster-file-input" accept="image/*" required
                             class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium">
                         <button type="submit" class="px-4 py-2 rounded-full bg-ios-indigo hover:bg-indigo-600 text-white text-xs font-bold">
-                            + Tambah Slide Poster
+                            Upload & Sinkronkan Poster
                         </button>
                     </form>
 
                     <div id="admin-poster-list" class="space-y-2 max-h-56 overflow-y-auto"></div>
                 </div>
             </div>
-
         </div>
     </div>
 
     <script>
         // =====================================================================
-        // KONFIGURASI PENYIMPANAN & SUPABASE
+        // KONFIGURASI SUPABASE SESUAI index (7).html
         // =====================================================================
-        const STORAGE_KEYS = {
-            PESERTA: 'mcu_peserta_data_v1',
-            PAKET: 'mcu_paket_config_v1',
-            COUNTDOWN: 'mcu_countdown_config_v1',
-            POSTERS: 'mcu_posters_data_v1',
-            SESSION: 'mcu_admin_session_v1'
-        };
+        const SUPABASE_URL = 'https://kwagjlngdqjlasmbbwyz.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt3YWdqbG5nZHFqbGFzbWJid3l6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4OTAwNzIsImV4cCI6MjExMjQ2NjA3Mn0.yYytkGrVPU0FEcXUFdUJZ-yFZz5WNaQduIuZB1LZcB4';
+        const ADMIN_USERNAME = 'admin';
+        const ADMIN_AUTH_EMAIL = 'admin@portal-mcu.local';
+        const DEFAULT_COUNTDOWN_ISO = '2026-12-15T07:30:00+07:00';
 
-        // Opsional: Isi kredensial Supabase Anda jika ingin autentikasi server aktif
-        const SUPABASE_URL = '';
-        const SUPABASE_ANON_KEY = '';
-        const supabaseClient = (SUPABASE_URL && SUPABASE_ANON_KEY && typeof supabase !== 'undefined')
-            ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-            : null;
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-        const DEFAULT_PAKET_CONFIG = {
-            'Paket 1': {
-                desc: 'Pemeriksaan fisik lengkap, darah rutin, urin rutin, fungsi hati (SGOT/SGPT), fungsi ginjal, profil lipid, gula darah puasa, dan rontgen thorax.',
-                persiapan: [
-                    'Puasa 10–12 jam sebelum pengambilan darah (diperbolehkan minum air putih secukupnya).',
-                    'Istirahat tidur minimal 6–8 jam pada malam sebelum pemeriksaan.',
-                    'Membawa kartu identitas (KTP / ID Card Karyawan).'
-                ]
+        const paketConfig = {
+            "Paket 1": {
+                desc: "Pemeriksaan kesehatan dasar meliputi pemeriksaan fisik dokter, darah rutin, urin rutin, fungsi hati, fungsi ginjal, gula darah, profil lipid, dan rontgen thorax.",
+                tips: ["Puasa makan dan minum manis selama 10–12 jam sebelum pengambilan darah (air putih diperbolehkan).", "Membawa kartu identitas (KTP / ID Card Karyawan) saat registrasi."]
             },
-            'Paket 2': {
-                desc: 'Cakupan Paket 1 ditambah pemeriksaan EKG (rekam jantung), audiometri (pendengaran), dan spirometri (fungsi paru).',
-                persiapan: [
-                    'Puasa 10–12 jam sebelum pengambilan darah (hanya air putih).',
-                    'Hindari paparan suara bising keras minimal 12 jam sebelum tes audiometri.',
-                    'Mengenakan pakaian yang nyaman dan mudah dilepas.'
-                ]
+            "Paket 1 + EKG": {
+                desc: "Cakupan pemeriksaan Paket 1 dilengkapi pemeriksaan elektrokardiogram (EKG) untuk memantau aktivitas kelistrikan jantung.",
+                tips: ["Puasa 10–12 jam sebelum pengambilan darah (air putih diperbolehkan).", "Hindari kafein berlebih dan olahraga berat sesaat sebelum pemeriksaan EKG."]
             },
-            'Paket 3': {
-                desc: 'Pemeriksaan komprehensif khusus termasuk treadmill test & USG abdomen lengkap.',
-                persiapan: [
-                    'Puasa 10–12 jam sebelum pemeriksaan dimulai.',
-                    'Bawa sepatu olahraga dan pakaian olahraga untuk tes treadmill.',
-                    'Tahan buang air kecil 1 jam sebelum pemeriksaan USG abdomen.'
-                ]
+            "Paket 2": {
+                desc: "Pemeriksaan lanjutan sesuai risiko kerja termasuk audiometri dan/atau spirometri beserta panel laboratorium pendukung.",
+                tips: ["Puasa 10–12 jam sebelum pengambilan darah (air putih diperbolehkan).", "Istirahat cukup minimal 6–8 jam dan hindari paparan bising sebelum audiometri."]
+            },
+            "Paket 2 + EKG": {
+                desc: "Pemeriksaan komprehensif mencakup panel Paket 2 ditambah rekam jantung EKG.",
+                tips: ["Puasa 10–12 jam sebelum pengambilan darah (air putih diperbolehkan).", "Istirahat cukup minimal 6–8 jam dan bawa ID Card Karyawan / KTP."]
+            },
+            "Masa Kerja (<1 Tahun)": {
+                desc: "Kategori karyawan dengan masa kerja kurang dari 1 tahun (telah mengikuti MCU Pra-Kerja saat proses rekrutmen).",
+                tips: ["Karyawan dengan masa kerja < 1 tahun umumnya tidak dijadwalkan ulang untuk MCU berkala periode ini kecuali ada instruksi khusus dari HSE/HR."]
             }
         };
 
-        const DEFAULT_PESERTA = [
-            { id: '1', nama: 'Ahmad Fauzi', divisi: 'HSE', gender: 'Laki-laki', paket: 'Paket 2', jadwal: 'Senin, 14 Des 2026', jam: '07.00 - 09.00 WIB (Sesi 1)' },
-            { id: '2', nama: 'Siti Nurhaliza', divisi: 'Human Resource', gender: 'Perempuan', paket: 'Paket 1', jadwal: 'Senin, 14 Des 2026', jam: '09.00 - 11.00 WIB (Sesi 2)' },
-            { id: '3', nama: 'Budi Santoso', divisi: 'Produksi', gender: 'Laki-laki', paket: 'Paket 2', jadwal: 'Selasa, 15 Des 2026', jam: '07.00 - 09.00 WIB (Sesi 1)' },
-            { id: '4', nama: 'Dewi Lestari', divisi: 'Quality Control', gender: 'Perempuan', paket: 'Paket 1', jadwal: 'Belum Dijadwalkan', jam: 'Belum Ditentukan' }
-        ];
+        let mcuData = []; // array of [name, division, gender, package, schedule, time]
+        let posterSlidesData = [];
+        let currentPosterSlide = 0;
+        let currentAuthUser = null;
+        let currentUserIsAdmin = false;
+        let sharedCountdownTarget = null;
+        let countdownTimer = null;
 
-        const DEFAULT_POSTERS = [
-            {
-                id: 'p1',
-                title: '1. Persiapan Wajib Sebelum MCU',
-                desc: 'Lakukan puasa 10–12 jam sebelum pengambilan sampel darah (hanya diperbolehkan minum air putih) dan tidur cukup minimal 6 jam.',
-                imageUrl: ''
-            },
-            {
-                id: 'p2',
-                title: '2. Alur Registrasi & Pemeriksaan di Lokasi',
-                desc: 'Hadir 15 menit sebelum sesi dimulai, lakukan registrasi dengan ID Card karyawan, ambil sampel darah & urin, lalu ikuti pemeriksaan fisik & penunjang.',
-                imageUrl: ''
-            },
-            {
-                id: 'p3',
-                title: '3. Konsumsi & Hasil Pemeriksaan',
-                desc: 'Setelah pengambilan darah puasa selesai, peserta dipersilakan menikmati sarapan yang telah disediakan panitia sebelum melanjutkan tes berikutnya.',
-                imageUrl: ''
+        // =====================================================================
+        // INISIALISASI & ROUTING
+        // =====================================================================
+        document.addEventListener('DOMContentLoaded', async () => {
+            renderPublicPaketCards();
+            startMcuCountdown();
+
+            await Promise.all([
+                loadEmployeeData(),
+                loadPostersFromSupabase(),
+                loadCountdownFromSupabase()
+            ]);
+
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            currentAuthUser = session?.user || null;
+            if (currentAuthUser) {
+                currentUserIsAdmin = await checkIsAdmin(currentAuthUser.id);
             }
-        ];
 
-        let pesertaList = [];
-        let paketConfig = {};
-        let posterSlides = [];
-        let currentPosterIndex = 0;
-        let countdownInterval = null;
+            supabaseClient.auth.onAuthStateChange(async (_event, sessionNow) => {
+                currentAuthUser = sessionNow?.user || null;
+                currentUserIsAdmin = currentAuthUser ? await checkIsAdmin(currentAuthUser.id) : false;
+                if (window.location.hash === '#admin') {
+                    navigateToView('admin');
+                }
+            });
 
-        // =====================================================================
-        // INISIALISASI APLIKASI & NAVIGASI HALAMAN (VIEW ROUTER)
-        // =====================================================================
-        document.addEventListener('DOMContentLoaded', () => {
-            loadAllData();
-            renderPublicSection();
-            startCountdownTimer();
-
-            // Cek hash URL (#admin) atau sesi aktif
             if (window.location.hash === '#admin') {
                 navigateToView('admin');
             } else {
@@ -797,210 +711,401 @@
             if (typeof lucide !== 'undefined') lucide.createIcons();
         });
 
-        function loadAllData() {
-            const savedPeserta = localStorage.getItem(STORAGE_KEYS.PESERTA);
-            pesertaList = savedPeserta ? JSON.parse(savedPeserta) : [...DEFAULT_PESERTA];
-            if (!savedPeserta) localStorage.setItem(STORAGE_KEYS.PESERTA, JSON.stringify(pesertaList));
-
-            const savedPaket = localStorage.getItem(STORAGE_KEYS.PAKET);
-            paketConfig = savedPaket ? JSON.parse(savedPaket) : JSON.parse(JSON.stringify(DEFAULT_PAKET_CONFIG));
-            if (!savedPaket) localStorage.setItem(STORAGE_KEYS.PAKET, JSON.stringify(paketConfig));
-
-            const savedPosters = localStorage.getItem(STORAGE_KEYS.POSTERS);
-            posterSlides = savedPosters ? JSON.parse(savedPosters) : [...DEFAULT_POSTERS];
-            if (!savedPosters) localStorage.setItem(STORAGE_KEYS.POSTERS, JSON.stringify(posterSlides));
-
-            const savedCd = localStorage.getItem(STORAGE_KEYS.COUNTDOWN);
-            if (!savedCd) {
-                const defaultTarget = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString().slice(0, 16);
-                localStorage.setItem(STORAGE_KEYS.COUNTDOWN, JSON.stringify({
-                    label: 'Hitung Mundur Pelaksanaan MCU',
-                    datetime: defaultTarget
-                }));
+        async function checkIsAdmin(userId) {
+            const { data, error } = await supabaseClient
+                .from('mcu_admins')
+                .select('user_id')
+                .eq('user_id', userId)
+                .maybeSingle();
+            if (error) {
+                console.warn('Pemeriksaan mcu_admins gagal:', error.message);
+                return false;
             }
+            return !!data;
         }
 
         function navigateToView(target) {
             const publicView = document.getElementById('public-portal-view');
             const loginView = document.getElementById('admin-login-view');
-            const dashboardView = document.getElementById('admin-dashboard-view');
+            const dashView = document.getElementById('admin-dashboard-view');
 
             publicView.classList.add('hidden');
             loginView.classList.add('hidden');
-            dashboardView.classList.add('hidden');
+            dashView.classList.add('hidden');
 
             if (target === 'public') {
                 history.replaceState(null, '', window.location.pathname);
                 publicView.classList.remove('hidden');
-                renderPublicSection();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
             } else if (target === 'admin') {
                 history.replaceState(null, '', '#admin');
-                const session = sessionStorage.getItem(STORAGE_KEYS.SESSION);
-                if (session) {
-                    const user = JSON.parse(session);
-                    document.getElementById('admin-user-email').textContent = user.email;
-                    dashboardView.classList.remove('hidden');
+                if (currentAuthUser) {
+                    document.getElementById('admin-user-email').textContent = currentAuthUser.email || ADMIN_AUTH_EMAIL;
+                    document.getElementById('admin-role-badge').textContent = currentUserIsAdmin ? 'ADMIN VERIFIED' : 'AUTHENTICATED';
+                    dashView.classList.remove('hidden');
                     refreshDashboardUI();
                 } else {
                     loginView.classList.remove('hidden');
                 }
-                window.scrollTo({ top: 0, behavior: 'smooth' });
             }
-
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
         // =====================================================================
-        // LOGIKA PORTAL PUBLIK (COUNTDOWN, POSTER, PENCARIAN, PAKET)
+        // QUERIES SUPABASE (mcu_employees, mcu_posters, mcu_settings)
         // =====================================================================
-        function renderPublicSection() {
+        async function loadEmployeeData() {
+            const { data, error } = await supabaseClient
+                .from('mcu_employees')
+                .select('name,division,gender,package,schedule,time')
+                .order('name', { ascending: true });
+
+            if (error) {
+                console.error('Gagal mengambil data mcu_employees:', error);
+                showToast('Gagal memuat data karyawan dari Supabase.');
+                return;
+            }
+
+            mcuData = (data || []).map(r => [
+                r.name || '',
+                r.division || '-',
+                r.gender || '-',
+                r.package || 'Paket 1',
+                r.schedule || 'Belum Dijadwalkan',
+                r.time || 'Belum Ditentukan'
+            ]);
+
+            if (!document.getElementById('admin-dashboard-view').classList.contains('hidden')) {
+                refreshDashboardUI();
+            }
+            const q = document.getElementById('search-input')?.value;
+            if (q && q.trim()) handlePublicSearch(q);
+        }
+
+        async function saveEmployeesToSupabase(rows) {
+            const payload = rows.map(r => ({
+                name: String(r[0] || '').trim(),
+                division: String(r[1] || '-').trim(),
+                gender: String(r[2] || '-').trim(),
+                package: String(r[3] || 'Paket 1').trim(),
+                schedule: String(r[4] || 'Belum Dijadwalkan').trim(),
+                time: String(r[5] || 'Belum Ditentukan').trim()
+            }));
+
+            const { error } = await supabaseClient.rpc('replace_mcu_employees', { p_rows: payload });
+            if (error) throw error;
+            await loadEmployeeData();
+        }
+
+        async function loadPostersFromSupabase() {
+            const { data, error } = await supabaseClient
+                .from('mcu_posters')
+                .select('id,title,short_label,image_path,image_url,sort_order')
+                .order('sort_order', { ascending: true });
+
+            if (error) {
+                console.warn('Gagal memuat mcu_posters:', error.message);
+                return;
+            }
+
+            posterSlidesData = (data || []).map((r, i) => ({
+                id: r.id,
+                title: r.title || `Poster MCU ${i + 1}`,
+                shortLabel: r.short_label || `${i + 1}. Poster`,
+                path: r.image_path,
+                src: r.image_url,
+                sort_order: r.sort_order ?? (i + 1)
+            }));
+            currentPosterSlide = 0;
             renderPosterCarousel();
-            renderPublicPaketCards();
-            const currentQuery = document.getElementById('search-input').value;
-            if (currentQuery && currentQuery.trim()) {
-                handlePublicSearch(currentQuery);
+            renderAdminPosterList();
+        }
+
+        async function loadCountdownFromSupabase() {
+            const { data, error } = await supabaseClient
+                .from('mcu_settings')
+                .select('value')
+                .eq('key', 'countdown_target')
+                .maybeSingle();
+
+            if (error) {
+                console.warn('Gagal memuat mcu_settings:', error.message);
+                return;
+            }
+            if (data?.value) {
+                sharedCountdownTarget = data.value;
+                const dt = new Date(data.value);
+                if (!isNaN(dt.getTime())) {
+                    const localIso = new Date(dt.getTime() - dt.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+                    const input = document.getElementById('admin-countdown-input');
+                    if (input) input.value = localIso;
+                }
+                startMcuCountdown();
             }
         }
 
-        function startCountdownTimer() {
-            if (countdownInterval) clearInterval(countdownInterval);
+        async function saveCountdownToSupabase(e) {
+            e.preventDefault();
+            const rawVal = document.getElementById('admin-countdown-input').value;
+            if (!rawVal) return;
+            const value = new Date(rawVal).toISOString();
 
-            const updateClock = () => {
-                const savedCd = JSON.parse(localStorage.getItem(STORAGE_KEYS.COUNTDOWN) || '{}');
-                document.getElementById('countdown-label').textContent = savedCd.label || 'Hitung Mundur Pelaksanaan MCU';
+            const { error } = await supabaseClient
+                .from('mcu_settings')
+                .upsert({ key: 'countdown_target', value }, { onConflict: 'key' });
 
-                const targetTime = savedCd.datetime ? new Date(savedCd.datetime).getTime() : Date.now();
-                const diff = Math.max(0, targetTime - Date.now());
+            if (error) {
+                showToast('Gagal menyimpan countdown: ' + error.message);
+                return;
+            }
+            sharedCountdownTarget = value;
+            startMcuCountdown();
+            showToast('Countdown berhasil disimpan ke mcu_settings.');
+        }
 
-                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-                const minutes = Math.floor((diff / 1000 / 60) % 60);
-                const seconds = Math.floor((diff / 1000) % 60);
+        async function addPosterToSupabase(e) {
+            e.preventDefault();
+            const title = document.getElementById('poster-title-input').value.trim();
+            const fileInput = document.getElementById('poster-file-input');
+            const file = fileInput.files?.[0];
+            if (!title || !file) return;
 
-                document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
-                document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
-                document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
-                document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+            try {
+                const id = 'poster_' + Date.now();
+                const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+                const path = `${id}.${ext}`;
+
+                const { error: uploadError } = await supabaseClient.storage
+                    .from('mcu-posters')
+                    .upload(path, file, { upsert: true, contentType: file.type || 'image/jpeg' });
+
+                if (uploadError) throw uploadError;
+
+                const publicUrl = supabaseClient.storage
+                    .from('mcu-posters')
+                    .getPublicUrl(path).data.publicUrl;
+
+                const nextSlides = [
+                    ...posterSlidesData,
+                    {
+                        id,
+                        title,
+                        short_label: `${posterSlidesData.length + 1}. ${title}`,
+                        image_path: path,
+                        image_url: publicUrl,
+                        sort_order: posterSlidesData.length + 1
+                    }
+                ];
+
+                const payload = nextSlides.map((s, idx) => ({
+                    id: s.id,
+                    title: s.title,
+                    short_label: s.short_label || s.shortLabel || `${idx + 1}. Poster`,
+                    image_path: s.image_path || s.path,
+                    image_url: s.image_url || s.src,
+                    sort_order: idx + 1
+                }));
+
+                const { error: rpcError } = await supabaseClient.rpc('replace_mcu_posters', { p_rows: payload });
+                if (rpcError) throw rpcError;
+
+                e.target.reset();
+                await loadPostersFromSupabase();
+                refreshDashboardUI();
+                showToast('Poster berhasil diunggah & disinkronkan ke Supabase.');
+            } catch (err) {
+                console.error(err);
+                showToast('Upload poster gagal: ' + (err.message || err));
+            }
+        }
+
+        async function deletePosterFromSupabase(id) {
+            if (!confirm('Hapus poster ini dari Supabase?')) return;
+            try {
+                const remaining = posterSlidesData
+                    .filter(s => String(s.id) !== String(id))
+                    .map((s, idx) => ({
+                        id: s.id,
+                        title: s.title,
+                        short_label: s.shortLabel || `${idx + 1}. Poster`,
+                        image_path: s.path,
+                        image_url: s.src,
+                        sort_order: idx + 1
+                    }));
+
+                const { error } = await supabaseClient.rpc('replace_mcu_posters', { p_rows: remaining });
+                if (error) throw error;
+
+                await loadPostersFromSupabase();
+                refreshDashboardUI();
+                showToast('Poster dihapus dari mcu_posters.');
+            } catch (err) {
+                showToast('Gagal menghapus poster: ' + (err.message || err));
+            }
+        }
+
+        // =====================================================================
+        // LOGIN & LOGOUT SUPABASE
+        // =====================================================================
+        async function handleAdminLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('login-username').value.trim().toLowerCase();
+            const password = document.getElementById('login-password').value;
+            const errBox = document.getElementById('login-error-box');
+            const errText = document.getElementById('login-error-text');
+            errBox.classList.add('hidden');
+
+            const emailToUse = username.includes('@') ? username : ADMIN_AUTH_EMAIL;
+            const { data, error } = await supabaseClient.auth.signInWithPassword({
+                email: emailToUse,
+                password
+            });
+
+            if (error) {
+                errText.textContent = 'Username atau password tidak sesuai. Pastikan akun admin sudah dibuat di Supabase.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            currentAuthUser = data.user;
+            currentUserIsAdmin = await checkIsAdmin(currentAuthUser.id);
+            navigateToView('admin');
+            showToast('Login admin Supabase berhasil.');
+        }
+
+        async function handleAdminLogout() {
+            await supabaseClient.auth.signOut();
+            currentAuthUser = null;
+            currentUserIsAdmin = false;
+            navigateToView('admin');
+            showToast('Anda telah keluar dari sesi admin.');
+        }
+
+        function togglePasswordVisibility() {
+            const input = document.getElementById('login-password');
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        // =====================================================================
+        // COUNTDOWN, POSTER & PENCARIAN PUBLIK
+        // =====================================================================
+        function startMcuCountdown() {
+            if (countdownTimer) clearInterval(countdownTimer);
+            const targetDate = sharedCountdownTarget ? new Date(sharedCountdownTarget) : new Date(DEFAULT_COUNTDOWN_ISO);
+
+            const tick = () => {
+                const diff = Math.max(0, targetDate.getTime() - Date.now());
+                document.getElementById('cd-days').textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+                document.getElementById('cd-hours').textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+                document.getElementById('cd-minutes').textContent = String(Math.floor((diff / 1000 / 60) % 60)).padStart(2, '0');
+                document.getElementById('cd-seconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
             };
 
-            updateClock();
-            countdownInterval = setInterval(updateClock, 1000);
+            tick();
+            countdownTimer = setInterval(tick, 1000);
         }
 
         function renderPosterCarousel() {
             const track = document.getElementById('poster-carousel-track');
             const dots = document.getElementById('poster-carousel-dots');
-            if (!posterSlides.length) {
-                track.innerHTML = `<div class="p-8 text-center text-xs text-slate-400">Belum ada poster informasi.</div>`;
+            const caption = document.getElementById('poster-caption');
+
+            if (!posterSlidesData.length) {
+                track.innerHTML = `<div class="p-8 text-center text-xs text-slate-400">Belum ada poster di tabel mcu_posters.</div>`;
                 dots.innerHTML = '';
                 return;
             }
-            if (currentPosterIndex >= posterSlides.length) currentPosterIndex = 0;
-            const slide = posterSlides[currentPosterIndex];
+            if (currentPosterSlide >= posterSlidesData.length) currentPosterSlide = 0;
+            const slide = posterSlidesData[currentPosterSlide];
+            if (caption) caption.textContent = slide.title || 'Poster Informasi MCU';
 
-            if (slide.imageUrl) {
-                track.innerHTML = `
-                    <div class="relative w-full h-64 sm:h-80 bg-slate-900">
-                        <img src="${escapeHtml(slide.imageUrl)}" alt="${escapeHtml(slide.title)}" class="w-full h-full object-contain">
-                        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-900/60 to-transparent p-4 sm:p-6 text-white">
-                            <h3 class="font-bold text-sm sm:text-base">${escapeHtml(slide.title)}</h3>
-                            <p class="text-xs text-slate-200 mt-0.5">${escapeHtml(slide.desc)}</p>
-                        </div>
-                    </div>
-                `;
-            } else {
-                track.innerHTML = `
-                    <div class="p-6 sm:p-9 bg-gradient-to-br from-sky-500/10 via-white/70 to-teal-500/10 min-h-[210px] sm:min-h-[240px] flex flex-col justify-center">
-                        <span class="inline-flex w-fit px-3 py-1 rounded-full bg-ios-blue/15 text-ios-blue text-[11px] font-bold mb-3">
-                            Info ${currentPosterIndex + 1} dari ${posterSlides.length}
-                        </span>
-                        <h3 class="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight mb-2">${escapeHtml(slide.title)}</h3>
-                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl">${escapeHtml(slide.desc)}</p>
-                    </div>
-                `;
-            }
+            track.innerHTML = `
+                <div class="relative w-full h-64 sm:h-80 bg-slate-900/90 flex items-center justify-center">
+                    <img src="${escapeHtml(slide.src)}" alt="${escapeHtml(slide.title)}" class="w-full h-full object-contain">
+                </div>
+            `;
 
-            dots.innerHTML = posterSlides.map((_, idx) => `
+            dots.innerHTML = posterSlidesData.map((_, idx) => `
                 <button type="button" onclick="goToPosterSlide(${idx})"
-                    class="h-2 rounded-full transition-all ${idx === currentPosterIndex ? 'w-6 bg-ios-blue' : 'w-2 bg-slate-300 hover:bg-slate-400'}">
+                    class="h-2 rounded-full transition-all ${idx === currentPosterSlide ? 'w-6 bg-ios-blue' : 'w-2 bg-slate-300 hover:bg-slate-400'}">
                 </button>
             `).join('');
         }
 
         function prevPosterSlide() {
-            if (!posterSlides.length) return;
-            currentPosterIndex = (currentPosterIndex - 1 + posterSlides.length) % posterSlides.length;
+            if (!posterSlidesData.length) return;
+            currentPosterSlide = (currentPosterSlide - 1 + posterSlidesData.length) % posterSlidesData.length;
             renderPosterCarousel();
         }
 
         function nextPosterSlide() {
-            if (!posterSlides.length) return;
-            currentPosterIndex = (currentPosterIndex + 1) % posterSlides.length;
+            if (!posterSlidesData.length) return;
+            currentPosterSlide = (currentPosterSlide + 1) % posterSlidesData.length;
             renderPosterCarousel();
         }
 
         function goToPosterSlide(idx) {
-            currentPosterIndex = idx;
+            currentPosterSlide = idx;
             renderPosterCarousel();
         }
 
         function handlePublicSearch(query) {
-            const cleanQuery = (query || '').trim().toLowerCase();
+            const q = (query || '').trim().toLowerCase();
             const clearBtn = document.getElementById('clear-search-btn');
             const dropdown = document.getElementById('autocomplete-dropdown');
-            const resultContainer = document.getElementById('search-result-container');
+            const container = document.getElementById('search-result-container');
 
-            if (!cleanQuery) {
+            if (!q) {
                 clearBtn.classList.add('hidden');
                 dropdown.classList.add('hidden');
-                resultContainer.innerHTML = '';
+                container.innerHTML = '';
                 return;
             }
 
             clearBtn.classList.remove('hidden');
-            const matches = pesertaList.filter(p =>
-                p.nama.toLowerCase().includes(cleanQuery) ||
-                p.divisi.toLowerCase().includes(cleanQuery)
+            const matches = mcuData.filter(emp =>
+                String(emp[0] || '').toLowerCase().includes(q) ||
+                String(emp[1] || '').toLowerCase().includes(q)
             );
 
-            if (matches.length === 0) {
+            if (!matches.length) {
                 dropdown.classList.add('hidden');
-                resultContainer.innerHTML = `
+                container.innerHTML = `
                     <div class="rounded-[22px] bg-white/80 border border-slate-200/80 p-6 text-center animate-fade-up">
-                        <p class="text-sm font-bold text-slate-800">Data peserta tidak ditemukan</p>
-                        <p class="text-xs text-slate-500 mt-1">Pastikan ejaan nama sesuai data HR atau hubungi tim HSE/HR.</p>
+                        <p class="text-sm font-bold text-slate-800">Data karyawan tidak ditemukan</p>
+                        <p class="text-xs text-slate-500 mt-1">Pastikan nama sesuai data di Supabase atau hubungi tim HSE/HR.</p>
                     </div>
                 `;
                 return;
             }
 
-            // Tampilkan daftar pilihan jika lebih dari 1 hasil
             if (matches.length > 1) {
                 dropdown.classList.remove('hidden');
-                dropdown.innerHTML = matches.slice(0, 8).map(p => `
-                    <button type="button" onclick="selectPesertaResult('${p.id}')"
-                        class="w-full px-4 py-3 text-left hover:bg-ios-blue/10 border-b border-slate-100 last:border-0 flex items-center justify-between transition-colors">
-                        <div>
-                            <div class="text-sm font-bold text-slate-900">${escapeHtml(p.nama)}</div>
-                            <div class="text-xs text-slate-500">${escapeHtml(p.divisi)}</div>
-                        </div>
-                        <span class="px-2.5 py-1 rounded-full bg-ios-blue/10 text-ios-blue text-[11px] font-bold">${escapeHtml(p.paket)}</span>
-                    </button>
-                `).join('');
+                dropdown.innerHTML = matches.slice(0, 8).map(emp => {
+                    const realIdx = mcuData.indexOf(emp);
+                    return `
+                        <button type="button" onclick="selectPublicEmployee(${realIdx})"
+                            class="w-full px-4 py-3 text-left hover:bg-ios-blue/10 border-b border-slate-100 last:border-0 flex items-center justify-between transition-colors">
+                            <div>
+                                <div class="text-sm font-bold text-slate-900">${escapeHtml(emp[0])}</div>
+                                <div class="text-xs text-slate-500">${escapeHtml(emp[1])}</div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-ios-blue/10 text-ios-blue text-[11px] font-bold">${escapeHtml(emp[3])}</span>
+                        </button>
+                    `;
+                }).join('');
             } else {
                 dropdown.classList.add('hidden');
             }
 
-            renderPesertaDetailCard(matches[0]);
+            renderEmployeeDetailCard(matches[0]);
         }
 
-        function selectPesertaResult(id) {
-            const person = pesertaList.find(p => String(p.id) === String(id));
-            if (!person) return;
-            document.getElementById('search-input').value = person.nama;
+        function selectPublicEmployee(idx) {
+            const emp = mcuData[idx];
+            if (!emp) return;
+            document.getElementById('search-input').value = emp[0];
             document.getElementById('autocomplete-dropdown').classList.add('hidden');
-            renderPesertaDetailCard(person);
+            renderEmployeeDetailCard(emp);
         }
 
         function clearPublicSearch() {
@@ -1008,54 +1113,49 @@
             handlePublicSearch('');
         }
 
-        function renderPesertaDetailCard(person) {
-            const container = document.getElementById('search-result-container');
-            const pkg = paketConfig[person.paket] || {
-                desc: 'Pemeriksaan kesehatan kerja standar perusahaan.',
-                persiapan: ['Puasa 10–12 jam sebelum pemeriksaan.', 'Membawa kartu identitas.']
+        function renderEmployeeDetailCard(emp) {
+            const [nama, divisi, gender, paket, jadwal, jam] = emp;
+            const pkgInfo = paketConfig[paket] || {
+                desc: "Paket pemeriksaan kesehatan berkala sesuai ketentuan perusahaan.",
+                tips: ["Pastikan istirahat cukup dan membawa kartu identitas karyawan saat hari pelaksanaan."]
             };
-            const isScheduled = person.jadwal && person.jadwal !== 'Belum Dijadwalkan';
 
-            container.innerHTML = `
+            document.getElementById('search-result-container').innerHTML = `
                 <div class="rounded-[26px] bg-white/95 border border-slate-200/90 shadow-lg p-5 sm:p-7 animate-fade-up space-y-5">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
                         <div>
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-ios-blue">Kartu Jadwal Peserta</span>
-                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">${escapeHtml(person.nama)}</h3>
-                            <p class="text-xs sm:text-sm text-slate-500 font-medium">${escapeHtml(person.divisi)} • ${escapeHtml(person.gender || '-')}</p>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-ios-blue">Detail Jadwal MCU</span>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">${escapeHtml(nama)}</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 font-medium">${escapeHtml(divisi)} • ${escapeHtml(gender)}</p>
                         </div>
                         <span class="w-fit px-4 py-1.5 rounded-full bg-ios-blue text-white text-xs sm:text-sm font-extrabold shadow-sm">
-                            ${escapeHtml(person.paket)}
+                            ${escapeHtml(paket)}
                         </span>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <div class="rounded-2xl bg-slate-50 border border-slate-200/70 p-4">
-                            <span class="text-[11px] font-bold text-slate-400 uppercase block mb-1">Tanggal Pelaksanaan</span>
-                            <span class="text-sm sm:text-base font-extrabold ${isScheduled ? 'text-slate-900' : 'text-amber-600'}">
-                                ${escapeHtml(person.jadwal)}
-                            </span>
+                            <span class="text-[11px] font-bold text-slate-400 uppercase block mb-1">Tanggal Jadwal</span>
+                            <span class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(jadwal)}</span>
                         </div>
                         <div class="rounded-2xl bg-slate-50 border border-slate-200/70 p-4">
-                            <span class="text-[11px] font-bold text-slate-400 uppercase block mb-1">Sesi / Waktu</span>
-                            <span class="text-sm sm:text-base font-extrabold text-slate-900">
-                                ${escapeHtml(person.jam)}
-                            </span>
+                            <span class="text-[11px] font-bold text-slate-400 uppercase block mb-1">Sesi / Jam</span>
+                            <span class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(jam)}</span>
                         </div>
                     </div>
 
-                    <div class="rounded-2xl bg-sky-50/70 border border-sky-200/70 p-4 space-y-2">
-                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-900">Cakupan ${escapeHtml(person.paket)}</h4>
-                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(pkg.desc)}</p>
+                    <div class="rounded-2xl bg-sky-50/70 border border-sky-200/70 p-4 space-y-1.5">
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-900">Cakupan ${escapeHtml(paket)}</h4>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(pkgInfo.desc)}</p>
                     </div>
 
-                    <div class="space-y-2">
-                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Panduan Persiapan Wajib</h4>
+                    <div class="space-y-1.5">
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Persiapan Peserta</h4>
                         <ul class="space-y-1.5">
-                            ${(pkg.persiapan || []).map(item => `
+                            ${pkgInfo.tips.map(t => `
                                 <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-600">
                                     <span class="w-1.5 h-1.5 rounded-full bg-ios-green mt-2 shrink-0"></span>
-                                    <span>${escapeHtml(item)}</span>
+                                    <span>${escapeHtml(t)}</span>
                                 </li>
                             `).join('')}
                         </ul>
@@ -1066,23 +1166,18 @@
 
         function renderPublicPaketCards() {
             const container = document.getElementById('public-paket-cards');
-            container.innerHTML = Object.entries(paketConfig).map(([namaPaket, detail]) => `
+            container.innerHTML = Object.entries(paketConfig).map(([namaPaket, info]) => `
                 <div class="rounded-[22px] bg-white/80 border border-white/95 p-5 shadow-xs flex flex-col justify-between space-y-4">
                     <div>
                         <span class="inline-block px-3 py-1 rounded-full bg-ios-indigo/10 text-ios-indigo text-xs font-extrabold mb-3">
                             ${escapeHtml(namaPaket)}
                         </span>
-                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3">${escapeHtml(detail.desc)}</p>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(info.desc)}</p>
                     </div>
                     <div class="pt-3 border-t border-slate-200/70">
                         <span class="text-[11px] font-bold text-slate-500 uppercase block mb-1.5">Persiapan:</span>
                         <ul class="space-y-1">
-                            ${(detail.persiapan || []).map(p => `
-                                <li class="text-xs text-slate-600 flex items-start gap-1.5">
-                                    <span class="text-ios-blue font-bold">•</span>
-                                    <span>${escapeHtml(p)}</span>
-                                </li>
-                            `).join('')}
+                            ${info.tips.map(t => `<li class="text-xs text-slate-600">• ${escapeHtml(t)}</li>`).join('')}
                         </ul>
                     </div>
                 </div>
@@ -1090,338 +1185,172 @@
         }
 
         // =====================================================================
-        // LOGIKA LOGIN & DASHBOARD ADMIN
+        // DASHBOARD ADMIN CRUD (mcu_employees)
         // =====================================================================
-        async function handleAdminLogin(e) {
-            e.preventDefault();
-            const email = document.getElementById('login-email').value.trim();
-            const password = document.getElementById('login-password').value;
-            const errBox = document.getElementById('login-error-box');
-            const errText = document.getElementById('login-error-text');
-
-            errBox.classList.add('hidden');
-
-            if (supabaseClient) {
-                const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-                if (error) {
-                    errText.textContent = error.message || 'Login gagal. Periksa email dan kata sandi.';
-                    errBox.classList.remove('hidden');
-                    return;
-                }
-                sessionStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify({ email: data.user.email }));
-                navigateToView('admin');
-                showToast('Berhasil masuk sebagai Administrator.');
-                return;
-            }
-
-            if ((email === 'admin@mcu.id' || email === 'admin') && password === 'admin123') {
-                sessionStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify({ email: 'admin@mcu.id' }));
-                navigateToView('admin');
-                showToast('Selamat datang di Dashboard Admin MCU.');
-            } else {
-                errText.textContent = 'Email atau kata sandi tidak valid.';
-                errBox.classList.remove('hidden');
-            }
-        }
-
-        async function handleAdminLogout() {
-            if (supabaseClient) await supabaseClient.auth.signOut();
-            sessionStorage.removeItem(STORAGE_KEYS.SESSION);
-            navigateToView('admin');
-            showToast('Anda telah keluar dari sesi Admin.');
-        }
-
-        function togglePasswordVisibility() {
-            const input = document.getElementById('login-password');
-            input.type = input.type === 'password' ? 'text' : 'password';
-        }
-
-        function switchAdminTab(tabName) {
-            ['peserta', 'paket', 'pengaturan'].forEach(t => {
-                const tabEl = document.getElementById(`admin-tab-${t}`);
-                const btnEl = document.getElementById(`tab-btn-${t}`);
-                if (t === tabName) {
-                    tabEl.classList.remove('hidden');
-                    btnEl.className = 'px-4 py-2.5 rounded-[14px] text-xs sm:text-sm font-bold bg-ios-blue text-white shadow-sm transition-all flex items-center gap-2';
-                } else {
-                    tabEl.classList.add('hidden');
-                    btnEl.className = 'px-4 py-2.5 rounded-[14px] text-xs sm:text-sm font-bold text-slate-600 hover:bg-white/70 transition-all flex items-center gap-2';
-                }
+        function switchAdminTab(tab) {
+            ['peserta', 'pengaturan'].forEach(t => {
+                document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tab);
+                document.getElementById(`tab-btn-${t}`).className = t === tab
+                    ? 'px-4 py-2.5 rounded-[14px] text-xs sm:text-sm font-bold bg-ios-blue text-white shadow-sm transition-all flex items-center gap-2'
+                    : 'px-4 py-2.5 rounded-[14px] text-xs sm:text-sm font-bold text-slate-600 hover:bg-white/70 transition-all flex items-center gap-2';
             });
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
         function refreshDashboardUI() {
-            const total = pesertaList.length;
-            const scheduled = pesertaList.filter(p => p.jadwal && p.jadwal !== 'Belum Dijadwalkan').length;
+            const total = mcuData.length;
+            const scheduled = mcuData.filter(r => r[4] && r[4] !== 'Belum Dijadwalkan').length;
             document.getElementById('stat-total').textContent = total;
             document.getElementById('stat-scheduled').textContent = scheduled;
             document.getElementById('stat-unscheduled').textContent = total - scheduled;
-            document.getElementById('stat-packages').textContent = Object.keys(paketConfig).length;
+            document.getElementById('stat-posters').textContent = posterSlidesData.length;
 
-            populatePaketDropdowns();
             renderPesertaTable();
-            renderPaketEditor();
             renderAdminPosterList();
-
-            const savedCd = JSON.parse(localStorage.getItem(STORAGE_KEYS.COUNTDOWN) || '{}');
-            document.getElementById('cfg-cd-label').value = savedCd.label || '';
-            document.getElementById('cfg-cd-datetime').value = savedCd.datetime || '';
-        }
-
-        function populatePaketDropdowns() {
-            const paketNames = Object.keys(paketConfig);
-            const inputPaket = document.getElementById('input-paket');
-            const filterPaket = document.getElementById('admin-filter-paket');
-
-            inputPaket.innerHTML = paketNames.map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join('');
-            filterPaket.innerHTML = `<option value="ALL">Semua Paket MCU</option>` +
-                paketNames.map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join('');
         }
 
         function syncFormattedDate() {
             const raw = document.getElementById('input-tanggal-raw').value;
             if (!raw) return;
-            const dateObj = new Date(raw + 'T00:00:00');
-            document.getElementById('input-jadwal').value = dateObj.toLocaleDateString('id-ID', {
+            const dt = new Date(raw + 'T00:00:00');
+            document.getElementById('input-jadwal').value = dt.toLocaleDateString('id-ID', {
                 weekday: 'long', day: 'numeric', month: 'short', year: 'numeric'
             });
         }
 
-        function savePeserta(e) {
+        async function savePesertaToSupabase(e) {
             e.preventDefault();
-            const editId = document.getElementById('edit-peserta-id').value;
-            const nama = document.getElementById('input-nama').value.trim();
-            const divisi = document.getElementById('input-divisi').value.trim();
-            const gender = document.getElementById('input-gender').value;
-            const paket = document.getElementById('input-paket').value;
-            const jadwal = document.getElementById('input-jadwal').value.trim() || 'Belum Dijadwalkan';
-            const jam = document.getElementById('input-jam').value.trim() || 'Belum Ditentukan';
+            const editIdx = parseInt(document.getElementById('edit-peserta-index').value, 10);
+            const row = [
+                document.getElementById('input-nama').value.trim(),
+                document.getElementById('input-divisi').value.trim(),
+                document.getElementById('input-gender').value,
+                document.getElementById('input-paket').value,
+                document.getElementById('input-jadwal').value.trim() || 'Belum Dijadwalkan',
+                document.getElementById('input-jam').value.trim() || 'Belum Ditentukan'
+            ];
 
-            if (!nama || !divisi) return;
-
-            if (editId) {
-                const idx = pesertaList.findIndex(p => String(p.id) === String(editId));
-                if (idx !== -1) {
-                    pesertaList[idx] = { ...pesertaList[idx], nama, divisi, gender, paket, jadwal, jam };
-                    showToast(`Data "${nama}" berhasil diperbarui.`);
-                }
+            const nextData = mcuData.map(r => [...r]);
+            if (editIdx >= 0 && editIdx < nextData.length) {
+                nextData[editIdx] = row;
             } else {
-                pesertaList.unshift({
-                    id: Date.now().toString(),
-                    nama, divisi, gender, paket, jadwal, jam
-                });
-                showToast(`Peserta "${nama}" berhasil ditambahkan.`);
+                nextData.push(row);
             }
 
-            localStorage.setItem(STORAGE_KEYS.PESERTA, JSON.stringify(pesertaList));
-            resetPesertaForm();
-            refreshDashboardUI();
+            try {
+                await saveEmployeesToSupabase(nextData);
+                resetPesertaForm();
+                showToast('Data peserta tersimpan ke Supabase.');
+            } catch (err) {
+                showToast('Gagal menyimpan ke Supabase: ' + (err.message || err));
+            }
         }
 
-        function editPeserta(id) {
-            const item = pesertaList.find(p => String(p.id) === String(id));
-            if (!item) return;
-
-            document.getElementById('edit-peserta-id').value = item.id;
-            document.getElementById('input-nama').value = item.nama;
-            document.getElementById('input-divisi').value = item.divisi;
-            document.getElementById('input-gender').value = item.gender || 'Laki-laki';
-            document.getElementById('input-paket').value = item.paket;
-            document.getElementById('input-jadwal').value = item.jadwal === 'Belum Dijadwalkan' ? '' : item.jadwal;
-            document.getElementById('input-jam').value = item.jam === 'Belum Ditentukan' ? '' : item.jam;
+        function editPeserta(idx) {
+            const emp = mcuData[idx];
+            if (!emp) return;
+            document.getElementById('edit-peserta-index').value = idx;
+            document.getElementById('input-nama').value = emp[0];
+            document.getElementById('input-divisi').value = emp[1];
+            document.getElementById('input-gender').value = emp[2] || 'Laki-laki';
+            document.getElementById('input-paket').value = emp[3] || 'Paket 1';
+            document.getElementById('input-jadwal').value = emp[4] === 'Belum Dijadwalkan' ? '' : emp[4];
+            document.getElementById('input-jam').value = emp[5] === 'Belum Ditentukan' ? '' : emp[5];
 
             document.getElementById('form-peserta-title').textContent = 'Edit Data Peserta';
-            document.getElementById('save-peserta-btn').innerHTML = '<i data-lucide="check" class="w-4 h-4"></i><span>Update Perubahan</span>';
+            document.getElementById('save-peserta-btn').innerHTML = '<i data-lucide="check" class="w-4 h-4"></i><span>Update ke Supabase</span>';
             document.getElementById('cancel-edit-btn').classList.remove('hidden');
-
             document.getElementById('peserta-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
-        function deletePeserta(id) {
-            const item = pesertaList.find(p => String(p.id) === String(id));
-            if (!item || !confirm(`Hapus peserta "${item.nama}" dari daftar MCU?`)) return;
-
-            pesertaList = pesertaList.filter(p => String(p.id) !== String(id));
-            localStorage.setItem(STORAGE_KEYS.PESERTA, JSON.stringify(pesertaList));
-            refreshDashboardUI();
-            showToast(`Peserta "${item.nama}" dihapus.`);
+        async function deletePeserta(idx) {
+            const emp = mcuData[idx];
+            if (!emp || !confirm(`Hapus "${emp[0]}" dari mcu_employees?`)) return;
+            const nextData = mcuData.filter((_, i) => i !== idx);
+            try {
+                await saveEmployeesToSupabase(nextData);
+                showToast(`"${emp[0]}" dihapus dari Supabase.`);
+            } catch (err) {
+                showToast('Gagal menghapus data: ' + (err.message || err));
+            }
         }
 
         function resetPesertaForm() {
             document.getElementById('peserta-form').reset();
-            document.getElementById('edit-peserta-id').value = '';
+            document.getElementById('edit-peserta-index').value = '-1';
             document.getElementById('form-peserta-title').textContent = 'Tambah Peserta MCU';
-            document.getElementById('save-peserta-btn').innerHTML = '<i data-lucide="save" class="w-4 h-4"></i><span>Simpan Peserta</span>';
+            document.getElementById('save-peserta-btn').innerHTML = '<i data-lucide="save" class="w-4 h-4"></i><span>Simpan ke Supabase</span>';
             document.getElementById('cancel-edit-btn').classList.add('hidden');
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
         function renderPesertaTable() {
             const tbody = document.getElementById('admin-peserta-tbody');
-            const query = (document.getElementById('admin-search-peserta').value || '').toLowerCase();
-            const paketFilter = document.getElementById('admin-filter-paket').value;
+            const q = (document.getElementById('admin-search-peserta')?.value || '').toLowerCase();
+            const pkg = document.getElementById('admin-filter-paket')?.value || 'ALL';
 
-            const filtered = pesertaList.filter(p => {
-                const matchText = p.nama.toLowerCase().includes(query) || p.divisi.toLowerCase().includes(query);
-                const matchPaket = paketFilter === 'ALL' || p.paket === paketFilter;
-                return matchText && matchPaket;
-            });
+            const rowsWithIdx = mcuData
+                .map((row, idx) => ({ row, idx }))
+                .filter(({ row }) => {
+                    const matchText = String(row[0] || '').toLowerCase().includes(q) || String(row[1] || '').toLowerCase().includes(q);
+                    const matchPkg = pkg === 'ALL' || (row[3] || '').trim() === pkg;
+                    return matchText && matchPkg;
+                });
 
-            if (filtered.length === 0) {
+            document.getElementById('admin-count-info').textContent = `${rowsWithIdx.length} dari ${mcuData.length} karyawan (mcu_employees)`;
+
+            if (!rowsWithIdx.length) {
                 tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-slate-400">Tidak ada data peserta yang sesuai.</td></tr>`;
                 return;
             }
 
-            tbody.innerHTML = filtered.map(p => {
-                const isScheduled = p.jadwal && p.jadwal !== 'Belum Dijadwalkan';
-                return `
-                    <tr class="hover:bg-white/80 transition-colors">
-                        <td class="py-3.5 px-4">
-                            <div class="font-bold text-slate-900">${escapeHtml(p.nama)}</div>
-                            <div class="text-[11px] text-slate-500">${escapeHtml(p.divisi)} • ${escapeHtml(p.gender || '-')}</div>
-                        </td>
-                        <td class="py-3.5 px-4">
-                            <span class="inline-flex px-2.5 py-1 rounded-full text-[11px] font-bold bg-ios-blue/10 text-ios-blue border border-ios-blue/20">
-                                ${escapeHtml(p.paket)}
-                            </span>
-                        </td>
-                        <td class="py-3.5 px-4">
-                            <div class="font-semibold ${isScheduled ? 'text-slate-800' : 'text-amber-600'}">${escapeHtml(p.jadwal)}</div>
-                            <div class="text-[11px] text-slate-500">${escapeHtml(p.jam)}</div>
-                        </td>
-                        <td class="py-3.5 px-4 text-right whitespace-nowrap">
-                            <button type="button" onclick="editPeserta('${p.id}')"
-                                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-sky-50 hover:bg-ios-blue hover:text-white text-ios-blue border border-sky-200 text-xs font-bold transition-all mr-1">
-                                <i data-lucide="pencil" class="w-3 h-3"></i>
-                                <span>Edit</span>
-                            </button>
-                            <button type="button" onclick="deletePeserta('${p.id}')"
-                                class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-red-50 hover:bg-ios-red hover:text-white text-ios-red border border-red-200 transition-all" title="Hapus">
-                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                            </button>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
+            tbody.innerHTML = rowsWithIdx.map(({ row, idx }) => `
+                <tr class="hover:bg-white/80 transition-colors">
+                    <td class="py-3.5 px-4">
+                        <div class="font-bold text-slate-900">${escapeHtml(row[0])}</div>
+                        <div class="text-[11px] text-slate-500">${escapeHtml(row[1])} • ${escapeHtml(row[2])}</div>
+                    </td>
+                    <td class="py-3.5 px-4">
+                        <span class="inline-flex px-2.5 py-1 rounded-full text-[11px] font-bold bg-ios-blue/10 text-ios-blue border border-ios-blue/20">
+                            ${escapeHtml(row[3])}
+                        </span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                        <div class="font-semibold text-slate-800">${escapeHtml(row[4])}</div>
+                        <div class="text-[11px] text-slate-500">${escapeHtml(row[5])}</div>
+                    </td>
+                    <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                        <button type="button" onclick="editPeserta(${idx})"
+                            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-sky-50 hover:bg-ios-blue hover:text-white text-ios-blue border border-sky-200 text-xs font-bold transition-all mr-1">
+                            <i data-lucide="pencil" class="w-3 h-3"></i>
+                            <span>Edit</span>
+                        </button>
+                        <button type="button" onclick="deletePeserta(${idx})"
+                            class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-red-50 hover:bg-ios-red hover:text-white text-ios-red border border-red-200 transition-all" title="Hapus">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
 
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
-        // =====================================================================
-        // MASTER PAKET, COUNTDOWN & POSTER MANAGEMENT
-        // =====================================================================
-        function renderPaketEditor() {
-            const container = document.getElementById('admin-paket-list');
-            container.innerHTML = Object.entries(paketConfig).map(([namaPaket, detail]) => `
-                <div class="rounded-[22px] bg-white/80 border border-slate-200/80 p-4 sm:p-5 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="px-3 py-1 rounded-full bg-ios-indigo/10 text-ios-indigo text-xs font-extrabold">${escapeHtml(namaPaket)}</span>
-                        ${Object.keys(paketConfig).length > 1 ? `
-                            <button type="button" onclick="deletePaket('${escapeHtml(namaPaket)}')" class="text-xs text-ios-red font-semibold hover:underline">Hapus Paket</button>
-                        ` : ''}
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Deskripsi Cakupan Pemeriksaan</label>
-                        <textarea id="pkg-desc-${escapeHtml(namaPaket)}" rows="2"
-                            class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">${escapeHtml(detail.desc)}</textarea>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Panduan Persiapan (1 baris = 1 poin)</label>
-                        <textarea id="pkg-prep-${escapeHtml(namaPaket)}" rows="3"
-                            class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">${(detail.persiapan || []).join('\n')}</textarea>
-                    </div>
-                    <button type="button" onclick="savePaketDetail('${escapeHtml(namaPaket)}')"
-                        class="px-4 py-2 rounded-full bg-ios-blue hover:bg-sky-600 text-white text-xs font-bold transition-all">
-                        Simpan ${escapeHtml(namaPaket)}
-                    </button>
-                </div>
-            `).join('');
-        }
-
-        function savePaketDetail(namaPaket) {
-            const desc = document.getElementById(`pkg-desc-${namaPaket}`).value.trim();
-            const prepRaw = document.getElementById(`pkg-prep-${namaPaket}`).value;
-            const persiapan = prepRaw.split('\n').map(s => s.trim()).filter(Boolean);
-
-            paketConfig[namaPaket] = { desc, persiapan };
-            localStorage.setItem(STORAGE_KEYS.PAKET, JSON.stringify(paketConfig));
-            showToast(`Detail ${namaPaket} berhasil disimpan.`);
-        }
-
-        function addNewPaket() {
-            const nama = prompt('Masukkan nama paket baru (contoh: Paket 4 - Khusus Operator):');
-            if (!nama || !nama.trim()) return;
-            const cleanName = nama.trim();
-            if (paketConfig[cleanName]) {
-                showToast('Nama paket tersebut sudah ada.');
-                return;
-            }
-            paketConfig[cleanName] = {
-                desc: 'Pemeriksaan kesehatan kerja sesuai standar HSE.',
-                persiapan: ['Puasa 10-12 jam sebelum pemeriksaan.', 'Membawa identitas diri.']
-            };
-            localStorage.setItem(STORAGE_KEYS.PAKET, JSON.stringify(paketConfig));
-            refreshDashboardUI();
-            showToast(`Paket "${cleanName}" ditambahkan.`);
-        }
-
-        function deletePaket(namaPaket) {
-            if (!confirm(`Hapus "${namaPaket}" dari master paket?`)) return;
-            delete paketConfig[namaPaket];
-            localStorage.setItem(STORAGE_KEYS.PAKET, JSON.stringify(paketConfig));
-            refreshDashboardUI();
-            showToast(`Paket "${namaPaket}" dihapus.`);
-        }
-
-        function saveCountdownConfig(e) {
-            e.preventDefault();
-            const label = document.getElementById('cfg-cd-label').value.trim();
-            const datetime = document.getElementById('cfg-cd-datetime').value;
-            localStorage.setItem(STORAGE_KEYS.COUNTDOWN, JSON.stringify({ label, datetime }));
-            startCountdownTimer();
-            showToast('Pengaturan Countdown berhasil diperbarui.');
-        }
-
-        function addPosterSlide(e) {
-            e.preventDefault();
-            const title = document.getElementById('poster-title-input').value.trim();
-            const desc = document.getElementById('poster-desc-input').value.trim();
-            const imageUrl = document.getElementById('poster-img-input').value.trim();
-
-            posterSlides.push({
-                id: 'p_' + Date.now(),
-                title,
-                desc,
-                imageUrl
-            });
-            localStorage.setItem(STORAGE_KEYS.POSTERS, JSON.stringify(posterSlides));
-            e.target.reset();
-            renderAdminPosterList();
-            showToast('Slide poster berhasil ditambahkan.');
-        }
-
-        function deletePosterSlide(id) {
-            posterSlides = posterSlides.filter(s => s.id !== id);
-            localStorage.setItem(STORAGE_KEYS.POSTERS, JSON.stringify(posterSlides));
-            renderAdminPosterList();
-            showToast('Slide poster dihapus.');
-        }
-
         function renderAdminPosterList() {
             const container = document.getElementById('admin-poster-list');
-            if (!posterSlides.length) {
-                container.innerHTML = `<p class="text-xs text-slate-400">Belum ada slide poster.</p>`;
+            if (!container) return;
+            if (!posterSlidesData.length) {
+                container.innerHTML = `<p class="text-xs text-slate-400">Belum ada poster di mcu_posters.</p>`;
                 return;
             }
-            container.innerHTML = posterSlides.map(s => `
+            container.innerHTML = posterSlidesData.map(s => `
                 <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white/80 border border-slate-200/80">
                     <div class="min-w-0">
                         <div class="text-xs font-bold text-slate-900 truncate">${escapeHtml(s.title)}</div>
-                        <div class="text-[11px] text-slate-500 truncate">${escapeHtml(s.desc)}</div>
+                        <div class="text-[11px] text-slate-400 truncate">${escapeHtml(s.path || '')}</div>
                     </div>
-                    <button type="button" onclick="deletePosterSlide('${s.id}')" class="text-xs font-bold text-ios-red hover:underline shrink-0">
+                    <button type="button" onclick="deletePosterFromSupabase('${escapeHtml(s.id)}')" class="text-xs font-bold text-ios-red hover:underline shrink-0">
                         Hapus
                     </button>
                 </div>
@@ -1429,20 +1358,18 @@
         }
 
         function exportPesertaCSV() {
-            const headers = ['Nama', 'Divisi', 'Jenis Kelamin', 'Paket MCU', 'Tanggal Jadwal', 'Jam Sesi'];
-            const rows = pesertaList.map(p => [p.nama, p.divisi, p.gender, p.paket, p.jadwal, p.jam]);
-            const csvContent = [headers, ...rows]
-                .map(row => row.map(cell => `"${String(cell || '').replace(/"/g, '""')}"`).join(','))
+            const header = ['Nama Karyawan', 'Divisi', 'Jenis Kelamin', 'Paket MCU', 'Jadwal', 'Jam'];
+            const csv = [header, ...mcuData]
+                .map(row => row.map(c => `"${String(c || '').replace(/"/g, '""')}"`).join(','))
                 .join('\n');
-
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = `Jadwal_MCU_Karyawan_${new Date().toISOString().slice(0, 10)}.csv`;
-            link.click();
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Rekap_MCU_Supabase_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
             URL.revokeObjectURL(url);
-            showToast('File CSV berhasil diunduh.');
+            showToast('CSV berhasil diunduh.');
         }
 
         function escapeHtml(str) {
