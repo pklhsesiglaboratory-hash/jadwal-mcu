@@ -4,15 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portal Informasi & Jadwal MCU Karyawan</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Supabase JS Client -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <script>
@@ -85,8 +81,55 @@
 </head>
 <body class="text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-ios-blue selection:text-white">
 
-    <!-- Toast Notification -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL ZOOM POSTER (LIGHTBOX)                                          -->
+    <!-- ===================================================================== -->
+    <div id="poster-zoom-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-xl flex flex-col justify-between p-4 sm:p-6">
+        <div class="flex items-center justify-between gap-3 text-white max-w-6xl w-full mx-auto">
+            <div class="min-w-0">
+                <p id="zoom-poster-title" class="text-sm sm:text-base font-bold truncate">Poster MCU</p>
+                <p id="zoom-poster-counter" class="text-xs text-slate-300">1 / 1</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="togglePosterZoomScale()" id="zoom-toggle-btn"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 text-xs font-bold text-white transition-all">
+                    <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                    <span id="zoom-toggle-label">Perbesar (2x)</span>
+                </button>
+                <button type="button" onclick="closePosterZoomModal()" aria-label="Tutup zoom poster"
+                    class="w-9 h-9 rounded-full bg-white/15 hover:bg-red-500/80 text-white flex items-center justify-center transition-all">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="relative flex-grow flex items-center justify-center overflow-auto my-3 max-w-6xl w-full mx-auto">
+            <button type="button" onclick="stepZoomSlide(-1)" aria-label="Poster sebelumnya"
+                class="hidden sm:flex absolute left-2 z-10 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white items-center justify-center transition-all">
+                <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            </button>
+
+            <img
+                id="zoom-poster-img"
+                src=""
+                alt="Zoom Poster MCU"
+                onclick="togglePosterZoomScale()"
+                class="max-h-[78vh] w-auto max-w-full object-contain rounded-2xl shadow-2xl transition-transform duration-300 cursor-zoom-in select-none"
+            >
+
+            <button type="button" onclick="stepZoomSlide(1)" aria-label="Poster berikutnya"
+                class="hidden sm:flex absolute right-2 z-10 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white items-center justify-center transition-all">
+                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div class="flex sm:hidden items-center justify-center gap-3 text-white">
+            <button type="button" onclick="stepZoomSlide(-1)" class="px-4 py-2 rounded-full bg-white/15 text-xs font-bold">Sebelumnya</button>
+            <button type="button" onclick="stepZoomSlide(1)" class="px-4 py-2 rounded-full bg-white/15 text-xs font-bold">Berikutnya</button>
+        </div>
+    </div>
 
     <!-- ===================================================================== -->
     <!-- VIEW 1: PORTAL PUBLIK MCU                                             -->
@@ -114,7 +157,6 @@
         </header>
 
         <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10 space-y-6 sm:space-y-8">
-            <!-- Hero & Countdown -->
             <section class="ios-glass-dark rounded-[28px] sm:rounded-[34px] p-6 sm:p-10 text-white relative overflow-hidden">
                 <div class="absolute -top-24 -right-24 w-72 h-72 bg-sky-400/25 rounded-full blur-3xl pointer-events-none"></div>
                 <div class="absolute -bottom-24 -left-16 w-72 h-72 bg-teal-400/20 rounded-full blur-3xl pointer-events-none"></div>
@@ -160,7 +202,7 @@
                 </div>
             </section>
 
-            <!-- Poster Carousel -->
+            <!-- Poster Carousel dengan Klik Zoom -->
             <section class="ios-glass rounded-[28px] sm:rounded-[34px] p-5 sm:p-7">
                 <div class="flex items-center justify-between gap-2 mb-4">
                     <div class="flex items-center gap-2.5">
@@ -169,10 +211,15 @@
                         </div>
                         <div>
                             <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">Poster Informasi & Alur MCU</h2>
-                            <p id="poster-caption" class="text-[11px] sm:text-xs text-slate-500">Geser untuk melihat alur dan persiapan pemeriksaan</p>
+                            <p id="poster-caption" class="text-[11px] sm:text-xs text-slate-500">Klik poster untuk memperbesar (Zoom)</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="openPosterZoomModal(currentPosterSlide)"
+                            class="inline-flex items-center gap-1 px-3 py-2 rounded-full bg-white/80 hover:bg-white border border-slate-200/80 text-xs font-bold text-slate-700 shadow-xs transition-all">
+                            <i data-lucide="zoom-in" class="w-3.5 h-3.5 text-ios-blue"></i>
+                            <span class="hidden sm:inline">Zoom</span>
+                        </button>
                         <button type="button" onclick="prevPosterSlide()" aria-label="Slide sebelumnya" class="w-9 h-9 rounded-full bg-white/80 hover:bg-white border border-slate-200/80 flex items-center justify-center text-slate-700 shadow-xs transition-all active:scale-90">
                             <i data-lucide="chevron-left" class="w-4 h-4"></i>
                         </button>
@@ -255,7 +302,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 2: HALAMAN LOGIN ADMIN (TERPISAH DARI PORTAL PUBLIK)            -->
+    <!-- VIEW 2: HALAMAN LOGIN ADMIN                                           -->
     <!-- ===================================================================== -->
     <div id="admin-login-view" class="hidden min-h-screen flex flex-col justify-between animate-fade-up">
         <header class="ios-nav-blur sticky top-0 z-30">
@@ -288,7 +335,7 @@
                     </div>
                     <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Login Administrator</h1>
                     <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
-                        Masuk menggunakan akun Supabase admin untuk mengelola data <code>mcu_employees</code>, countdown, dan poster.
+                        Masuk menggunakan akun Supabase admin untuk mengelola data peserta, countdown, dan poster.
                     </p>
                 </div>
 
@@ -349,7 +396,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 3: HALAMAN ADMIN DASHBOARD (TERHUBUNG KE SUPABASE)              -->
+    <!-- VIEW 3: HALAMAN ADMIN DASHBOARD                                       -->
     <!-- ===================================================================== -->
     <div id="admin-dashboard-view" class="hidden min-h-screen flex flex-col animate-fade-up">
         <header class="ios-nav-blur sticky top-0 z-30">
@@ -389,7 +436,6 @@
         </header>
 
         <div class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
-            <!-- Statistik -->
             <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mb-6">
                 <div class="ios-glass rounded-[22px] p-4 sm:p-5">
                     <div class="flex items-center justify-between mb-2">
@@ -436,7 +482,6 @@
                 </div>
             </section>
 
-            <!-- Tab Navigasi -->
             <div class="flex flex-wrap items-center gap-2 mb-6 ios-glass p-2 rounded-[20px] w-fit">
                 <button type="button" onclick="switchAdminTab('peserta')" id="tab-btn-peserta"
                     class="px-4 py-2.5 rounded-[14px] text-xs sm:text-sm font-bold bg-ios-blue text-white shadow-sm transition-all flex items-center gap-2">
@@ -450,7 +495,7 @@
                 </button>
             </div>
 
-            <!-- TAB 1: KELOLA DATA PESERTA (SYNC VIA RPC replace_mcu_employees) -->
+            <!-- TAB 1: PESERTA -->
             <div id="admin-tab-peserta" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 <div class="lg:col-span-4 ios-glass-thick rounded-[26px] p-5 sm:p-6 lg:sticky lg:top-20">
                     <div class="flex items-center justify-between mb-4">
@@ -579,7 +624,7 @@
                 </div>
             </div>
 
-            <!-- TAB 2: COUNTDOWN (mcu_settings) & POSTER (mcu_posters + storage) -->
+            <!-- TAB 2: COUNTDOWN & POSTER -->
             <div id="admin-tab-pengaturan" class="hidden grid-cols-1 lg:grid-cols-2 gap-6">
                 <div class="ios-glass rounded-[26px] p-5 sm:p-6">
                     <div class="flex items-center gap-2.5 mb-4">
@@ -612,16 +657,17 @@
                         </div>
                         <div>
                             <h2 class="text-base font-extrabold text-slate-900">Upload Poster ke Storage & mcu_posters</h2>
-                            <p class="text-xs text-slate-500">Mengunggah gambar ke bucket <code>mcu-posters</code> & menyinkronkan lewat <code>replace_mcu_posters</code>.</p>
+                            <p class="text-xs text-slate-500">Format didukung: JPG, PNG, SVG ke bucket <code>mcu-posters</code>.</p>
                         </div>
                     </div>
 
                     <form onsubmit="addPosterToSupabase(event)" class="space-y-2.5 bg-white/70 p-3.5 rounded-2xl border border-slate-200/80">
                         <input type="text" id="poster-title-input" required placeholder="Judul Poster (contoh: Alur MCU 2026)"
                             class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium">
-                        <input type="file" id="poster-file-input" accept="image/*" required
+                        <input type="file" id="poster-file-input" accept=".jpg,.jpeg,.png,.svg,image/jpeg,image/png,image/svg+xml" required
                             class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium">
-                        <button type="submit" class="px-4 py-2 rounded-full bg-ios-indigo hover:bg-indigo-600 text-white text-xs font-bold">
+                        <div id="poster-upload-error" class="hidden text-xs text-red-600 font-medium"></div>
+                        <button type="submit" id="poster-upload-btn" class="px-4 py-2 rounded-full bg-ios-indigo hover:bg-indigo-600 text-white text-xs font-bold">
                             Upload & Sinkronkan Poster
                         </button>
                     </form>
@@ -633,14 +679,11 @@
     </div>
 
     <script>
-        // =====================================================================
-        // KONFIGURASI SUPABASE SESUAI index (7).html
-        // =====================================================================
         const SUPABASE_URL = 'https://kwagjlngdqjlasmbbwyz.supabase.co';
         const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt3YWdqbG5nZHFqbGFzbWJid3l6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4OTAwNzIsImV4cCI6MjExMjQ2NjA3Mn0.yYytkGrVPU0FEcXUFdUJZ-yFZz5WNaQduIuZB1LZcB4';
-        const ADMIN_USERNAME = 'admin';
         const ADMIN_AUTH_EMAIL = 'admin@portal-mcu.local';
         const DEFAULT_COUNTDOWN_ISO = '2026-12-15T07:30:00+07:00';
+        const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/svg+xml'];
 
         const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -667,17 +710,15 @@
             }
         };
 
-        let mcuData = []; // array of [name, division, gender, package, schedule, time]
+        let mcuData = [];
         let posterSlidesData = [];
         let currentPosterSlide = 0;
+        let isZoomed = false;
         let currentAuthUser = null;
         let currentUserIsAdmin = false;
         let sharedCountdownTarget = null;
         let countdownTimer = null;
 
-        // =====================================================================
-        // INISIALISASI & ROUTING
-        // =====================================================================
         document.addEventListener('DOMContentLoaded', async () => {
             renderPublicPaketCards();
             startMcuCountdown();
@@ -697,16 +738,15 @@
             supabaseClient.auth.onAuthStateChange(async (_event, sessionNow) => {
                 currentAuthUser = sessionNow?.user || null;
                 currentUserIsAdmin = currentAuthUser ? await checkIsAdmin(currentAuthUser.id) : false;
-                if (window.location.hash === '#admin') {
-                    navigateToView('admin');
-                }
+                if (window.location.hash === '#admin') navigateToView('admin');
             });
 
-            if (window.location.hash === '#admin') {
-                navigateToView('admin');
-            } else {
-                navigateToView('public');
-            }
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closePosterZoomModal();
+            });
+
+            if (window.location.hash === '#admin') navigateToView('admin');
+            else navigateToView('public');
 
             if (typeof lucide !== 'undefined') lucide.createIcons();
         });
@@ -751,7 +791,61 @@
         }
 
         // =====================================================================
-        // QUERIES SUPABASE (mcu_employees, mcu_posters, mcu_settings)
+        // ZOOM POSTER MODAL
+        // =====================================================================
+        function openPosterZoomModal(index = 0) {
+            if (!posterSlidesData.length || !posterSlidesData[index]) return;
+            currentPosterSlide = index;
+            isZoomed = false;
+            const slide = posterSlidesData[index];
+            const modal = document.getElementById('poster-zoom-modal');
+            const img = document.getElementById('zoom-poster-img');
+
+            img.src = slide.src;
+            img.alt = slide.title || 'Poster MCU';
+            img.style.transform = 'scale(1)';
+            img.classList.remove('cursor-zoom-out');
+            img.classList.add('cursor-zoom-in');
+
+            document.getElementById('zoom-poster-title').textContent = slide.title || `Poster MCU ${index + 1}`;
+            document.getElementById('zoom-poster-counter').textContent = `${index + 1} / ${posterSlidesData.length}`;
+            document.getElementById('zoom-toggle-label').textContent = 'Perbesar (2x)';
+
+            modal.classList.remove('hidden');
+            renderPosterCarousel();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function closePosterZoomModal() {
+            isZoomed = false;
+            document.getElementById('poster-zoom-modal').classList.add('hidden');
+        }
+
+        function togglePosterZoomScale() {
+            isZoomed = !isZoomed;
+            const img = document.getElementById('zoom-poster-img');
+            const label = document.getElementById('zoom-toggle-label');
+            if (isZoomed) {
+                img.style.transform = 'scale(2)';
+                img.classList.remove('cursor-zoom-in');
+                img.classList.add('cursor-zoom-out');
+                label.textContent = 'Perkecil (1x)';
+            } else {
+                img.style.transform = 'scale(1)';
+                img.classList.remove('cursor-zoom-out');
+                img.classList.add('cursor-zoom-in');
+                label.textContent = 'Perbesar (2x)';
+            }
+        }
+
+        function stepZoomSlide(delta) {
+            if (!posterSlidesData.length) return;
+            const nextIdx = (currentPosterSlide + delta + posterSlidesData.length) % posterSlidesData.length;
+            openPosterZoomModal(nextIdx);
+        }
+
+        // =====================================================================
+        // SUPABASE QUERIES
         // =====================================================================
         async function loadEmployeeData() {
             const { data, error } = await supabaseClient
@@ -766,12 +860,8 @@
             }
 
             mcuData = (data || []).map(r => [
-                r.name || '',
-                r.division || '-',
-                r.gender || '-',
-                r.package || 'Paket 1',
-                r.schedule || 'Belum Dijadwalkan',
-                r.time || 'Belum Ditentukan'
+                r.name || '', r.division || '-', r.gender || '-',
+                r.package || 'Paket 1', r.schedule || 'Belum Dijadwalkan', r.time || 'Belum Ditentukan'
             ]);
 
             if (!document.getElementById('admin-dashboard-view').classList.contains('hidden')) {
@@ -790,7 +880,6 @@
                 schedule: String(r[4] || 'Belum Dijadwalkan').trim(),
                 time: String(r[5] || 'Belum Ditentukan').trim()
             }));
-
             const { error } = await supabaseClient.rpc('replace_mcu_employees', { p_rows: payload });
             if (error) throw error;
             await loadEmployeeData();
@@ -862,21 +951,46 @@
             showToast('Countdown berhasil disimpan ke mcu_settings.');
         }
 
+        function isAcceptedPosterFile(file) {
+            if (!file) return false;
+            const lower = (file.name || '').toLowerCase();
+            const validExt = lower.endsWith('.jpg') || lower.endsWith('.jpeg') || lower.endsWith('.png') || lower.endsWith('.svg');
+            return ACCEPTED_IMAGE_TYPES.includes(file.type) || validExt;
+        }
+
         async function addPosterToSupabase(e) {
             e.preventDefault();
+            const errEl = document.getElementById('poster-upload-error');
+            const btnEl = document.getElementById('poster-upload-btn');
+            errEl.classList.add('hidden');
+
+            if (!currentAuthUser) {
+                errEl.textContent = 'Sesi admin tidak ditemukan. Silakan login ulang.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
             const title = document.getElementById('poster-title-input').value.trim();
-            const fileInput = document.getElementById('poster-file-input');
-            const file = fileInput.files?.[0];
-            if (!title || !file) return;
+            const file = document.getElementById('poster-file-input').files?.[0];
+
+            if (!title || !file || !isAcceptedPosterFile(file)) {
+                errEl.textContent = 'Pilih file gambar berformat JPG, PNG, atau SVG.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            btnEl.disabled = true;
+            btnEl.textContent = 'Mengunggah...';
 
             try {
                 const id = 'poster_' + Date.now();
                 const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
                 const path = `${id}.${ext}`;
+                const contentType = file.type || (ext === 'png' ? 'image/png' : ext === 'svg' ? 'image/svg+xml' : 'image/jpeg');
 
                 const { error: uploadError } = await supabaseClient.storage
                     .from('mcu-posters')
-                    .upload(path, file, { upsert: true, contentType: file.type || 'image/jpeg' });
+                    .upload(path, file, { upsert: true, contentType });
 
                 if (uploadError) throw uploadError;
 
@@ -911,15 +1025,21 @@
                 e.target.reset();
                 await loadPostersFromSupabase();
                 refreshDashboardUI();
-                showToast('Poster berhasil diunggah & disinkronkan ke Supabase.');
+                showToast('Poster berhasil diunggah ke bucket mcu-posters & mcu_posters.');
             } catch (err) {
-                console.error(err);
-                showToast('Upload poster gagal: ' + (err.message || err));
+                console.error('Upload poster gagal:', err);
+                const msg = err?.message || 'Periksa bucket mcu-posters, kebijakan RLS, dan fungsi replace_mcu_posters.';
+                errEl.textContent = msg;
+                errEl.classList.remove('hidden');
+                showToast('Upload poster gagal: ' + msg);
+            } finally {
+                btnEl.disabled = false;
+                btnEl.textContent = 'Upload & Sinkronkan Poster';
             }
         }
 
         async function deletePosterFromSupabase(id) {
-            if (!confirm('Hapus poster ini dari Supabase?')) return;
+            if (!confirm('Hapus poster ini dari mcu_posters?')) return;
             try {
                 const remaining = posterSlidesData
                     .filter(s => String(s.id) !== String(id))
@@ -937,14 +1057,14 @@
 
                 await loadPostersFromSupabase();
                 refreshDashboardUI();
-                showToast('Poster dihapus dari mcu_posters.');
+                showToast('Poster dihapus.');
             } catch (err) {
                 showToast('Gagal menghapus poster: ' + (err.message || err));
             }
         }
 
         // =====================================================================
-        // LOGIN & LOGOUT SUPABASE
+        // LOGIN & LOGOUT
         // =====================================================================
         async function handleAdminLogin(e) {
             e.preventDefault();
@@ -1016,11 +1136,15 @@
             }
             if (currentPosterSlide >= posterSlidesData.length) currentPosterSlide = 0;
             const slide = posterSlidesData[currentPosterSlide];
-            if (caption) caption.textContent = slide.title || 'Poster Informasi MCU';
+            if (caption) caption.textContent = `${slide.title || 'Poster MCU'} — Klik gambar untuk memperbesar`;
 
             track.innerHTML = `
-                <div class="relative w-full h-64 sm:h-80 bg-slate-900/90 flex items-center justify-center">
-                    <img src="${escapeHtml(slide.src)}" alt="${escapeHtml(slide.title)}" class="w-full h-full object-contain">
+                <div onclick="openPosterZoomModal(${currentPosterSlide})"
+                    class="relative w-full h-64 sm:h-80 bg-slate-900/90 flex items-center justify-center cursor-zoom-in group">
+                    <img src="${escapeHtml(slide.src)}" alt="${escapeHtml(slide.title)}" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.01]">
+                    <span class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-slate-950/75 text-white text-[11px] font-bold backdrop-blur-md">
+                        Klik untuk Zoom
+                    </span>
                 </div>
             `;
 
@@ -1185,7 +1309,7 @@
         }
 
         // =====================================================================
-        // DASHBOARD ADMIN CRUD (mcu_employees)
+        // DASHBOARD ADMIN CRUD
         // =====================================================================
         function switchAdminTab(tab) {
             ['peserta', 'pengaturan'].forEach(t => {
