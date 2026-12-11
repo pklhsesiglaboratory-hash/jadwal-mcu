@@ -493,6 +493,11 @@
                     <i data-lucide="sliders" class="w-4 h-4"></i>
                     <span>Countdown & Poster Supabase</span>
                 </button>
+                <button type="button" onclick="switchAdminTab('upload')" id="tab-btn-upload"
+                    class="px-4 py-2.5 rounded-[14px] text-xs sm:text-sm font-bold text-slate-600 hover:bg-white/70 transition-all flex items-center gap-2">
+                    <i data-lucide="file-up" class="w-4 h-4"></i>
+                    <span>Upload Data</span>
+                </button>
             </div>
 
             <!-- TAB 1: PESERTA -->
@@ -624,7 +629,102 @@
                 </div>
             </div>
 
-            <!-- TAB 2: COUNTDOWN & POSTER -->
+            <!-- TAB 2: UPLOAD DATA -->
+            <div id="admin-tab-upload" class="hidden grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="ios-glass-thick rounded-[26px] p-5 sm:p-6">
+                    <div class="flex items-center gap-2.5 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-ios-blue/15 text-ios-blue flex items-center justify-center">
+                            <i data-lucide="file-up" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Upload Data Peserta</h2>
+                            <p class="text-xs text-slate-500">Upload CSV lalu simpan langsung ke tabel <code>mcu_employees</code> di Supabase.</p>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-ios-blue/5 border border-ios-blue/15 p-4 mb-4">
+                        <p class="text-xs font-bold text-slate-700 mb-2">Format kolom CSV</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2 py-1 rounded-lg bg-white text-[11px] font-semibold text-slate-600 border border-slate-200">Nama Karyawan</span>
+                            <span class="px-2 py-1 rounded-lg bg-white text-[11px] font-semibold text-slate-600 border border-slate-200">Divisi</span>
+                            <span class="px-2 py-1 rounded-lg bg-white text-[11px] font-semibold text-slate-600 border border-slate-200">Jenis Kelamin</span>
+                            <span class="px-2 py-1 rounded-lg bg-white text-[11px] font-semibold text-slate-600 border border-slate-200">Paket MCU</span>
+                            <span class="px-2 py-1 rounded-lg bg-white text-[11px] font-semibold text-slate-600 border border-slate-200">Jadwal</span>
+                            <span class="px-2 py-1 rounded-lg bg-white text-[11px] font-semibold text-slate-600 border border-slate-200">Jam</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">File CSV</label>
+                            <input type="file" id="employee-csv-input" accept=".csv,text/csv"
+                                onchange="previewEmployeeCSV(this.files[0])"
+                                class="w-full px-3 py-3 rounded-[14px] bg-white/90 border border-slate-200 text-xs font-medium">
+                            <p class="text-[10px] text-slate-400 mt-1.5">Gunakan CSV UTF-8. Anda bisa membuatnya dari Excel dengan Save As → CSV UTF-8.</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Mode Upload</label>
+                            <select id="employee-upload-mode"
+                                class="w-full px-3.5 py-2.5 rounded-[14px] bg-white/90 border border-slate-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ios-blue">
+                                <option value="append">Tambah ke data yang sudah ada</option>
+                                <option value="replace">Ganti seluruh data mcu_employees</option>
+                            </select>
+                        </div>
+
+                        <div id="employee-upload-error" class="hidden rounded-xl bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs text-red-700 font-medium"></div>
+
+                        <div id="employee-upload-preview" class="hidden">
+                            <div class="flex items-center justify-between mb-2">
+                                <p class="text-xs font-bold text-slate-700">Preview Data</p>
+                                <span id="employee-upload-count" class="text-[11px] text-slate-500"></span>
+                            </div>
+                            <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+                                <table class="w-full text-left text-[11px]">
+                                    <thead id="employee-upload-preview-head" class="bg-slate-900/5 text-slate-600 font-bold"></thead>
+                                    <tbody id="employee-upload-preview-body" class="divide-y divide-slate-100"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <button type="button" onclick="downloadEmployeeCSVTemplate()"
+                                class="flex-1 px-4 py-3 rounded-full bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                                Download Template
+                            </button>
+                            <button type="button" id="employee-upload-btn" onclick="uploadEmployeeCSVToSupabase()"
+                                class="flex-1 px-4 py-3 rounded-full bg-ios-blue hover:bg-sky-600 text-white text-xs font-bold shadow-md shadow-ios-blue/20 transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="cloud-upload" class="w-4 h-4"></i>
+                                Upload & Simpan ke Supabase
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ios-glass rounded-[26px] p-5 sm:p-6">
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-ios-green/15 text-ios-green flex items-center justify-center">
+                            <i data-lucide="circle-help" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-base font-extrabold text-slate-900">Cara Upload</h2>
+                            <p class="text-xs text-slate-500">Data akan diproses sebelum dikirim ke Supabase.</p>
+                        </div>
+                    </div>
+                    <ol class="space-y-3 text-xs text-slate-600">
+                        <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-ios-blue/10 text-ios-blue font-bold flex items-center justify-center shrink-0">1</span><span>Download template CSV atau gunakan file CSV yang memiliki 6 kolom sesuai format.</span></li>
+                        <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-ios-blue/10 text-ios-blue font-bold flex items-center justify-center shrink-0">2</span><span>Pilih file CSV. Sistem akan menampilkan preview dan jumlah data yang akan diupload.</span></li>
+                        <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-ios-blue/10 text-ios-blue font-bold flex items-center justify-center shrink-0">3</span><span>Pilih <b>Tambah</b> untuk mempertahankan data lama, atau <b>Ganti seluruh data</b> untuk menggantinya.</span></li>
+                        <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-ios-green/10 text-ios-green font-bold flex items-center justify-center shrink-0">4</span><span>Klik <b>Upload & Simpan ke Supabase</b>. Setelah berhasil, tabel peserta dan portal publik otomatis diperbarui.</span></li>
+                    </ol>
+                    <div class="mt-5 rounded-2xl bg-amber-50 border border-amber-200 p-3.5 text-[11px] text-amber-800">
+                        <b>Catatan:</b> Mode tambah tetap menggunakan fungsi sinkronisasi yang sama dengan tombol “Simpan ke Supabase”, sehingga data yang tersimpan di <code>mcu_employees</code> menjadi salinan data terbaru.
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: COUNTDOWN & POSTER -->
             <div id="admin-tab-pengaturan" class="hidden grid-cols-1 lg:grid-cols-2 gap-6">
                 <div class="ios-glass rounded-[26px] p-5 sm:p-6">
                     <div class="flex items-center gap-2.5 mb-4">
@@ -1312,7 +1412,7 @@
         // DASHBOARD ADMIN CRUD
         // =====================================================================
         function switchAdminTab(tab) {
-            ['peserta', 'pengaturan'].forEach(t => {
+            ['peserta', 'upload', 'pengaturan'].forEach(t => {
                 document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tab);
                 document.getElementById(`tab-btn-${t}`).className = t === tab
                     ? 'px-4 py-2.5 rounded-[14px] text-xs sm:text-sm font-bold bg-ios-blue text-white shadow-sm transition-all flex items-center gap-2'
@@ -1494,6 +1594,248 @@
             a.click();
             URL.revokeObjectURL(url);
             showToast('CSV berhasil diunduh.');
+        }
+
+        // =====================================================================
+        // UPLOAD DATA PESERTA CSV -> SUPABASE
+        // =====================================================================
+        let employeeUploadRows = [];
+
+        function parseCSVLine(line) {
+            const result = [];
+            let current = '';
+            let inQuotes = false;
+
+            for (let i = 0; i < line.length; i++) {
+                const char = line[i];
+                const next = line[i + 1];
+
+                if (char === '"' && inQuotes && next === '"') {
+                    current += '"';
+                    i++;
+                } else if (char === '"') {
+                    inQuotes = !inQuotes;
+                } else if (char === ',' && !inQuotes) {
+                    result.push(current);
+                    current = '';
+                } else {
+                    current += char;
+                }
+            }
+
+            result.push(current);
+            return result.map(v => v.trim());
+        }
+
+        function parseCSVText(text) {
+            const rows = [];
+            let row = [];
+            let field = '';
+            let inQuotes = false;
+
+            for (let i = 0; i < text.length; i++) {
+                const char = text[i];
+                const next = text[i + 1];
+
+                if (char === '"' && inQuotes && next === '"') {
+                    field += '"';
+                    i++;
+                } else if (char === '"') {
+                    inQuotes = !inQuotes;
+                } else if (char === ',' && !inQuotes) {
+                    row.push(field);
+                    field = '';
+                } else if ((char === '\n' || char === '\r') && !inQuotes) {
+                    if (char === '\r' && next === '\n') i++;
+                    row.push(field);
+                    field = '';
+                    if (row.some(v => String(v).trim() !== '')) rows.push(row);
+                    row = [];
+                } else {
+                    field += char;
+                }
+            }
+
+            if (field !== '' || row.length) {
+                row.push(field);
+                if (row.some(v => String(v).trim() !== '')) rows.push(row);
+            }
+
+            return rows;
+        }
+
+        function normalizeEmployeeUploadRow(row, rowNumber) {
+            const values = Array.from({ length: 6 }, (_, i) => String(row[i] ?? '').trim());
+            const [name, division, gender, pkg, schedule, time] = values;
+
+            if (!name) throw new Error(`Baris ${rowNumber}: Nama Karyawan wajib diisi.`);
+            if (!division) throw new Error(`Baris ${rowNumber}: Divisi wajib diisi.`);
+
+            const normalizedGender = gender || 'Laki-laki';
+            const normalizedPackage = pkg || 'Paket 1';
+            const normalizedSchedule = schedule || 'Belum Dijadwalkan';
+            const normalizedTime = time || 'Belum Ditentukan';
+
+            const validGenders = ['Laki-laki', 'Perempuan', 'L', 'P'];
+            if (!validGenders.includes(normalizedGender)) {
+                throw new Error(`Baris ${rowNumber}: Jenis Kelamin harus Laki-laki, Perempuan, L, atau P.`);
+            }
+
+            return [
+                name,
+                division,
+                normalizedGender === 'L' ? 'Laki-laki' : normalizedGender === 'P' ? 'Perempuan' : normalizedGender,
+                normalizedPackage,
+                normalizedSchedule,
+                normalizedTime
+            ];
+        }
+
+        function setEmployeeUploadError(message) {
+            const el = document.getElementById('employee-upload-error');
+            el.textContent = message || '';
+            el.classList.toggle('hidden', !message);
+        }
+
+        function previewEmployeeCSV(file) {
+            employeeUploadRows = [];
+            setEmployeeUploadError('');
+            const preview = document.getElementById('employee-upload-preview');
+            const count = document.getElementById('employee-upload-count');
+
+            if (!file) {
+                preview.classList.add('hidden');
+                return;
+            }
+
+            if (!file.name.toLowerCase().endsWith('.csv')) {
+                setEmployeeUploadError('File harus berformat CSV.');
+                preview.classList.add('hidden');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const raw = String(reader.result || '').replace(/^\uFEFF/, '');
+                    const parsed = parseCSVText(raw);
+
+                    if (parsed.length < 2) throw new Error('CSV tidak memiliki data peserta.');
+
+                    const header = parsed[0].map(h => String(h || '').trim().toLowerCase());
+                    const expected = ['nama karyawan', 'divisi', 'jenis kelamin', 'paket mcu', 'jadwal', 'jam'];
+                    const hasExpectedHeader = expected.every((h, i) => header[i] === h);
+
+                    if (!hasExpectedHeader) {
+                        throw new Error('Header CSV tidak sesuai. Gunakan template: Nama Karyawan, Divisi, Jenis Kelamin, Paket MCU, Jadwal, Jam.');
+                    }
+
+                    employeeUploadRows = parsed.slice(1).map((row, i) => normalizeEmployeeUploadRow(row, i + 2));
+
+                    const head = document.getElementById('employee-upload-preview-head');
+                    const body = document.getElementById('employee-upload-preview-body');
+                    head.innerHTML = `<tr>${expected.map(h => `<th class="py-2 px-3">${escapeHtml(h)}</th>`).join('')}</tr>`;
+                    body.innerHTML = employeeUploadRows.slice(0, 10).map(row =>
+                        `<tr>${row.map(cell => `<td class="py-2 px-3 text-slate-700 whitespace-nowrap">${escapeHtml(cell)}</td>`).join('')}</tr>`
+                    ).join('');
+
+                    count.textContent = `${employeeUploadRows.length} baris${employeeUploadRows.length > 10 ? ' • menampilkan 10 pertama' : ''}`;
+                    preview.classList.remove('hidden');
+
+                    if (typeof lucide !== 'undefined') lucide.createIcons();
+                } catch (err) {
+                    employeeUploadRows = [];
+                    preview.classList.add('hidden');
+                    setEmployeeUploadError(err.message || 'Gagal membaca file CSV.');
+                }
+            };
+            reader.onerror = () => {
+                employeeUploadRows = [];
+                preview.classList.add('hidden');
+                setEmployeeUploadError('File CSV tidak dapat dibaca.');
+            };
+            reader.readAsText(file, 'UTF-8');
+        }
+
+        async function uploadEmployeeCSVToSupabase() {
+            const btn = document.getElementById('employee-upload-btn');
+            setEmployeeUploadError('');
+
+            if (!currentAuthUser || !currentUserIsAdmin) {
+                setEmployeeUploadError('Akses admin tidak valid. Silakan login ulang.');
+                return;
+            }
+
+            if (!employeeUploadRows.length) {
+                setEmployeeUploadError('Pilih file CSV yang valid terlebih dahulu.');
+                return;
+            }
+
+            const mode = document.getElementById('employee-upload-mode').value;
+            let rowsToSave = employeeUploadRows.map(row => [...row]);
+
+            if (mode === 'append') {
+                rowsToSave = [...mcuData.map(row => [...row]), ...rowsToSave];
+            }
+
+            // Cegah duplikasi nama persis pada file upload + data lama.
+            const seen = new Set();
+            const duplicateNames = [];
+            rowsToSave.forEach(row => {
+                const key = String(row[0] || '').trim().toLowerCase();
+                if (!key) return;
+                if (seen.has(key)) duplicateNames.push(row[0]);
+                seen.add(key);
+            });
+
+            if (duplicateNames.length) {
+                setEmployeeUploadError(
+                    `Terdapat nama karyawan duplikat: ${[...new Set(duplicateNames)].slice(0, 5).join(', ')}${duplicateNames.length > 5 ? ' dan lainnya' : ''}. Periksa CSV sebelum upload.`
+                );
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i data-lucide="loader-circle" class="w-4 h-4 animate-spin"></i><span>Menyimpan...</span>';
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+
+            try {
+                await saveEmployeesToSupabase(rowsToSave);
+                document.getElementById('employee-csv-input').value = '';
+                employeeUploadRows = [];
+                document.getElementById('employee-upload-preview').classList.add('hidden');
+                showToast(`${rowsToSave.length} data peserta berhasil disimpan ke Supabase.`);
+            } catch (err) {
+                console.error('Gagal upload data peserta:', err);
+                setEmployeeUploadError('Gagal menyimpan ke Supabase: ' + (err.message || err));
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i data-lucide="cloud-upload" class="w-4 h-4"></i><span>Upload & Simpan ke Supabase</span>';
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            }
+        }
+
+        function downloadEmployeeCSVTemplate() {
+            const rows = [
+                ['Nama Karyawan', 'Divisi', 'Jenis Kelamin', 'Paket MCU', 'Jadwal', 'Jam'],
+                ['Contoh Nama 1', 'HSE', 'Laki-laki', 'Paket 1', 'Selasa, 15 Des 2026', '07.30 - 09.30 WIB'],
+                ['Contoh Nama 2', 'HR', 'Perempuan', 'Paket 1 + EKG', 'Rabu, 16 Des 2026', '09.30 - 11.30 WIB']
+            ];
+
+            const csv = rows.map(row =>
+                row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')
+            ).join('\r\n');
+
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Template_Data_Peserta_MCU.csv';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast('Template CSV berhasil diunduh.');
         }
 
         function escapeHtml(str) {
