@@ -123,6 +123,9 @@
                 id="zoom-poster-video"
                 src=""
                 controls
+                autoplay
+                muted
+                loop
                 playsinline
                 class="hidden max-h-[78vh] w-auto max-w-full rounded-2xl shadow-2xl transition-transform duration-300 bg-black"
             ></video>
@@ -1097,7 +1100,10 @@
                 img.removeAttribute('src');
                 video.classList.remove('hidden');
                 video.src = slide.src;
+                video.muted = true; // Wajib muted agar autoplay diizinkan browser
+                video.loop = true;
                 video.load();
+                video.play().catch(err => console.warn('Autoplay video modal diblokir browser:', err));
                 zoomBtn.classList.add('hidden');
             } else {
                 video.classList.add('hidden');
@@ -1462,8 +1468,11 @@
                         <video
                             src="${escapeHtml(slide.src)}"
                             controls
+                            autoplay
+                            muted
+                            loop
                             playsinline
-                            preload="metadata"
+                            preload="auto"
                             class="w-full h-full object-contain bg-black"
                         ></video>
                         <button type="button" onclick="openPosterZoomModal(${currentPosterSlide})"
@@ -1472,6 +1481,11 @@
                         </button>
                     </div>
                 `;
+                const carouselVideo = track.querySelector('video');
+                if (carouselVideo) {
+                    carouselVideo.muted = true;
+                    carouselVideo.play().catch(err => console.warn('Autoplay video carousel diblokir browser:', err));
+                }
             } else {
                 track.innerHTML = `
                     <div onclick="openPosterZoomModal(${currentPosterSlide})"
