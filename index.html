@@ -146,13 +146,6 @@
                         <span class="text-[11px] text-slate-500 font-medium block truncate">HSE & Human Resource Dept.</span>
                     </div>
                 </div>
-                <div class="flex items-center gap-2 shrink-0">
-                    <a href="#panduan-section" class="inline-flex items-center gap-1.5 text-xs font-semibold text-ios-blue bg-ios-blue/10 hover:bg-ios-blue/15 px-3 sm:px-3.5 py-2 rounded-full transition-all active:scale-95">
-                        <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i>
-                        <span class="hidden sm:inline">Panduan & Paket</span>
-                        <span class="sm:hidden">Paket</span>
-                    </a>
-                </div>
             </div>
         </header>
 
@@ -268,21 +261,6 @@
                 </div>
 
                 <div id="search-result-container" class="mt-6 max-w-2xl mx-auto"></div>
-            </section>
-
-            <!-- Panduan & Paket -->
-            <section id="panduan-section" class="ios-glass rounded-[28px] sm:rounded-[34px] p-6 sm:p-8">
-                <div class="flex items-center gap-3 mb-6">
-                    <div class="w-10 h-10 rounded-[14px] bg-ios-indigo/15 text-ios-indigo border border-ios-indigo/25 flex items-center justify-center shrink-0">
-                        <i data-lucide="clipboard-list" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h2 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Daftar Paket Pemeriksaan & Persiapan</h2>
-                        <p class="text-xs sm:text-sm text-slate-500">Rincian cakupan pemeriksaan medis dan ketentuan sebelum hadir ke lokasi</p>
-                    </div>
-                </div>
-
-                <div id="public-paket-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
             </section>
         </main>
 
@@ -731,7 +709,7 @@
                             </div>
                             <div>
                                 <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Edit Informasi Paket MCU</h2>
-                                <p class="text-xs text-slate-500">Ubah deskripsi dan persiapan setiap paket. Perubahan disimpan ke <code>mcu_settings</code> di Supabase.</p>
+                                <p class="text-xs text-slate-500">Ubah deskripsi dan persiapan setiap paket (tampil pada detail jadwal peserta). Perubahan disimpan ke <code>mcu_settings</code> di Supabase.</p>
                             </div>
                         </div>
                         <div class="flex gap-2">
@@ -748,7 +726,7 @@
                     <div id="admin-paket-editor" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
                     <div id="admin-paket-error" class="hidden mt-4 rounded-xl bg-red-50 border border-red-200 p-3 text-xs text-red-700 font-medium"></div>
                     <div class="mt-4 rounded-2xl bg-sky-50 border border-sky-200 p-3.5 text-[11px] text-sky-800">
-                        <b>Catatan:</b> Nama paket mengikuti pilihan yang sudah digunakan pada data karyawan. Yang dapat diedit di sini adalah deskripsi dan poin persiapan yang tampil di portal publik.
+                        <b>Catatan:</b> Nama paket mengikuti pilihan yang sudah digunakan pada data karyawan. Deskripsi dan persiapan paket tampil otomatis saat jadwal peserta ditemukan.
                     </div>
                 </div>
             </div>
@@ -907,7 +885,6 @@
                             };
                         }
                     });
-                    renderPublicPaketCards();
                 } catch (err) {
                     console.warn('Format paket_config tidak valid:', err);
                 }
@@ -933,7 +910,6 @@
                     .from('mcu_settings')
                     .upsert({ key: 'paket_config', value: JSON.stringify(paketConfig) }, { onConflict: 'key' });
                 if (error) throw error;
-                renderPublicPaketCards();
                 const q = document.getElementById('search-input')?.value;
                 if (q && q.trim()) handlePublicSearch(q);
                 showToast('Informasi paket berhasil disimpan ke Supabase.');
@@ -963,7 +939,6 @@
         let countdownTimer = null;
 
         document.addEventListener('DOMContentLoaded', async () => {
-            renderPublicPaketCards();
             startMcuCountdown();
 
             await Promise.all([
@@ -1533,31 +1508,6 @@
                     ` : ''}
                 </div>
             `;
-        }
-
-        function renderPublicPaketCards() {
-            const container = document.getElementById('public-paket-cards');
-            container.innerHTML = Object.entries(paketConfig).map(([namaPaket, info]) => {
-                const tipsList = sanitizeTips(info.tips);
-                return `
-                    <div class="rounded-[22px] bg-white/80 border border-white/95 p-5 shadow-xs flex flex-col justify-between space-y-4">
-                        <div>
-                            <span class="inline-block px-3 py-1 rounded-full bg-ios-indigo/10 text-ios-indigo text-xs font-extrabold mb-3">
-                                ${escapeHtml(namaPaket)}
-                            </span>
-                            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(info.desc)}</p>
-                        </div>
-                        ${tipsList.length ? `
-                            <div class="pt-3 border-t border-slate-200/70">
-                                <span class="text-[11px] font-bold text-slate-500 uppercase block mb-1.5">Persiapan:</span>
-                                <ul class="space-y-1">
-                                    ${tipsList.map(t => `<li class="text-xs text-slate-600">• ${escapeHtml(t)}</li>`).join('')}
-                                </ul>
-                            </div>
-                        ` : ''}
-                    </div>
-                `;
-            }).join('');
         }
 
         // =====================================================================
