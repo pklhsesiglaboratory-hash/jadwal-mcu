@@ -77,6 +77,17 @@
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
         .animate-fade-up { animation: fadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+        /* Styling halus untuk accordion FAQ */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        details[open] .faq-chevron {
+            transform: rotate(180deg);
+        }
     </style>
 </head>
 <body class="text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-ios-blue selection:text-white">
@@ -157,10 +168,15 @@
                         <span class="text-[11px] text-slate-500 font-medium block truncate">HSE & Human Resource Dept.</span>
                     </div>
                 </div>
+                <a href="#faq-section" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/80 hover:bg-white border border-slate-200/80 text-xs font-bold text-slate-700 shadow-xs transition-all shrink-0">
+                    <i data-lucide="help-circle" class="w-3.5 h-3.5 text-ios-blue"></i>
+                    <span>FAQ MCU</span>
+                </a>
             </div>
         </header>
 
         <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10 space-y-6 sm:space-y-8">
+            <!-- Hero & Countdown -->
             <section class="ios-glass-dark rounded-[28px] sm:rounded-[34px] p-6 sm:p-10 text-white relative overflow-hidden">
                 <div class="absolute -top-24 -right-24 w-72 h-72 bg-sky-400/25 rounded-full blur-3xl pointer-events-none"></div>
                 <div class="absolute -bottom-24 -left-16 w-72 h-72 bg-teal-400/20 rounded-full blur-3xl pointer-events-none"></div>
@@ -206,41 +222,8 @@
                 </div>
             </section>
 
-            <!-- Poster & Video Carousel -->
-            <section id="poster-section" class="ios-glass rounded-[28px] sm:rounded-[34px] p-5 sm:p-7">
-                <div class="flex items-center justify-between gap-2 mb-4">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <div class="w-8 h-8 rounded-xl bg-ios-blue/15 text-ios-blue border border-ios-blue/25 flex items-center justify-center shrink-0">
-                            <i data-lucide="film" class="w-4 h-4"></i>
-                        </div>
-                        <div class="min-w-0">
-                            <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight truncate">Poster & Video Informasi MCU</h2>
-                            <p id="poster-caption" class="text-[11px] sm:text-xs text-slate-500 truncate">Klik poster untuk memperbesar atau putar video</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <button type="button" onclick="openPosterZoomModal(currentPosterSlide)"
-                            class="inline-flex items-center gap-1 px-3 py-2 rounded-full bg-white/80 hover:bg-white border border-slate-200/80 text-xs font-bold text-slate-700 shadow-xs transition-all">
-                            <i id="poster-expand-icon" data-lucide="zoom-in" class="w-3.5 h-3.5 text-ios-blue"></i>
-                            <span id="poster-expand-label" class="hidden sm:inline">Zoom</span>
-                        </button>
-                        <button type="button" onclick="prevPosterSlide()" aria-label="Slide sebelumnya" class="w-9 h-9 rounded-full bg-white/80 hover:bg-white border border-slate-200/80 flex items-center justify-center text-slate-700 shadow-xs transition-all active:scale-90">
-                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                        </button>
-                        <button type="button" onclick="nextPosterSlide()" aria-label="Slide berikutnya" class="w-9 h-9 rounded-full bg-white/80 hover:bg-white border border-slate-200/80 flex items-center justify-center text-slate-700 shadow-xs transition-all active:scale-90">
-                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="relative rounded-[22px] overflow-hidden bg-slate-900/5 border border-white/80">
-                    <div id="poster-carousel-track" class="w-full"></div>
-                </div>
-                <div id="poster-carousel-dots" class="flex items-center justify-center gap-2 mt-4"></div>
-            </section>
-
-            <!-- Search Karyawan -->
-            <section class="ios-glass-thick rounded-[28px] sm:rounded-[34px] p-6 sm:p-8 relative z-20">
+            <!-- 1. PENCARIAN NAMA (TEPAT DI ATAS POSTER) -->
+            <section id="search-section" class="ios-glass-thick rounded-[28px] sm:rounded-[34px] p-6 sm:p-8 relative z-20">
                 <div class="max-w-2xl mx-auto">
                     <label for="search-input" class="block text-center text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">
                         Pencarian Jadwal Peserta MCU
@@ -273,11 +256,196 @@
 
                 <div id="search-result-container" class="mt-6 max-w-2xl mx-auto"></div>
             </section>
+
+            <!-- 2. POSTER & VIDEO CAROUSEL -->
+            <section id="poster-section" class="ios-glass rounded-[28px] sm:rounded-[34px] p-5 sm:p-7">
+                <div class="flex items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-8 h-8 rounded-xl bg-ios-blue/15 text-ios-blue border border-ios-blue/25 flex items-center justify-center shrink-0">
+                            <i data-lucide="film" class="w-4 h-4"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight truncate">Poster & Video Informasi MCU</h2>
+                            <p id="poster-caption" class="text-[11px] sm:text-xs text-slate-500 truncate">Klik poster untuk memperbesar atau putar video</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="openPosterZoomModal(currentPosterSlide)"
+                            class="inline-flex items-center gap-1 px-3 py-2 rounded-full bg-white/80 hover:bg-white border border-slate-200/80 text-xs font-bold text-slate-700 shadow-xs transition-all">
+                            <i id="poster-expand-icon" data-lucide="zoom-in" class="w-3.5 h-3.5 text-ios-blue"></i>
+                            <span id="poster-expand-label" class="hidden sm:inline">Zoom</span>
+                        </button>
+                        <button type="button" onclick="prevPosterSlide()" aria-label="Slide sebelumnya" class="w-9 h-9 rounded-full bg-white/80 hover:bg-white border border-slate-200/80 flex items-center justify-center text-slate-700 shadow-xs transition-all active:scale-90">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" onclick="nextPosterSlide()" aria-label="Slide berikutnya" class="w-9 h-9 rounded-full bg-white/80 hover:bg-white border border-slate-200/80 flex items-center justify-center text-slate-700 shadow-xs transition-all active:scale-90">
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="relative rounded-[22px] overflow-hidden bg-slate-900/5 border border-white/80">
+                    <div id="poster-carousel-track" class="w-full"></div>
+                </div>
+                <div id="poster-carousel-dots" class="flex items-center justify-center gap-2 mt-4"></div>
+            </section>
+
+            <!-- 3. FAQ / PERTANYAAN YANG SERING DIAJUKAN (SESUAI POSTER) -->
+            <section id="faq-section" class="ios-glass rounded-[28px] sm:rounded-[34px] p-5 sm:p-8 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-ios-indigo/15 text-ios-indigo border border-ios-indigo/25 flex items-center justify-center shrink-0">
+                            <i data-lucide="help-circle" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-base sm:text-xl font-extrabold text-slate-900 tracking-tight">Frequently Asked Questions (FAQ)</h2>
+                            <p class="text-xs sm:text-sm text-slate-500">Informasi penting seputar ketentuan & persiapan Medical Check-Up</p>
+                        </div>
+                    </div>
+                    <span class="w-fit inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/85 border border-slate-200/80 text-[11px] font-bold text-slate-600 shadow-2xs">
+                        <span class="w-2 h-2 rounded-full bg-ios-blue"></span>
+                        SIG HSE × RS Siloam Bogor
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    <!-- FAQ 1 -->
+                    <details open class="group rounded-[22px] bg-white/85 hover:bg-white border border-slate-200/80 p-4 sm:p-5 shadow-2xs transition-all">
+                        <summary class="flex items-start justify-between gap-3 cursor-pointer">
+                            <div class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-lg bg-ios-blue/12 text-ios-blue font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                <h3 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">Kalau namaku tidak ada kenapa ya?</h3>
+                            </div>
+                            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-slate-400 shrink-0 mt-1 transition-transform duration-200"></i>
+                        </summary>
+                        <div class="mt-2.5 pl-9 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Peserta <em>medical check up</em> berkriteria minimal sudah bekerja <strong class="text-slate-800">1 tahun di SIG</strong> per bulan <strong class="text-slate-800">November 2025</strong>.
+                        </div>
+                    </details>
+
+                    <!-- FAQ 2 -->
+                    <details open class="group rounded-[22px] bg-white/85 hover:bg-white border border-slate-200/80 p-4 sm:p-5 shadow-2xs transition-all">
+                        <summary class="flex items-start justify-between gap-3 cursor-pointer">
+                            <div class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-lg bg-ios-blue/12 text-ios-blue font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                <h3 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">Apakah bisa mengganti jadwal MCU?</h3>
+                            </div>
+                            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-slate-400 shrink-0 mt-1 transition-transform duration-200"></i>
+                        </summary>
+                        <div class="mt-2.5 pl-9 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            <strong class="text-ios-green font-bold">Bisa</strong>, silakan menghubungi PIC MCU:
+                            <div class="mt-1.5 flex flex-wrap gap-1.5">
+                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-50 text-sky-900 border border-sky-200/80 text-[11px] font-bold">
+                                    Ext. 305 (HRD - Yulia)
+                                </span>
+                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-900 border border-indigo-200/80 text-[11px] font-bold">
+                                    Ext. 369 (HSE - Rivaldi)
+                                </span>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- FAQ 3 -->
+                    <details open class="group rounded-[22px] bg-white/85 hover:bg-white border border-slate-200/80 p-4 sm:p-5 shadow-2xs transition-all">
+                        <summary class="flex items-start justify-between gap-3 cursor-pointer">
+                            <div class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-lg bg-ios-blue/12 text-ios-blue font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                <h3 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">Bagaimana jika di hari-H kondisi kesehatan saya tidak baik?</h3>
+                            </div>
+                            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-slate-400 shrink-0 mt-1 transition-transform duration-200"></i>
+                        </summary>
+                        <div class="mt-2.5 pl-9 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Informasikan kepada petugas dan peserta akan dijadwalkan kembali di <strong class="text-slate-800">RS Siloam Bogor</strong>.
+                        </div>
+                    </details>
+
+                    <!-- FAQ 4 -->
+                    <details open class="group rounded-[22px] bg-white/85 hover:bg-white border border-slate-200/80 p-4 sm:p-5 shadow-2xs transition-all">
+                        <summary class="flex items-start justify-between gap-3 cursor-pointer">
+                            <div class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-lg bg-ios-blue/12 text-ios-blue font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                                <h3 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">Bagaimana jika jadwal MCU saya bertepatan dengan jadwal menstruasi?</h3>
+                            </div>
+                            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-slate-400 shrink-0 mt-1 transition-transform duration-200"></i>
+                        </summary>
+                        <div class="mt-2.5 pl-9 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Informasikan kepada petugas dan peserta akan dijadwalkan kembali di <strong class="text-slate-800">RS Siloam Bogor</strong>.
+                        </div>
+                    </details>
+
+                    <!-- FAQ 5 -->
+                    <details open class="group rounded-[22px] bg-white/85 hover:bg-white border border-slate-200/80 p-4 sm:p-5 shadow-2xs transition-all">
+                        <summary class="flex items-start justify-between gap-3 cursor-pointer">
+                            <div class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-lg bg-ios-teal/15 text-teal-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
+                                <h3 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">Berapa minimal jarak waktu selesai menstruasi dengan jadwal MCU?</h3>
+                            </div>
+                            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-slate-400 shrink-0 mt-1 transition-transform duration-200"></i>
+                        </summary>
+                        <div class="mt-2.5 pl-9 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Minimal <strong class="text-slate-900">5 hari</strong> setelah selesai menstruasi sebelum pelaksanaan MCU.
+                        </div>
+                    </details>
+
+                    <!-- FAQ 6 -->
+                    <details open class="group rounded-[22px] bg-white/85 hover:bg-white border border-slate-200/80 p-4 sm:p-5 shadow-2xs transition-all">
+                        <summary class="flex items-start justify-between gap-3 cursor-pointer">
+                            <div class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-lg bg-ios-teal/15 text-teal-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">6</span>
+                                <h3 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">Berapa lama waktu puasa sebelum waktu MCU?</h3>
+                            </div>
+                            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-slate-400 shrink-0 mt-1 transition-transform duration-200"></i>
+                        </summary>
+                        <div class="mt-2.5 pl-9 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Puasa selama <strong class="text-slate-900">10 – 12 jam</strong> sebelum waktu MCU dimulai.
+                        </div>
+                    </details>
+
+                    <!-- FAQ 7 -->
+                    <details open class="group rounded-[22px] bg-white/85 hover:bg-white border border-slate-200/80 p-4 sm:p-5 shadow-2xs transition-all">
+                        <summary class="flex items-start justify-between gap-3 cursor-pointer">
+                            <div class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-lg bg-ios-green/15 text-emerald-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">7</span>
+                                <h3 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">Kapan saya boleh membatalkan puasa?</h3>
+                            </div>
+                            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-slate-400 shrink-0 mt-1 transition-transform duration-200"></i>
+                        </summary>
+                        <div class="mt-2.5 pl-9 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Setelah selesai <strong class="text-slate-900">mengambil sampel darah puasa</strong> (dan pemeriksaan lain yang mensyaratkan puasa).
+                        </div>
+                    </details>
+
+                    <!-- FAQ 8 -->
+                    <details open class="group rounded-[22px] bg-white/85 hover:bg-white border border-slate-200/80 p-4 sm:p-5 shadow-2xs transition-all">
+                        <summary class="flex items-start justify-between gap-3 cursor-pointer">
+                            <div class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-lg bg-ios-green/15 text-emerald-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">8</span>
+                                <h3 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">Apakah boleh tetap minum selama puasa?</h3>
+                            </div>
+                            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-slate-400 shrink-0 mt-1 transition-transform duration-200"></i>
+                        </summary>
+                        <div class="mt-2.5 pl-9 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            <strong class="text-ios-green font-bold">Boleh</strong>, tetapi hanya <strong class="text-slate-900">air putih</strong> (tidak diperbolehkan teh, kopi, susu, atau minuman berasa/manis).
+                        </div>
+                    </details>
+                </div>
+
+                <!-- Banner Tagline Bawah FAQ (Sesuai Poster) -->
+                <div class="rounded-[22px] bg-gradient-to-r from-[#0f1f44] via-[#162b5c] to-[#0f1f44] px-5 py-4 text-center text-white shadow-md border border-white/15 relative overflow-hidden">
+                    <div class="absolute -right-8 -top-8 w-28 h-28 bg-sky-400/20 rounded-full blur-2xl pointer-events-none"></div>
+                    <p class="relative z-10 text-sm sm:text-base font-extrabold tracking-wide flex items-center justify-center gap-2">
+                        <span class="text-amber-400 text-lg leading-none">“</span>
+                        <span>Early Detection, Better Protection</span>
+                        <span class="text-amber-400 text-lg leading-none">”</span>
+                    </p>
+                </div>
+            </section>
         </main>
 
         <footer class="ios-nav-blur mt-10">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
                 <p>&copy; 2026 HSE & Human Resource Dept. — Portal Informasi MCU Karyawan</p>
+                <p class="font-semibold text-slate-600">Early Detection, Better Protection</p>
             </div>
         </footer>
     </div>
@@ -1100,7 +1268,7 @@
                 img.removeAttribute('src');
                 video.classList.remove('hidden');
                 video.src = slide.src;
-                video.muted = true; // Wajib muted agar autoplay diizinkan browser
+                video.muted = true;
                 video.loop = true;
                 video.load();
                 video.play().catch(err => console.warn('Autoplay video modal diblokir browser:', err));
